@@ -11,24 +11,24 @@ interface Category {
 
 const categories: Category[] = [
     {
-        name: 'Dates',
-        image: '/dates.webp',
-        slug: 'dates'
+        name: 'USDT',
+        image: '/usdt.webp',
+        slug: 'usdt'
     },
     {
-        name: 'Honey',
-        image: '/honey.webp',
-        slug: 'honey'
+        name: 'TRON',
+        image: '/tron.webp',
+        slug: 'tron'
     },
     {
-        name: 'Saffron',
-        image: '/saffron.webp',
-        slug: 'saffron'
+        name: 'DOGECOIN',
+        image: '/dogecoin.webp',
+        slug: 'dogecoin'
     },
     {
-        name: 'Other',
-        image: '/other.webp',
-        slug: 'other'
+        name: 'SHIBA',
+        image: '/shiba.webp',
+        slug: 'shiba'
     }
 ];
 
