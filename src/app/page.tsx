@@ -34,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: canonicalUrl,
       title: 'Pure Honey, Premium Dates, Saffron | Sheikh Shop',
       description: '100% Natural Mountain Honey, Majdool & Piarom Dates, Premium Saffron. Free Worldwide Shipping.',
-      siteName: 'Sheikh Shop',
+      siteName: 'Crypto Vault',
       images: [
         {
           url: `${baseUrl}/og-image.jpg`,
