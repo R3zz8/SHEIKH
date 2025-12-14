@@ -18,15 +18,15 @@
   --color-primary-950: #355e3b; /* Original: #355E3B */
 
   /* Colors - Secondary */
-  --color-secondary-50: #eef7f0;
-  --color-secondary-100: #d6e9d8;
-  --color-secondary-200: #c0dcc5;
-  --color-secondary-300: #a9cfb1;
-  --color-secondary-400: #93c39e;
-  --color-secondary-500: #7cb78a;
-  --color-secondary-600: #63a373;
-  --color-secondary-700: #4f825c;
-  --color-secondary-800: #3b6145;
+  --color-secondary-50: #f2f7f2;
+  --color-secondary-100: #e5f0e5;
+  --color-secondary-200: #d8e8d8;
+  --color-secondary-300: #b3d8b3;
+  --color-secondary-400: #9dc183;
+  --color-secondary-500: #6b8e23;
+  --color-secondary-600: #5a7757;
+  --color-secondary-700: #4c6b47;
+  --color-secondary-800: #355e3b;
   --color-secondary-900: #27402e;
 
   /* Colors - Neutral */

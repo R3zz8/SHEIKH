@@ -255,7 +255,7 @@ export default function MobileCarousel({
         }
         
         .swiper-pagination-bullet-active-custom {
-          background: linear-gradient(to right, #f97316, #ea580c) !important;
+          background: linear-gradient(to right, #50c878, #004b3b) !important;
           transform: scale(1.2) !important;
         }
       `}</style>

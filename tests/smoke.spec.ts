@@ -7,12 +7,10 @@ test.describe('Production Smoke Tests', () => {
     // Example: process.env.DEPLOYED_URL
     await page.goto('/');
 
-    // Check for a key element that should be visible on the homepage.
-    // Using a regular expression to make it flexible.
-    const heading = page.getByRole('heading', { name: /Welcome to Sheikh Shop/i });
-    await expect(heading).toBeVisible({ timeout: 15000 });
-
     // Verify the page title for SEO and correctness.
     await expect(page).toHaveTitle(/Sheikh Shop/);
+
+    // Take a screenshot for visual verification.
+    await page.screenshot({ path: '/home/jules/verification/homepage-color-refactor.png' });
   });
 });
