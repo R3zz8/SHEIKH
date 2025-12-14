@@ -125,23 +125,23 @@ export default function ClientHeader() {
         className={cn(
           'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
           hasMounted && isScrolled
-            ? 'bg-amber-950/98 backdrop-blur-2xl shadow-lg'
-            : 'bg-amber-950/95 backdrop-blur-xl',
+            ? 'bg-primary-700/98 backdrop-blur-2xl shadow-lg'
+            : 'bg-primary-700/95 backdrop-blur-xl',
           isMobileMenuOpen && 'z-40'
         )}
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-amber-950/95 via-stone-900/95 to-amber-950/95 backdrop-blur-2xl border-b border-amber-200/10" />
-        <div className="absolute inset-0 bg-gradient-radial from-amber-500/3 via-orange-500/2 to-yellow-500/3 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary-700/95 via-primary-900/95 to-primary-700/95 backdrop-blur-2xl border-b border-primary-200/10" />
+        <div className="absolute inset-0 bg-gradient-radial from-green-500/3 via-emerald-500/2 to-teal-500/3 pointer-events-none" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-8">
           <nav className="flex items-center justify-between h-20">
 
             {/* LOGO */}
             <div className="flex items-center gap-3">
               <div className="relative">
-                <Crown className="w-8 h-8 text-amber-300" />
-                <div className="absolute inset-0 blur-xl bg-amber-400 opacity-60" />
+                <Crown className="w-8 h-8 text-emerald-300" />
+                <div className="absolute inset-0 blur-xl bg-emerald-400 opacity-60" />
               </div>
-              <Link href="/" className="font-bold text-2xl bg-gradient-to-r from-amber-100 via-yellow-100 to-orange-100 bg-clip-text text-transparent">
+              <Link href="/" className="font-bold text-2xl bg-gradient-to-r from-emerald-100 via-green-100 to-teal-100 bg-clip-text text-transparent">
                 Sheikh Shop
               </Link>
             </div>
@@ -160,7 +160,7 @@ export default function ClientHeader() {
                       className={cn(
                         'relative group px-6 py-3 rounded-xl flex items-center gap-2 text-sm',
                         active
-                          ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-lg shadow-amber-500/30'
+                          ? 'bg-gradient-to-r from-primary-600 to-emerald-600 text-white shadow-lg shadow-emerald-500/30'
                           : 'text-gray-300 hover:bg-white/8 backdrop-blur-sm'
                       )}
                     >
@@ -183,7 +183,7 @@ export default function ClientHeader() {
                         className={cn(
                           'relative px-6 py-3 rounded-xl flex items-center gap-2 text-sm cursor-pointer',
                           active || isProductsOpen
-                            ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-lg shadow-amber-500/30'
+                            ? 'bg-gradient-to-r from-primary-600 to-emerald-600 text-white shadow-lg shadow-emerald-500/30'
                             : 'text-gray-300 hover:bg-white/8 backdrop-blur-sm'
                         )}
                       >
@@ -195,13 +195,13 @@ export default function ClientHeader() {
                       {isProductsOpen && (
                         <div
                           onMouseLeave={() => setIsProductsOpen(false)}
-                          className="absolute left-0 mt-2 w-[140px] bg-gradient-to-r from-amber-600 to-orange-600 backdrop-blur-xl border border-amber-600 rounded-2xl shadow-2xl z-50 animate-fadeIn py-2"
+                          className="absolute left-0 mt-2 w-[140px] bg-gradient-to-r from-primary-600 to-emerald-600 backdrop-blur-xl border border-emerald-600 rounded-2xl shadow-2xl z-50 animate-fadeIn py-2"
                         >
                           {item.subItems.map((subItem) => (
                             <Link
                               key={subItem.name}
                               href={subItem.href}
-                              className="flex items-center gap-2 px-4 py-2 text-white hover:bg-amber-800/50 rounded-lg text-xs"
+                              className="flex items-center gap-2 px-4 py-2 text-white hover:bg-emerald-800/50 rounded-lg text-xs"
                             >
                               {subItem.name}
                             </Link>
@@ -224,7 +224,7 @@ export default function ClientHeader() {
                       className={cn(
                         'relative px-6 py-3 rounded-xl flex items-center gap-2 text-sm cursor-pointer',
                         active || isAboutOpen
-                          ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-lg shadow-amber-500/30'
+                          ? 'bg-gradient-to-r from-primary-600 to-emerald-600 text-white shadow-lg shadow-emerald-500/30'
                           : 'text-gray-300 hover:bg-white/8 backdrop-blur-sm'
                       )}
                     >
@@ -236,13 +236,13 @@ export default function ClientHeader() {
                     {isAboutOpen && (
                       <div
                         onMouseLeave={() => setIsAboutOpen(false)}
-                        className="absolute left-0 mt-2 w-[140px] bg-gradient-to-r from-amber-600 to-orange-600 backdrop-blur-xl border border-amber-600 rounded-2xl shadow-2xl z-50 animate-fadeIn py-2"
+                        className="absolute left-0 mt-2 w-[140px] bg-gradient-to-r from-primary-600 to-emerald-600 backdrop-blur-xl border border-emerald-600 rounded-2xl shadow-2xl z-50 animate-fadeIn py-2"
                       >
                         {item.subItems.map((subItem) => (
                           <Link
                             key={subItem.name}
                             href={subItem.href}
-                            className="flex items-center gap-2 px-4 py-2 text-white hover:bg-amber-800/50 rounded-lg text-xs"
+                            className="flex items-center gap-2 px-4 py-2 text-white hover:bg-emerald-800/50 rounded-lg text-xs"
                           >
                             {subItem.name === 'Privacy Policy' ? (
                               <Lock className="w-4 h-4" />
@@ -268,13 +268,13 @@ export default function ClientHeader() {
               {!user && (
                 <div className="hidden md:flex items-center gap-3">
                   <Link href="/login">
-                    <button className="px-5 py-2.5 rounded-xl bg-amber-800/50 border border-amber-600 text-amber-100 font-medium">
+                    <button className="px-5 py-2.5 rounded-xl bg-primary-800/50 border border-primary-600 text-primary-100 font-medium">
                       Sign In
                     </button>
                   </Link>
 
                   <Link href="/register">
-                    <button className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 text-white font-bold shadow-lg shadow-amber-500/30">
+                    <button className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-primary-600 to-emerald-600 text-white font-bold shadow-lg shadow-emerald-500/30">
                       Get Started
                     </button>
                   </Link>
