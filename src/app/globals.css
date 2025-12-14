@@ -18,29 +18,29 @@
   --color-primary-950: #355e3b; /* Original: #355E3B */
 
   /* Colors - Secondary */
-  --color-secondary-50: #f2f7f0;
-  --color-secondary-100: #e5efd9;
-  --color-secondary-200: #d8e7c3;
-  --color-secondary-300: #cadfab;
-  --color-secondary-400: #bcd794;
-  --color-secondary-500: #afcf7d;
-  --color-secondary-600: #9dc183; /* Original: #9DC183 */
-  --color-secondary-700: #6b8e23; /* Original: #6B8E23 */
-  --color-secondary-800: #5a7757; /* Original: #5A7757 */
-  --color-secondary-900: #097969; /* Original: #097969 */
+  --color-secondary-50: #eef7f0;
+  --color-secondary-100: #d6e9d8;
+  --color-secondary-200: #c0dcc5;
+  --color-secondary-300: #a9cfb1;
+  --color-secondary-400: #93c39e;
+  --color-secondary-500: #7cb78a;
+  --color-secondary-600: #63a373;
+  --color-secondary-700: #4f825c;
+  --color-secondary-800: #3b6145;
+  --color-secondary-900: #27402e;
 
   /* Colors - Neutral */
-  --color-neutral-50: #fafaf9;
-  --color-neutral-100: #f5f5f4;
-  --color-neutral-200: #e7e5e4;
-  --color-neutral-300: #d6d3d1;
-  --color-neutral-400: #a8a29e;
-  --color-neutral-500: #78716c;
-  --color-neutral-600: #57534e;
-  --color-neutral-700: #44403c;
-  --color-neutral-800: #292524;
-  --color-neutral-900: #1c1917;
-  --color-neutral-950: #0c0a09;
+  --color-neutral-50: #f8f9fa;
+  --color-neutral-100: #f1f3f5;
+  --color-neutral-200: #e9ecef;
+  --color-neutral-300: #dee2e6;
+  --color-neutral-400: #ced4da;
+  --color-neutral-500: #adb5bd;
+  --color-neutral-600: #868e96;
+  --color-neutral-700: #495057;
+  --color-neutral-800: #343a40;
+  --color-neutral-900: #212529;
+  --color-neutral-950: #131517;
 
   /* Spacing */
   --spacing-xs: 0.25rem;
@@ -93,48 +93,48 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 148 100% 6%;
-    --card: 0 0% 100%;
-    --card-foreground: 148 100% 6%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 148 100% 6%;
-    --primary: 165 100% 25%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 85 32% 66%;
-    --secondary-foreground: 148 100% 6%;
-    --muted: 85 32% 96%;
-    --muted-foreground: 148 10% 40%;
-    --accent: 85 32% 96%;
-    --accent-foreground: 148 100% 6%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 148 10% 85%;
-    --input: 148 10% 85%;
-    --ring: 165 100% 25%;
+    --background: 150 10% 98%;
+    --foreground: 150 25% 10%;
+    --card: 150 10% 98%;
+    --card-foreground: 150 25% 10%;
+    --popover: 150 10% 98%;
+    --popover-foreground: 150 25% 10%;
+    --primary: 150 80% 30%;
+    --primary-foreground: 150 10% 98%;
+    --secondary: 150 15% 94%;
+    --secondary-foreground: 150 25% 10%;
+    --muted: 150 15% 94%;
+    --muted-foreground: 150 10% 40%;
+    --accent: 150 15% 90%;
+    --accent-foreground: 150 25% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 150 10% 98%;
+    --border: 150 15% 88%;
+    --input: 150 15% 88%;
+    --ring: 150 80% 30%;
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 148 100% 6%;
-    --foreground: 0 0% 100%;
-    --card: 148 100% 6%;
-    --card-foreground: 0 0% 100%;
-    --popover: 148 100% 6%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 165 100% 25%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 85 32% 15%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 85 32% 15%;
-    --muted-foreground: 148 10% 60%;
-    --accent: 85 32% 15%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 85 32% 15%;
-    --input: 85 32% 15%;
-    --ring: 165 100% 25%;
+    --background: 150 25% 8%;
+    --foreground: 150 10% 95%;
+    --card: 150 25% 8%;
+    --card-foreground: 150 10% 95%;
+    --popover: 150 25% 8%;
+    --popover-foreground: 150 10% 95%;
+    --primary: 150 80% 40%;
+    --primary-foreground: 150 25% 8%;
+    --secondary: 150 15% 12%;
+    --secondary-foreground: 150 10% 95%;
+    --muted: 150 15% 12%;
+    --muted-foreground: 150 10% 60%;
+    --accent: 150 15% 15%;
+    --accent-foreground: 150 10% 95%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 150 10% 95%;
+    --border: 150 15% 15%;
+    --input: 150 15% 15%;
+    --ring: 150 80% 40%;
   }
 
   /* Ensure body and html have no transparency or filters that could interfere with overlays */
@@ -205,10 +205,10 @@
   }
 
   .btn-secondary {
-    background: rgba(157, 193, 131, 0.1);
+    background: rgba(var(--color-secondary-500), 0.1);
     backdrop-filter: blur(4px);
-    border: 1px solid rgba(157, 193, 131, 0.2);
-    color: white;
+    border: 1px solid rgba(var(--color-secondary-500), 0.2);
+    color: hsl(var(--foreground));
     font-weight: 600;
     padding: 0.75rem 1.5rem;
     border-radius: 0.75rem;
@@ -217,13 +217,13 @@
   }
 
   .btn-secondary:hover {
-    background: rgba(157, 193, 131, 0.2);
-    border-color: rgba(157, 193, 131, 0.3);
+    background: rgba(var(--color-secondary-600), 0.2);
+    border-color: rgba(var(--color-secondary-600), 0.3);
     transform: scale(1.05);
   }
 
   .btn-secondary:focus-visible {
-    outline: 2px solid #9dc183;
+    outline: 2px solid hsl(var(--secondary));
     outline-offset: 2px;
   }
 
@@ -974,15 +974,15 @@
 }
 
 .prose a {
-  color: #fbbf24;
+  color: hsl(var(--primary));
   text-decoration: underline;
-  text-decoration-color: #fbbf24;
+  text-decoration-color: hsl(var(--primary));
   text-underline-offset: 2px;
 }
 
 .prose a:hover {
-  color: #f59e0b;
-  text-decoration-color: #f59e0b;
+  color: hsl(var(--primary) / 0.8);
+  text-decoration-color: hsl(var(--primary) / 0.8);
 }
 
 .prose ul,
@@ -996,19 +996,19 @@
 }
 
 .prose blockquote {
-  border-left: 4px solid #fbbf24;
+  border-left: 4px solid hsl(var(--primary));
   padding-left: 1rem;
   margin: 2rem 0;
   font-style: italic;
-  color: #9ca3af;
+  color: hsl(var(--muted-foreground));
 }
 
 .prose code {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: hsl(var(--muted));
   padding: 0.125rem 0.25rem;
   border-radius: 0.25rem;
   font-size: 0.875rem;
-  color: #fbbf24;
+  color: hsl(var(--primary-foreground));
 }
 
 .prose pre {
@@ -1044,9 +1044,9 @@
 }
 
 .prose th {
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: hsl(var(--muted));
   font-weight: 600;
-  color: #fbbf24;
+  color: hsl(var(--primary));
 }
 
 /* Scrollbar utilities */

@@ -65,7 +65,7 @@ export function generateVerificationEmailTemplate(
         .logo {
           font-size: 28px;
           font-weight: bold;
-          color: #d97706;
+          color: #004b3b;
           margin-bottom: 10px;
         }
         .title {
@@ -80,7 +80,7 @@ export function generateVerificationEmailTemplate(
           margin-bottom: 30px;
         }
         .verification-code {
-          background: linear-gradient(135deg, #fbbf24, #d97706);
+          background: linear-gradient(135deg, #50c878, #004b3b);
           color: white;
           font-size: 32px;
           font-weight: bold;
@@ -98,8 +98,8 @@ export function generateVerificationEmailTemplate(
           margin: 20px 0;
         }
         .warning {
-          background-color: #fef3c7;
-          border-left: 4px solid #f59e0b;
+          background-color: #e6f7f1;
+          border-left: 4px solid #50c878;
           padding: 15px;
           margin: 20px 0;
           border-radius: 4px;

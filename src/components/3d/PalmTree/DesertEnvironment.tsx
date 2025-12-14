@@ -10,7 +10,7 @@ export function DesertEnvironment() {
 
   // Set fog properly using the scene
   React.useEffect(() => {
-    scene.fog = new THREE.Fog('#fef3c7', 5, 30);
+    scene.fog = new THREE.Fog('#e6f7f1', 5, 30);
     return () => {
       scene.fog = null;
     };
@@ -26,7 +26,7 @@ export function DesertEnvironment() {
         receiveShadow
       >
         <MeshWobbleMaterial
-          color="#f4d03f"
+          color="#99dfca"
           factor={0.1}
           speed={0.3}
           roughness={0.8}
@@ -37,30 +37,30 @@ export function DesertEnvironment() {
       {/* Custom ambient environment lighting - replacing problematic Environment component */}
       <Lightformer
         intensity={0.5}
-        color="#fbbf24"
+        color="#50c878"
         position={[10, 10, 5]}
         scale={[10, 10, 1]}
       />
       <Lightformer
         intensity={0.3}
-        color="#f59e0b"
+        color="#004b3b"
         position={[-10, -10, -5]}
         scale={[10, 10, 1]}
       />
       
       {/* Additional ambient lighting for better desert atmosphere */}
-      <ambientLight intensity={0.2} color="#fef3c7" />
+      <ambientLight intensity={0.2} color="#e6f7f1" />
       
       {/* Sky gradient effect using multiple lightformers */}
       <Lightformer
         intensity={0.1}
-        color="#fbbf24"
+        color="#50c878"
         position={[0, 15, 0]}
         scale={[20, 1, 20]}
       />
       <Lightformer
         intensity={0.05}
-        color="#f59e0b"
+        color="#004b3b"
         position={[0, 20, 0]}
         scale={[25, 1, 25]}
       />
