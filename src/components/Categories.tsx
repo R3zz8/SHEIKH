@@ -34,11 +34,11 @@ const categories: Category[] = [
 
 export default function Categories() {
     return (
-        <section className="container-fluid section-padding">
+        <section className="container-fluid section-padding bg-gradient-to-br from-primary-900 via-primary-950 to-primary-900 rounded-lg">
             <div className="max-w-6xl mx-auto">
                 {/* Section Header */}
                 <div className="text-center mb-12">
-                    <h2 style={{ opacity: 1 }} className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-amber-100 via-yellow-100 to-orange-100 bg-clip-text text-transparent mb-4">
+                    <h2 style={{ opacity: 1 }} className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary-200 via-primary-400 to-primary-600 bg-clip-text text-transparent mb-4">
                         Main Categories
                     </h2>
                     <p style={{ opacity: 1 }} className="text-gray-300 text-lg max-w-2xl mx-auto">
@@ -73,10 +73,10 @@ export default function Categories() {
 
                             {/* Category Name */}
                             <div className="text-center">
-                                <h3 style={{ opacity: 1 }} className="text-lg md:text-xl font-semibold text-white group-hover:text-amber-200 transition-colors duration-300">
+                                <h3 style={{ opacity: 1 }} className="text-lg md:text-xl font-semibold text-white group-hover:text-primary-400 transition-colors duration-300">
                                     {category.name}
                                 </h3>
-                                <div className="w-0 group-hover:w-8 h-0.5 bg-gradient-to-r from-amber-400 to-orange-400 mx-auto transition-all duration-300 mt-2" />
+                                <div className="w-0 group-hover:w-8 h-0.5 bg-gradient-to-r from-primary-600 to-primary-800 mx-auto transition-all duration-300 mt-2" />
                             </div>
                         </Link>
                     ))}
@@ -84,8 +84,8 @@ export default function Categories() {
 
                 {/* Decorative Elements */}
                 <div className="absolute inset-0 pointer-events-none">
-                    <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-gradient-to-br from-amber-400/10 to-orange-400/10 rounded-full blur-3xl" />
-                    <div className="absolute bottom-1/4 right-1/4 w-24 h-24 bg-gradient-to-br from-yellow-400/10 to-amber-400/10 rounded-full blur-2xl" />
+                    <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-gradient-to-br from-primary-400/10 to-primary-600/10 rounded-full blur-3xl" />
+                    <div className="absolute bottom-1/4 right-1/4 w-24 h-24 bg-gradient-to-br from-primary-400/10 to-primary-600/10 rounded-full blur-2xl" />
                 </div>
             </div>
         </section>
