@@ -42,13 +42,13 @@ export function PalmTree({
   return (
     <group ref={groupRef} position={position} scale={scale}>
       {/* Ambient lighting for warm desert feel */}
-      <ambientLight intensity={0.4 * intensity} color="#fef3c7" />
+      <ambientLight intensity={0.4 * intensity} color="#e6f7f1" />
 
       {/* Main directional light simulating sun */}
       <directionalLight
         position={[10, 10, 5]}
         intensity={0.8 * intensity}
-        color="#fbbf24"
+        color="#50c878"
         castShadow
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
@@ -63,7 +63,7 @@ export function PalmTree({
       <directionalLight
         position={[-5, 5, -5]}
         intensity={0.3 * intensity}
-        color="#f59e0b"
+        color="#004b3b"
       />
 
       {/* Palm Trunk */}

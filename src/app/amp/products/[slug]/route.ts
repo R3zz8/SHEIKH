@@ -32,7 +32,7 @@ export async function GET(
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       margin: 0;
       padding: 0;
-      background: linear-gradient(to bottom right, #451a03, #1c1917, #451a03);
+      background: linear-gradient(to bottom right, #004225, #131517, #004225);
       color: #fff;
     }
     .container {
@@ -61,7 +61,7 @@ export async function GET(
     .product-price {
       font-size: 2.5rem;
       font-weight: bold;
-      color: #fbbf24;
+      color: #50c878;
       margin: 20px 0;
     }
     .product-description {
@@ -70,7 +70,7 @@ export async function GET(
       margin: 20px 0;
     }
     .cta-button {
-      background: linear-gradient(to right, #d97706, #f59e0b, #f97316);
+      background: linear-gradient(to right, #004b3b, #50c878, #004225);
       color: white;
       padding: 15px 30px;
       border: none;
@@ -91,7 +91,7 @@ export async function GET(
 </head>
 <body>
   <div class="container">
-    <a href="${baseUrl}/products" style="color: #fbbf24; text-decoration: none; margin-bottom: 20px; display: block;">
+    <a href="${baseUrl}/products" style="color: #50c878; text-decoration: none; margin-bottom: 20px; display: block;">
       ← Back to Products
     </a>
     <h1>${product.name}</h1>

@@ -3,17 +3,17 @@ export const designTokens = {
   colors: {
     // Primary Brand Colors
     primary: {
-      50: '#fef3c7',
-      100: '#fde68a',
-      200: '#fcd34d',
-      300: '#fbbf24',
-      400: '#f59e0b',
-      500: '#d97706',
-      600: '#b45309',
-      700: '#92400e',
-      800: '#78350f',
-      900: '#451a03',
-      950: '#451a03',
+      50: '#e6f7f1',
+      100: '#ccefe4',
+      200: '#b3e7d7',
+      300: '#99dfca',
+      400: '#80d7bd',
+      500: '#66cfb0',
+      600: '#50c878',
+      700: '#004b3b',
+      800: '#08b3d2',
+      900: '#004225',
+      950: '#355e3b',
     },
     // Secondary Colors
     secondary: {

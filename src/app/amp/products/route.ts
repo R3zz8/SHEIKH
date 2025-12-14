@@ -25,13 +25,13 @@ export async function GET() {
       <div style="font-size: 1rem; font-weight: bold; margin: 10px 0;">
         ${product.name}
       </div>
-      <div style="font-size: 1.25rem; font-weight: bold; color: #fbbf24; margin: 10px 0;">
+      <div style="font-size: 1.25rem; font-weight: bold; color: #50c878; margin: 10px 0;">
         $${product.basePrice.toFixed(2)}
       </div>
       <a href="${baseUrl}/products/${product.slug || product.id}" style="
         display: block;
         margin-top: 10px;
-        color: #fbbf24;
+        color: #50c878;
         text-decoration: none;
       ">View Details</a>
     </div>
@@ -51,7 +51,7 @@ export async function GET() {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       margin: 0;
       padding: 0;
-      background: linear-gradient(to bottom right, #451a03, #1c1917, #451a03);
+      background: linear-gradient(to bottom right, #004225, #131517, #004225);
       color: #fff;
     }
     .container {
