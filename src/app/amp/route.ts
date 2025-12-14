@@ -42,7 +42,7 @@ export async function GET() {
     </p>
     <div style="text-align: center;">
       <a href="${baseUrl}/products" style="
-        background: linear-gradient(to right, #d97706, #f59e0b, #f97316);
+        background: linear-gradient(to right, #004b3b, #50c878, #355e3b);
         color: white;
         padding: 15px 30px;
         border-radius: 8px;

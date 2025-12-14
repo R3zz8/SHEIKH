@@ -17,16 +17,16 @@ export const designTokens = {
     },
     // Secondary Colors
     secondary: {
-      50: '#fff7ed',
-      100: '#ffedd5',
-      200: '#fed7aa',
-      300: '#fdba74',
-      400: '#fb923c',
-      500: '#f97316',
-      600: '#ea580c',
-      700: '#c2410c',
-      800: '#9a3412',
-      900: '#7c2d12',
+      50: '#f2f7f2',
+      100: '#e5f0e5',
+      200: '#d8e8d8',
+      300: '#b3d8b3',
+      400: '#9dc183',
+      500: '#6b8e23',
+      600: '#5a7757',
+      700: '#4c6b47',
+      800: '#355e3b',
+      900: '#27402e',
     },
     // Neutral Colors
     neutral: {

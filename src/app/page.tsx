@@ -55,10 +55,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-950 via-stone-900 to-amber-950 relative">
+    <div className="min-h-screen bg-gradient-to-br from-green-950 via-green-900 to-green-950 relative">
       {/* Background effects */}
-      <div className="absolute inset-0 bg-gradient-radial from-amber-500/3 via-orange-500/2 to-yellow-500/3 pointer-events-none animate-pulse" />
-      <div className="absolute inset-0 bg-gradient-to-b from-amber-500/2 via-transparent to-orange-500/2 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-radial from-green-500/3 via-green-500/2 to-green-500/3 pointer-events-none animate-pulse" />
+      <div className="absolute inset-0 bg-gradient-to-b from-green-500/2 via-transparent to-green-500/2 pointer-events-none" />
       
       {/* Categories Section */}
       <Categories />
@@ -101,7 +101,7 @@ export default function Home() {
               {/* Text Content - Left Column */}
               <div className="text-left overflow-hidden flex flex-col justify-center pr-2 sm:pr-4">
                 <h1 
-                  className="font-bold bg-gradient-to-r from-amber-100 via-yellow-100 to-orange-100 bg-clip-text text-transparent mb-3 sm:mb-4 md:mb-6"
+                  className="font-bold bg-gradient-to-r from-green-100 via-green-100 to-green-100 bg-clip-text text-transparent mb-3 sm:mb-4 md:mb-6"
                   style={{
                     fontSize: 'clamp(1.25rem, 3.5vw + 0.75rem, 3.75rem)',
                     lineHeight: '1.1',
@@ -180,11 +180,11 @@ export default function Home() {
             <div className="grid grid-cols-1 max-[400px]:grid-cols-2 min-[500px]:grid-cols-3 lg:grid-cols-3 gap-6">
               {/* Feature 1 */}
               <div className="card p-6 text-center">
-                <div className="mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-orange-400 shadow-lg w-16 h-16 max-[400px]:w-12 max-[400px]:h-12 min-[500px]:w-14 min-[500px]:h-14 lg:w-16 lg:h-16">
+                <div className="mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-green-400 to-green-400 shadow-lg w-16 h-16 max-[400px]:w-12 max-[400px]:h-12 min-[500px]:w-14 min-[500px]:h-14 lg:w-16 lg:h-16">
                   <span className="text-2xl max-[400px]:text-xl min-[500px]:text-xl lg:text-2xl">🌟</span>
                 </div>
                 {/* Thin gradient separator */}
-                <div className="mx-auto mb-4 h-px w-16 bg-gradient-to-r from-amber-300 via-yellow-300 to-orange-300/70" />
+                <div className="mx-auto mb-4 h-px w-16 bg-gradient-to-r from-green-300 via-green-300 to-green-300/70" />
                 <h2 className="text-xl max-[400px]:text-sm min-[500px]:text-base lg:text-xl font-semibold text-white mb-2">Premium Quality</h2>
                 <p className="text-gray-300 text-sm max-[400px]:text-xs min-[500px]:text-xs lg:text-sm">
                   Curated selection of the finest products with exceptional craftsmanship
@@ -193,10 +193,10 @@ export default function Home() {
 
               {/* Feature 2 */}
               <div className="card p-6 text-center">
-                <div className="mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-yellow-400 to-amber-400 shadow-lg w-16 h-16 max-[400px]:w-12 max-[400px]:h-12 min-[500px]:w-14 min-[500px]:h-14 lg:w-16 lg:h-16">
+                <div className="mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-green-400 to-green-400 shadow-lg w-16 h-16 max-[400px]:w-12 max-[400px]:h-12 min-[500px]:w-14 min-[500px]:h-14 lg:w-16 lg:h-16">
                   <span className="text-2xl max-[400px]:text-xl min-[500px]:text-xl lg:text-2xl">🚚</span>
                 </div>
-                <div className="mx-auto mb-4 h-px w-16 bg-gradient-to-r from-amber-300 via-yellow-300 to-orange-300/70" />
+                <div className="mx-auto mb-4 h-px w-16 bg-gradient-to-r from-green-300 via-green-300 to-green-300/70" />
                 <h2 className="text-xl max-[400px]:text-sm min-[500px]:text-base lg:text-xl font-semibold text-white mb-2">Fast Delivery</h2>
                 <p className="text-gray-300 text-sm max-[400px]:text-xs min-[500px]:text-xs lg:text-sm">
                   Swift and secure delivery to your doorstep with premium packaging
@@ -205,10 +205,10 @@ export default function Home() {
 
               {/* Feature 3 */}
               <div className="card p-6 text-center max-[400px]:col-span-2 max-[400px]:justify-self-center">
-                <div className="mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-orange-400 to-red-400 shadow-lg w-16 h-16 max-[400px]:w-12 max-[400px]:h-12 min-[500px]:w-14 min-[500px]:h-14 lg:w-16 lg:h-16">
+                <div className="mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-green-400 to-green-500 shadow-lg w-16 h-16 max-[400px]:w-12 max-[400px]:h-12 min-[500px]:w-14 min-[500px]:h-14 lg:w-16 lg:h-16">
                   <span className="text-2xl max-[400px]:text-xl min-[500px]:text-xl lg:text-2xl">💎</span>
                 </div>
-                <div className="mx-auto mb-4 h-px w-16 bg-gradient-to-r from-amber-300 via-yellow-300 to-orange-300/70" />
+                <div className="mx-auto mb-4 h-px w-16 bg-gradient-to-r from-green-300 via-green-300 to-green-300/70" />
                 <h2 className="text-xl max-[400px]:text-sm min-[500px]:text-base lg:text-xl font-semibold text-white mb-2">Exclusive Collection</h2>
                 <p className="text-gray-300 text-sm max-[400px]:text-xs min-[500px]:text-xs lg:text-sm">
                   Limited edition items and exclusive deals for our valued customers
