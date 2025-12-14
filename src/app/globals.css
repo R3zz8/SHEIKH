@@ -5,29 +5,29 @@
 /* CSS Custom Properties for Design System */
   :root {
   /* Colors - Primary Brand */
-  --color-primary-50: #fef3c7;
-  --color-primary-100: #fde68a;
-  --color-primary-200: #fcd34d;
-  --color-primary-300: #fbbf24;
-  --color-primary-400: #f59e0b;
-  --color-primary-500: #d97706;
-  --color-primary-600: #b45309;
-  --color-primary-700: #92400e;
-  --color-primary-800: #78350f;
-  --color-primary-900: #451a03;
-  --color-primary-950: #451a03;
+  --color-primary-50: #e6f7f1;
+  --color-primary-100: #ccefe4;
+  --color-primary-200: #b3e7d7;
+  --color-primary-300: #99dfca;
+  --color-primary-400: #80d7bd;
+  --color-primary-500: #66cfb0;
+  --color-primary-600: #50c878; /* Original: #50C878 */
+  --color-primary-700: #004b3b; /* Original: #004B3B */
+  --color-primary-800: #08b3d2; /* Original: #08B3D2 */
+  --color-primary-900: #004225; /* Original: #004225 */
+  --color-primary-950: #355e3b; /* Original: #355E3B */
 
   /* Colors - Secondary */
-  --color-secondary-50: #fff7ed;
-  --color-secondary-100: #ffedd5;
-  --color-secondary-200: #fed7aa;
-  --color-secondary-300: #fdba74;
-  --color-secondary-400: #fb923c;
-  --color-secondary-500: #f97316;
-  --color-secondary-600: #ea580c;
-  --color-secondary-700: #c2410c;
-  --color-secondary-800: #9a3412;
-  --color-secondary-900: #7c2d12;
+  --color-secondary-50: #f2f7f0;
+  --color-secondary-100: #e5efd9;
+  --color-secondary-200: #d8e7c3;
+  --color-secondary-300: #cadfab;
+  --color-secondary-400: #bcd794;
+  --color-secondary-500: #afcf7d;
+  --color-secondary-600: #9dc183; /* Original: #9DC183 */
+  --color-secondary-700: #6b8e23; /* Original: #6B8E23 */
+  --color-secondary-800: #5a7757; /* Original: #5A7757 */
+  --color-secondary-900: #097969; /* Original: #097969 */
 
   /* Colors - Neutral */
   --color-neutral-50: #fafaf9;
@@ -94,47 +94,47 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 148 100% 6%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 148 100% 6%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222.2 84% 4.9%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96%;
-    --accent-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 148 100% 6%;
+    --primary: 165 100% 25%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 85 32% 66%;
+    --secondary-foreground: 148 100% 6%;
+    --muted: 85 32% 96%;
+    --muted-foreground: 148 10% 40%;
+    --accent: 85 32% 96%;
+    --accent-foreground: 148 100% 6%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 148 10% 85%;
+    --input: 148 10% 85%;
+    --ring: 165 100% 25%;
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --background: 148 100% 6%;
+    --foreground: 0 0% 100%;
+    --card: 148 100% 6%;
+    --card-foreground: 0 0% 100%;
+    --popover: 148 100% 6%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 165 100% 25%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 85 32% 15%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 85 32% 15%;
+    --muted-foreground: 148 10% 60%;
+    --accent: 85 32% 15%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 85 32% 15%;
+    --input: 85 32% 15%;
+    --ring: 165 100% 25%;
   }
 
   /* Ensure body and html have no transparency or filters that could interfere with overlays */
@@ -180,7 +180,7 @@
 
   /* Button Components */
   .btn-primary {
-    background: linear-gradient(to right, #d97706, #fbbf24, #ea580c);
+    background: linear-gradient(to right, #004b3b, #50c878, #004225);
     color: white;
     font-weight: 600;
     padding: 0.75rem 1.5rem;
@@ -191,7 +191,7 @@
   }
 
   .btn-primary:hover {
-    background: linear-gradient(to right, #b45309, #f59e0b, #c2410c);
+    background: linear-gradient(to right, #004225, #004b3b, #355e3b);
     transform: scale(1.05);
   }
 
@@ -200,14 +200,14 @@
   }
 
   .btn-primary:focus-visible {
-    outline: 2px solid #fbbf24;
+    outline: 2px solid #50c878;
     outline-offset: 2px;
   }
 
   .btn-secondary {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(157, 193, 131, 0.1);
     backdrop-filter: blur(4px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(157, 193, 131, 0.2);
     color: white;
     font-weight: 600;
     padding: 0.75rem 1.5rem;
@@ -217,13 +217,13 @@
   }
 
   .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(157, 193, 131, 0.2);
+    border-color: rgba(157, 193, 131, 0.3);
     transform: scale(1.05);
   }
 
   .btn-secondary:focus-visible {
-    outline: 2px solid #fbbf24;
+    outline: 2px solid #9dc183;
     outline-offset: 2px;
   }
 
@@ -237,27 +237,27 @@
   }
 
   .btn-ghost:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(157, 193, 131, 0.1);
   }
 
   .btn-ghost:focus-visible {
-    outline: 2px solid #fbbf24;
+    outline: 2px solid #9dc183;
     outline-offset: 2px;
   }
 
   /* Card Components */
   .card {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(0, 75, 59, 0.08);
     backdrop-filter: blur(24px);
     border-radius: 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(0, 75, 59, 0.15);
     box-shadow: var(--shadow-xl);
     transition: all 0.5s;
   }
 
   .card:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(0, 75, 59, 0.12);
+    border-color: rgba(0, 75, 59, 0.25);
     box-shadow: var(--shadow-2xl);
   }
 
@@ -272,9 +272,9 @@
 
   /* Input Components */
   .input {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(0, 75, 59, 0.1);
     backdrop-filter: blur(4px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(0, 75, 59, 0.2);
     border-radius: 0.75rem;
     padding: 0.75rem 1rem;
     color: white;
@@ -286,8 +286,8 @@
   }
 
   .input:focus {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: #fbbf24;
+    background: rgba(0, 75, 59, 0.15);
+    border-color: #50c878;
     outline: none;
   }
 
@@ -296,7 +296,7 @@
   }
 
   .input:focus-visible {
-    outline: 2px solid #fbbf24;
+    outline: 2px solid #50c878;
     outline-offset: 2px;
   }
 
@@ -309,34 +309,34 @@
     border-radius: 9999px;
     font-size: 0.75rem;
     font-weight: 600;
-    background: linear-gradient(to right, #fef3c7, #fde68a);
-    color: #92400e;
+    background: linear-gradient(to right, #e6f7f1, #ccefe4);
+    color: #004b3b;
     box-shadow: var(--shadow-lg);
-    border: 1px solid rgba(251, 191, 36, 0.3);
+    border: 1px solid rgba(80, 200, 120, 0.3);
   }
 
   .badge-premium {
-    background: linear-gradient(to right, #fef3c7, #fed7aa);
-    color: #c2410c;
-    border-color: rgba(251, 191, 36, 0.3);
+    background: linear-gradient(to right, #e6f7f1, #b3e7d7);
+    color: #004225;
+    border-color: rgba(80, 200, 120, 0.3);
   }
 
   .badge-luxury {
-    background: linear-gradient(to right, #fef3c7, #fde68a);
-    color: #92400e;
-    border-color: rgba(251, 191, 36, 0.3);
+    background: linear-gradient(to right, #e6f7f1, #ccefe4);
+    color: #004b3b;
+    border-color: rgba(80, 200, 120, 0.3);
   }
 
   /* Text Utilities */
   .text-gradient {
-    background: linear-gradient(to right, #fef3c7, #fde68a, #fef3c7);
+    background: linear-gradient(to right, #e6f7f1, #ccefe4, #e6f7f1);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .text-gradient-gold {
-    background: linear-gradient(to right, #fde68a, #fef3c7, #fed7aa);
+    background: linear-gradient(to right, #ccefe4, #e6f7f1, #b3e7d7);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -521,7 +521,7 @@
 /* Focus utilities */
 @layer utilities {
   .focus-ring {
-    @apply focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2;
+    @apply focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2;
   }
   
   .focus-ring-white {
@@ -562,11 +562,11 @@
 
     0%,
     100% {
-      box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+      box-shadow: 0 0 20px rgba(80, 200, 120, 0.3);
     }
 
     50% {
-      box-shadow: 0 0 40px rgba(251, 191, 36, 0.6);
+      box-shadow: 0 0 40px rgba(80, 200, 120, 0.6);
     }
   }
 
@@ -947,7 +947,7 @@
 .prose h4,
 .prose h5,
 .prose h6 {
-  color: #fbbf24;
+  color: #50c878;
   font-weight: 700;
   margin-top: 2rem;
   margin-bottom: 1rem;
