@@ -34,7 +34,7 @@ const categories: Category[] = [
 
 export default function Categories() {
     return (
-        <section className="container-fluid section-padding bg-gradient-to-br from-primary-900 via-primary-950 to-primary-900 rounded-lg">
+        <section className="container-fluid section-padding bg-gradient-to-br from-luxuryGreen-dark to-luxuryGreen-light rounded-lg">
             <div className="max-w-6xl mx-auto">
                 {/* Section Header */}
                 <div className="text-center mb-12">
