@@ -57,7 +57,7 @@
     "src/types/**/*.d.ts",
     "src/types/custom-elements.d.ts",
     ".next/dev/types/**/*.ts"
-  ],
+, "src/components/3d/OptimizedCryptoCore.tsx ", "src/components/3d/CryptoCore.tsx "  ],
   "exclude": [
     "node_modules",
     ".next",

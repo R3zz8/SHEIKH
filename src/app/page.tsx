@@ -5,7 +5,7 @@ import FAQSchema from '@/components/seo/FAQSchema';
 import type { Metadata } from 'next';
 import { buildLanguageAlternates } from '@/lib/seo/hreflang';
 import {
-  OptimizedPalmTree,
+  OptimizedCryptoCore,
   SheikhScene,
   AmazingDeals,
   CarouselMobile,
@@ -108,7 +108,7 @@ export default function Home() {
                     wordBreak: 'break-word',
                   }}
                 >
-                  Welcome to Sheikh Shop
+                  Welcome to Crypto Vault
                 </h1>
                 <p 
                   className="text-gray-300 mb-4 sm:mb-6 md:mb-8 leading-relaxed"
@@ -117,8 +117,8 @@ export default function Home() {
                     lineHeight: '1.6',
                   }}
                 >
-                  Experience luxury redefined with our curated collection of premium products,
-                  inspired by the elegance of Arabian heritage.
+                  A refined approach to digital investment,
+                  where security, trust, and innovation come together.
                 </p>
                 <div className="flex flex-wrap items-center gap-2 sm:gap-3 md:gap-4">
                   <Link href="/products">
@@ -154,7 +154,7 @@ export default function Home() {
                   minHeight: '200px',
                 }}
               >
-                <OptimizedPalmTree
+                <OptimizedCryptoCore
                   height="100%"
                   enableControls={true}
                   autoRotate={true}
