@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
+import ErrorBoundary from '../ErrorBoundary';
 import { type CryptoCoreProps } from './CryptoCore';
 
 const CryptoCore3D = dynamic<CryptoCoreProps>(() => import('./CryptoCore'), {
@@ -37,17 +38,33 @@ export default function OptimizedCryptoCore({
   enableControls = false,
 }: Props) {
   const [visible, setVisible] = useState(false);
+  const [isWebGLSupported, setIsWebGLSupported] = useState(true);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // Check for WebGL support
+    const canvas = document.createElement('canvas');
+    const supportsWebGL = !!(window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
+    if (!supportsWebGL) {
+      console.warn("WebGL is not supported on this device.");
+      setIsWebGLSupported(false);
+    }
+
     if (!ref.current) return;
     const observer = new IntersectionObserver(
-      ([entry]) => entry.isIntersecting && setVisible(true),
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
       { rootMargin: '120px' }
     );
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
+
+  const shouldRender3D = visible && isWebGLSupported;
 
   return (
     <div
@@ -55,7 +72,7 @@ export default function OptimizedCryptoCore({
       className={`relative w-full ${className}`}
       style={{ height }}
     >
-      {!visible && (
+      {!shouldRender3D && (
         <div className="absolute inset-0 rounded-2xl overflow-hidden shadow-2xl">
           <Image
             src={posterImage}
@@ -64,16 +81,27 @@ export default function OptimizedCryptoCore({
             className="object-cover"
             priority
           />
+          {!isWebGLSupported && (
+            <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+               <p className="text-white text-center p-4">3D visualization is not supported on your browser.</p>
+            </div>
+          )}
         </div>
       )}
 
-      {visible && (
+      {shouldRender3D && (
         <div className="w-full h-full rounded-2xl overflow-hidden shadow-2xl">
-          <CryptoCore3D
-            autoRotate={autoRotate}
-            intensity={intensity}
-            enableControls={enableControls}
-          />
+           <ErrorBoundary fallback={
+            <div className="w-full h-full bg-red-100 flex items-center justify-center rounded-2xl">
+              <p className="text-red-700">3D model failed to load.</p>
+            </div>
+          }>
+            <CryptoCore3D
+              autoRotate={autoRotate}
+              intensity={intensity}
+              enableControls={enableControls}
+            />
+          </ErrorBoundary>
         </div>
       )}
 
