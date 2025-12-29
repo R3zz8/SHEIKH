@@ -1,7 +1,8 @@
 'use client';
 
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Environment, Float, Sphere, Ring } from '@react-three/drei';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { OrbitControls, Float, Sphere, Ring } from '@react-three/drei';
+import { useRef } from 'react';
 import * as THREE from 'three';
 
 export interface CryptoCoreProps {
@@ -11,43 +12,51 @@ export interface CryptoCoreProps {
 }
 
 function Core() {
-  return (
-    <Float speed={1.5} rotationIntensity={0.6} floatIntensity={0.8}>
-      {/* Core Sphere */}
-      <Sphere args={[1.1, 64, 64]}>
-        <meshPhysicalMaterial
-          color="#16a34a"
-          roughness={0.2}
-          metalness={0.6}
-          transmission={0.6}
-          thickness={1}
-          clearcoat={1}
-          emissive="#22c55e"
-          emissiveIntensity={0.4}
-        />
-      </Sphere>
+  const ref = useRef<THREE.Group>(null!);
+  console.log('[CryptoCore] Core component mounted');
 
-      {/* Orbit Rings */}
-      {[1.8, 2.3, 2.8].map((radius, i) => (
-        <Ring
-          key={i}
-          args={[radius, radius + 0.03, 128]}
-          rotation={[
-            Math.PI / 2,
-            i * 0.6,
-            i * 0.3,
-          ]}
-        >
+  useFrame(() => {
+    // This log is intentionally commented out as it's too noisy for production,
+    // but is useful for debugging.
+    // console.log('[CryptoCore] useFrame tick');
+  });
+
+  return (
+    <group ref={ref}>
+      <Float speed={1.5} rotationIntensity={0.6} floatIntensity={0.8}>
+        {/* Core Sphere */}
+        <Sphere args={[1.1, 64, 64]}>
           <meshStandardMaterial
-            color="#22c55e"
+            color="#16a34a"
+            roughness={0.2}
+            metalness={0.6}
             emissive="#22c55e"
-            emissiveIntensity={0.6}
-            transparent
-            opacity={0.7}
+            emissiveIntensity={0.4}
           />
-        </Ring>
-      ))}
-    </Float>
+        </Sphere>
+
+        {/* Orbit Rings */}
+        {[1.8, 2.3, 2.8].map((radius, i) => (
+          <Ring
+            key={i}
+            args={[radius, radius + 0.03, 128]}
+            rotation={[
+              Math.PI / 2,
+              i * 0.6,
+              i * 0.3,
+            ]}
+          >
+            <meshStandardMaterial
+              color="#22c55e"
+              emissive="#22c55e"
+              emissiveIntensity={0.6}
+              transparent
+              opacity={0.7}
+            />
+          </Ring>
+        ))}
+      </Float>
+    </group>
   );
 }
 
@@ -56,8 +65,13 @@ export default function CryptoCore({
   intensity = 1,
   enableControls = false,
 }: CryptoCoreProps) {
+  console.log('[CryptoCore] CryptoCore component mounted');
+
   return (
     <Canvas
+      onCreated={({ gl }) => {
+        console.log('[CryptoCore] Canvas created', gl);
+      }}
       camera={{ position: [0, 0, 6], fov: 45 }}
       dpr={[1, 2]}
     >
@@ -72,8 +86,6 @@ export default function CryptoCore({
         autoRotate={autoRotate}
         autoRotateSpeed={0.6}
       />
-
-      <Environment preset="city" />
     </Canvas>
   );
 }
