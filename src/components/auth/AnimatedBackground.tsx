@@ -9,13 +9,13 @@ interface AnimatedBackgroundProps {
 export default function AnimatedBackground({ children }: AnimatedBackgroundProps) {
     return (
         <div className="relative min-h-screen w-full overflow-x-hidden">
-            {/* Luxury dark gradient background */}
-            <div className="absolute inset-0 bg-gradient-to-br from-[#2d1a0d] via-[#1a0e07] to-[#0f0804]">
+            {/* Rolex-inspired luxury green background */}
+            <div className="absolute inset-0 bg-gradient-to-br from-green-950 via-green-900 to-emerald-950">
                 {/* Decorative luxury orbs - top left */}
                 <motion.div
                     aria-hidden
                     className="pointer-events-none absolute -top-20 -left-20 h-64 w-64 rounded-full blur-3xl opacity-20"
-                    style={{ background: "radial-gradient(circle, rgba(245,158,11,0.4), rgba(245,158,11,0) 70%)" }}
+                    style={{ background: "radial-gradient(circle, rgba(16, 185, 129, 0.3), rgba(16, 185, 129, 0) 70%)" }}
                     animate={{ 
                         x: [0, 15, -8, 0], 
                         y: [0, 8, -12, 0],
@@ -28,7 +28,7 @@ export default function AnimatedBackground({ children }: AnimatedBackgroundProps
                 <motion.div
                     aria-hidden
                     className="pointer-events-none absolute -bottom-20 -right-20 h-80 w-80 rounded-full blur-3xl opacity-15"
-                    style={{ background: "radial-gradient(circle, rgba(180,83,9,0.3), rgba(180,83,9,0) 70%)" }}
+                    style={{ background: "radial-gradient(circle, rgba(5, 150, 105, 0.25), rgba(5, 150, 105, 0) 70%)" }}
                     animate={{ 
                         x: [0, -12, 8, 0], 
                         y: [0, -8, 12, 0],
@@ -41,7 +41,7 @@ export default function AnimatedBackground({ children }: AnimatedBackgroundProps
                 <motion.div
                     aria-hidden
                     className="pointer-events-none absolute top-1/2 left-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full blur-[120px] opacity-10"
-                    style={{ background: "radial-gradient(circle, rgba(245,158,11,0.3), rgba(245,158,11,0) 70%)" }}
+                    style={{ background: "radial-gradient(circle, rgba(6, 182, 212, 0.2), rgba(6, 182, 212, 0) 70%)" }}
                     animate={{ 
                         scale: [1, 1.08, 0.98, 1],
                         opacity: [0.1, 0.15, 0.08, 0.1]
@@ -53,7 +53,7 @@ export default function AnimatedBackground({ children }: AnimatedBackgroundProps
                 <motion.div
                     aria-hidden
                     className="pointer-events-none absolute top-1/4 right-1/4 h-32 w-32 rounded-full blur-2xl opacity-5"
-                    style={{ background: "radial-gradient(circle, rgba(180,83,9,0.2), rgba(180,83,9,0) 70%)" }}
+                    style={{ background: "radial-gradient(circle, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0) 70%)" }}
                     animate={{ 
                         rotate: [0, 360],
                         scale: [1, 1.2, 1]
@@ -64,7 +64,7 @@ export default function AnimatedBackground({ children }: AnimatedBackgroundProps
                 <motion.div
                     aria-hidden
                     className="pointer-events-none absolute bottom-1/4 left-1/4 h-24 w-24 rounded-full blur-2xl opacity-5"
-                    style={{ background: "radial-gradient(circle, rgba(245,158,11,0.2), rgba(245,158,11,0) 70%)" }}
+                    style={{ background: "radial-gradient(circle, rgba(5, 150, 105, 0.15), rgba(5, 150, 105, 0) 70%)" }}
                     animate={{ 
                         rotate: [360, 0],
                         scale: [1, 0.8, 1]
