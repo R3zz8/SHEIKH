@@ -191,3 +191,4 @@ CUSTOM_KEY="your-custom-key"
 4. **Use environment-specific values for different deployments**
 5. **Keep JWT_SECRET and NEXTAUTH_SECRET at least 32 characters long**
 6. **Use HTTPS URLs in production (https://yourdomain.com)**
+USDT_CONTRACT_ADDRESS=TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t
