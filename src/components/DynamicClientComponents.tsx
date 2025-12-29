@@ -15,11 +15,11 @@ export const EnhancedAISearch = dynamic(() => import('@/components/ai/EnhancedAI
 } as any);
 
 // Dynamically imported components for the Homepage
-export const OptimizedPalmTree = dynamic(() => import('@/components/3d/OptimizedPalmTree'), {
+export const OptimizedCryptoCore = dynamic(() => import('@/components/3d/OptimizedCryptoCore'), {
     ssr: false,
     preload: false,
     loading: () => <div className="w-full h-full bg-gray-900 rounded-lg animate-pulse" />,
-} as any);
+});
 
 export const SheikhScene = dynamic(() => import('@/components/sheikhui/SheikhScene'), {
     ssr: false,

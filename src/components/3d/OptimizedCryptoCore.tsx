@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
+import { type CryptoCoreProps } from './CryptoCore';
 
-const CryptoCore3D = dynamic(() => import('./CryptoCore'), {
+const CryptoCore3D = dynamic<CryptoCoreProps>(() => import('./CryptoCore'), {
   ssr: false,
   loading: () => (
     <div className="w-full h-full bg-gradient-to-br from-emerald-50 to-green-100 rounded-2xl flex items-center justify-center">
@@ -24,6 +25,7 @@ interface Props {
   intensity?: number;
   className?: string;
   posterImage?: string;
+  enableControls?: boolean;
 }
 
 export default function OptimizedCryptoCore({
@@ -32,6 +34,7 @@ export default function OptimizedCryptoCore({
   intensity = 1.2,
   className = '',
   posterImage = '/crypto-core-poster.jpg',
+  enableControls = false,
 }: Props) {
   const [visible, setVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -69,6 +72,7 @@ export default function OptimizedCryptoCore({
           <CryptoCore3D
             autoRotate={autoRotate}
             intensity={intensity}
+            enableControls={enableControls}
           />
         </div>
       )}

@@ -4,9 +4,10 @@ import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Environment, Float, Sphere, Ring } from '@react-three/drei';
 import * as THREE from 'three';
 
-interface CryptoCoreProps {
+export interface CryptoCoreProps {
   autoRotate?: boolean;
   intensity?: number;
+  enableControls?: boolean;
 }
 
 function Core() {
@@ -53,6 +54,7 @@ function Core() {
 export default function CryptoCore({
   autoRotate = true,
   intensity = 1,
+  enableControls = false,
 }: CryptoCoreProps) {
   return (
     <Canvas
@@ -66,7 +68,7 @@ export default function CryptoCore({
       <Core />
 
       <OrbitControls
-        enableZoom={false}
+        enableZoom={enableControls}
         autoRotate={autoRotate}
         autoRotateSpeed={0.6}
       />
