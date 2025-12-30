@@ -92,17 +92,17 @@ export default function RegisterPage() {
         footer={(
           <div className="space-y-4">
             {/* Main footer link */}
-            <div className="text-center text-sm text-slate-600">
+            <div className="text-center text-sm text-gray-400">
               Already have an account?{' '}
-              <Link href="/login" className="text-slate-600 hover:text-amber-600 transition-colors">Login here</Link>
+              <Link href="/login" className="text-gray-300 hover:text-gold-500 transition-colors font-medium">Login here</Link>
             </div>
             
             {/* Terms and Privacy links */}
-            <div className="text-center text-xs text-slate-500">
+            <div className="text-center text-xs text-gray-500">
               By creating an account, you agree to our{' '}
-              <Link href="/terms" className="hover:text-amber-600 transition-colors">Terms of Service</Link>
+              <Link href="/terms" className="hover:text-gold-500 transition-colors">Terms of Service</Link>
               {' '}and{' '}
-              <Link href="/privacy" className="hover:text-amber-600 transition-colors">Privacy Policy</Link>
+              <Link href="/privacy" className="hover:text-gold-500 transition-colors">Privacy Policy</Link>
             </div>
           </div>
         )}
@@ -114,7 +114,7 @@ export default function RegisterPage() {
             placeholder="John Doe"
             value={fullName}
             onChange={e => setFullName(e.target.value)}
-            icon={<User className="size-4 text-slate-400" aria-hidden />}
+            icon={<User className="size-4 text-gray-500" aria-hidden />}
             required
           />
 
@@ -124,7 +124,7 @@ export default function RegisterPage() {
             placeholder="you@example.com"
             value={email}
             onChange={e => setEmail(e.target.value)}
-            icon={<Mail className="size-4 text-slate-400" aria-hidden />}
+            icon={<Mail className="size-4 text-gray-500" aria-hidden />}
             error={email && !emailValid ? 'Invalid email address' : undefined}
             required
           />
@@ -132,7 +132,7 @@ export default function RegisterPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <PasswordField
               label="Password"
-              placeholder="At least 12 chars, upper/lower/number/special"
+              placeholder="Create a secure password"
               value={password}
               onChange={e => setPassword(e.target.value)}
               required
@@ -153,7 +153,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={!formValid || isPending}
-            className="group relative inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-medium px-4 py-2.5 shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2"
+            className="group relative inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white font-medium px-4 py-2.5 shadow-lg shadow-gold-500/10 hover:shadow-xl hover:shadow-gold-500/20 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-gold-400 focus:ring-offset-2 focus:ring-offset-gray-900"
             aria-busy={isPending}
           >
             <span className="mr-2">{isPending ? 'Creating account...' : 'Create account'}</span>
@@ -161,13 +161,13 @@ export default function RegisterPage() {
           </button>
 
           {message && (
-            <p className="text-center text-sm text-red-600" role="alert">{message}</p>
+            <p className="text-center text-sm text-red-500" role="alert">{message}</p>
           )}
 
           <div className="relative my-2">
-            <div className="absolute inset-0 flex items-center"><span className="w-full border-t border-slate-200" /></div>
+            <div className="absolute inset-0 flex items-center"><span className="w-full border-t border-gray-700" /></div>
             <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-white px-2 text-slate-500">Or continue with</span>
+              <span className="bg-[#1B1B1B] px-2 text-gray-500">Or continue with</span>
             </div>
           </div>
           <SocialAuthButtons showGoogle={false} showGithub={false} />
