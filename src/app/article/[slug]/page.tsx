@@ -156,251 +156,245 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 <JsonLd key={index} data={schema} />
             ))}
             
-            <div className="min-h-screen bg-gradient-to-br from-amber-950/95 via-stone-900/95 to-amber-950/95 relative overflow-hidden">
-                {/* Background effects */}
-                <div className="absolute inset-0">
-                    <div className="absolute inset-0 bg-gradient-radial from-amber-500/3 via-orange-500/2 to-yellow-500/3 pointer-events-none" />
-                    <div className="absolute inset-0 bg-gradient-to-b from-amber-500/2 via-transparent to-orange-500/2 pointer-events-none" />
-                </div>
-
-            <div className="relative z-10">
-                {/* Breadcrumbs */}
-                <div className="container mx-auto px-6 pt-8">
-                    <Breadcrumbs 
-                        title={article.title}
-                        category={article.category}
-                    />
-                </div>
-
-                {/* Hero Section with Full-Width Cover Image */}
-                {article.imageUrl && (
-                    <div className="relative w-full h-[60vh] md:h-[70vh] overflow-hidden">
-                        <Image
-                            src={article.imageUrl}
-                            alt={article.title}
-                            fill
-                            className="object-cover"
-                            sizes="100vw"
-                            priority
+            <div className="min-h-screen bg-background text-foreground">
+                <div className="relative z-10">
+                    {/* Breadcrumbs */}
+                    <div className="container mx-auto px-6 pt-8">
+                        <Breadcrumbs
+                            title={article.title}
+                            category={article.category}
                         />
-                        {/* Dark-to-transparent gradient overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                        
-                        {/* Article title overlay */}
-                        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12">
-                            <div className="container mx-auto">
-                                <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif text-white font-bold leading-tight mb-4">
-                                    {article.title}
-                                </h1>
+                    </div>
+
+                    {/* Hero Section with Full-Width Cover Image */}
+                    {article.imageUrl && (
+                        <div className="relative w-full h-[60vh] md:h-[70vh] overflow-hidden">
+                            <Image
+                                src={article.imageUrl}
+                                alt={article.title}
+                                fill
+                                className="object-cover"
+                                sizes="100vw"
+                                priority
+                            />
+                            {/* Dark-to-transparent gradient overlay */}
+                            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
+
+                            {/* Article title overlay */}
+                            <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12">
+                                <div className="container mx-auto">
+                                    <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif text-foreground font-bold leading-tight mb-4">
+                                        {article.title}
+                                    </h1>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                )}
+                    )}
 
-                <div className="container mx-auto px-6 py-8">
-                    <div className="max-w-6xl mx-auto">
-                        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-                            {/* Main Content */}
-                            <div className="lg:col-span-3">
-                                {/* Article Meta Information */}
-                                <div className="bg-white/8 backdrop-blur-sm rounded-2xl p-6 border border-white/15 mb-8">
-                                    <div className="flex flex-wrap items-center gap-6 text-gray-300 text-sm mb-4">
-                                        <div className="flex items-center gap-2">
-                                            <User className="w-4 h-4 text-amber-400" />
-                                            <span>By {authorName}</span>
-                                        </div>
-                                        <div className="flex items-center gap-2">
-                                            <Calendar className="w-4 h-4 text-amber-400" />
-                                            <span>{formatDate(article.publishedAt || article.createdAt)}</span>
-                                        </div>
-                                        <div className="flex items-center gap-2">
-                                            <Clock className="w-4 h-4 text-amber-400" />
-                                            <span>{readingTime} min read</span>
-                                        </div>
-                                        {article.category && (
+                    <div className="container mx-auto px-6 py-8">
+                        <div className="max-w-6xl mx-auto">
+                            <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                                {/* Main Content */}
+                                <div className="lg:col-span-3">
+                                    {/* Article Meta Information */}
+                                    <div className="bg-card rounded-2xl p-6 border border-border mb-8">
+                                        <div className="flex flex-wrap items-center gap-6 text-muted-foreground text-sm mb-4">
                                             <div className="flex items-center gap-2">
-                                                <Tag className="w-4 h-4 text-amber-400" />
-                                                <span className="bg-amber-500/20 text-amber-300 px-2 py-1 rounded-full text-xs">
-                                                    {article.category}
-                                                </span>
+                                                <User className="w-4 h-4 text-primary" />
+                                                <span>By {authorName}</span>
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                                <Calendar className="w-4 h-4 text-primary" />
+                                                <span>{formatDate(article.publishedAt || article.createdAt)}</span>
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                                <Clock className="w-4 h-4 text-primary" />
+                                                <span>{readingTime} min read</span>
+                                            </div>
+                                            {article.category && (
+                                                <div className="flex items-center gap-2">
+                                                    <Tag className="w-4 h-4 text-primary" />
+                                                    <span className="bg-primary/20 text-primary px-2 py-1 rounded-full text-xs">
+                                                        {article.category}
+                                                    </span>
+                                                </div>
+                                            )}
+                                        </div>
+
+                                        {/* Article Summary */}
+                                        <p className="text-lg text-muted-foreground leading-relaxed mb-4">
+                                            {article.summary}
+                                        </p>
+
+                                        {/* Keywords */}
+                                        {article.keywords && article.keywords.length > 0 && (
+                                            <div className="mb-4">
+                                                <h4 className="text-sm font-medium text-primary mb-2">Keywords:</h4>
+                                                <div className="flex flex-wrap gap-2">
+                                                    {article.keywords.map((keyword, index) => (
+                                                        <span
+                                                            key={index}
+                                                            className="bg-primary/20 text-primary px-3 py-1 rounded-full text-sm border border-primary/30"
+                                                        >
+                                                            {keyword}
+                                                        </span>
+                                                    ))}
+                                                </div>
                                             </div>
                                         )}
-                                    </div>
 
-                                    {/* Article Summary */}
-                                    <p className="text-lg text-gray-300 leading-relaxed mb-4">
-                                        {article.summary}
-                                    </p>
-
-                                    {/* Keywords */}
-                                    {article.keywords && article.keywords.length > 0 && (
-                                        <div className="mb-4">
-                                            <h4 className="text-sm font-medium text-amber-300 mb-2">Keywords:</h4>
+                                        {/* Tags */}
+                                        {article.tags && article.tags.length > 0 && (
                                             <div className="flex flex-wrap gap-2">
-                                                {article.keywords.map((keyword, index) => (
+                                                {article.tags.map((tag, index) => (
                                                     <span
                                                         key={index}
-                                                        className="bg-amber-500/20 text-amber-300 px-3 py-1 rounded-full text-sm border border-amber-500/30"
+                                                        className="bg-secondary text-muted-foreground px-3 py-1 rounded-full text-sm border border-border"
                                                     >
-                                                        {keyword}
+                                                        #{tag}
                                                     </span>
                                                 ))}
                                             </div>
-                                        </div>
-                                    )}
-
-                                    {/* Tags */}
-                                    {article.tags && article.tags.length > 0 && (
-                                        <div className="flex flex-wrap gap-2">
-                                            {article.tags.map((tag, index) => (
-                                                <span
-                                                    key={index}
-                                                    className="bg-white/10 text-gray-300 px-3 py-1 rounded-full text-sm border border-white/20"
-                                                >
-                                                    #{tag}
-                                                </span>
-                                            ))}
-                                        </div>
-                                    )}
-                                </div>
-
-                                {/* Article Content */}
-                                <div className="bg-white/8 backdrop-blur-sm rounded-2xl p-8 border border-white/15 mb-8">
-                                    <div className="prose prose-invert prose-lg max-w-none">
-                                        <div
-                                            className="text-gray-300 leading-relaxed space-y-6"
-                                            dangerouslySetInnerHTML={{ __html: processedContent }}
-                                        />
-                                    </div>
-                                </div>
-
-                                {/* Internal and External Links */}
-                                {(article.internalLinks.length > 0 || article.externalLinks.length > 0) && (
-                                    <div className="bg-white/8 backdrop-blur-sm rounded-2xl p-6 border border-white/15 mb-8">
-                                        <h3 className="text-xl font-semibold text-white mb-4">References</h3>
-                                        
-                                        {article.internalLinks.length > 0 && (
-                                            <div className="mb-6">
-                                                <h4 className="text-lg font-medium text-amber-300 mb-3 flex items-center gap-2">
-                                                    <LinkIcon className="w-5 h-5" />
-                                                    Internal Links
-                                                </h4>
-                                                <div className="space-y-2">
-                                                    {article.internalLinks.map((link, index) => (
-                                                        <a
-                                                            key={index}
-                                                            href={link}
-                                                            className="block text-blue-300 hover:text-blue-200 transition-colors"
-                                                        >
-                                                            {link}
-                                                        </a>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        )}
-
-                                        {article.externalLinks.length > 0 && (
-                                            <div>
-                                                <h4 className="text-lg font-medium text-amber-300 mb-3 flex items-center gap-2">
-                                                    <ExternalLink className="w-5 h-5" />
-                                                    External References
-                                                </h4>
-                                                <div className="space-y-2">
-                                                    {article.externalLinks.map((link, index) => (
-                                                        <a
-                                                            key={index}
-                                                            href={link}
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                            className="block text-blue-300 hover:text-blue-200 transition-colors"
-                                                        >
-                                                            {link}
-                                                            <ExternalLink className="w-3 h-3 inline ml-1" />
-                                                        </a>
-                                                    ))}
-                                                </div>
-                                            </div>
                                         )}
                                     </div>
-                                )}
-                            </div>
 
-                            {/* Sidebar */}
-                            <div className="lg:col-span-1">
-                                <div className="sticky top-24">
-                                    {/* Table of Contents */}
-                                    <div className="bg-white/8 backdrop-blur-sm rounded-2xl p-6 border border-white/15 mb-6">
-                                        <Suspense fallback={<div className="h-32 bg-white/5 rounded animate-pulse" />}>
-                                            <TableOfContents content={article.content} />
-                                        </Suspense>
-                                    </div>
-
-                                    {/* Social Sharing */}
-                                    <div className="bg-white/8 backdrop-blur-sm rounded-2xl p-6 border border-white/15">
-                                        <div className="flex items-center gap-2 mb-4">
-                                            <Share2 className="w-5 h-5 text-amber-400" />
-                                            <span className="text-white font-medium">Share Article</span>
+                                    {/* Article Content */}
+                                    <div className="bg-card rounded-2xl p-8 border border-border mb-8">
+                                        <div className="prose prose-invert prose-lg max-w-none">
+                                            <div
+                                                className="text-muted-foreground leading-relaxed space-y-6"
+                                                dangerouslySetInnerHTML={{ __html: processedContent }}
+                                            />
                                         </div>
-                                        <SocialSharing 
-                                            title={article.title}
-                                            url={`https://sheikhshops.com/article/${article.slug}`}
-                                            summary={article.summary}
-                                        />
                                     </div>
-                                </div>
-                            </div>
-                        </div>
 
-                        {/* Comments Section */}
-                        {article.comments && article.comments.length > 0 && (
-                            <div className="bg-white/8 backdrop-blur-sm rounded-2xl p-8 border border-white/15 mb-8">
-                                <div className="flex items-center gap-2 mb-6">
-                                    <MessageCircle className="w-5 h-5 text-amber-400" />
-                                    <h3 className="text-xl font-semibold text-white">
-                                        Comments ({article.comments.length})
-                                    </h3>
+                                    {/* Internal and External Links */}
+                                    {(article.internalLinks.length > 0 || article.externalLinks.length > 0) && (
+                                        <div className="bg-card rounded-2xl p-6 border border-border mb-8">
+                                            <h3 className="text-xl font-semibold text-foreground mb-4">References</h3>
+
+                                            {article.internalLinks.length > 0 && (
+                                                <div className="mb-6">
+                                                    <h4 className="text-lg font-medium text-primary mb-3 flex items-center gap-2">
+                                                        <LinkIcon className="w-5 h-5" />
+                                                        Internal Links
+                                                    </h4>
+                                                    <div className="space-y-2">
+                                                        {article.internalLinks.map((link, index) => (
+                                                            <a
+                                                                key={index}
+                                                                href={link}
+                                                                className="block text-primary/80 hover:text-primary transition-colors"
+                                                            >
+                                                                {link}
+                                                            </a>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            )}
+
+                                            {article.externalLinks.length > 0 && (
+                                                <div>
+                                                    <h4 className="text-lg font-medium text-primary mb-3 flex items-center gap-2">
+                                                        <ExternalLink className="w-5 h-5" />
+                                                        External References
+                                                    </h4>
+                                                    <div className="space-y-2">
+                                                        {article.externalLinks.map((link, index) => (
+                                                            <a
+                                                                key={index}
+                                                                href={link}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                className="block text-primary/80 hover:text-primary transition-colors"
+                                                            >
+                                                                {link}
+                                                                <ExternalLink className="w-3 h-3 inline ml-1" />
+                                                            </a>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </div>
+                                    )}
                                 </div>
-                                <div className="space-y-4">
-                                    {article.comments.map((comment) => (
-                                        <div key={comment.id} className="bg-white/5 rounded-lg p-4 border border-white/10">
-                                            <div className="flex items-center gap-2 mb-2">
-                                                <span className="text-amber-300 font-medium">
-                                                    {comment.author?.username || 'Anonymous'}
-                                                </span>
-                                                <span className="text-gray-400 text-sm">
-                                                    {formatDate(comment.createdAt)}
-                                                </span>
+
+                                {/* Sidebar */}
+                                <div className="lg:col-span-1">
+                                    <div className="sticky top-24">
+                                        {/* Table of Contents */}
+                                        <div className="bg-card rounded-2xl p-6 border border-border mb-6">
+                                            <Suspense fallback={<div className="h-32 bg-secondary rounded animate-pulse" />}>
+                                                <TableOfContents content={article.content} />
+                                            </Suspense>
+                                        </div>
+
+                                        {/* Social Sharing */}
+                                        <div className="bg-card rounded-2xl p-6 border border-border">
+                                            <div className="flex items-center gap-2 mb-4">
+                                                <Share2 className="w-5 h-5 text-primary" />
+                                                <span className="text-foreground font-medium">Share Article</span>
                                             </div>
-                                            <p className="text-gray-300">{comment.content}</p>
+                                            <SocialSharing
+                                                title={article.title}
+                                                url={`https://sheikhshops.com/article/${article.slug}`}
+                                                summary={article.summary}
+                                            />
                                         </div>
-                                    ))}
+                                    </div>
                                 </div>
                             </div>
-                        )}
 
-                        {/* Related Articles */}
-                        <Suspense fallback={<div className="h-64 bg-white/5 rounded-2xl animate-pulse" />}>
-                            <RelatedArticles 
-                                currentArticleId={article.id}
-                                category={article.category}
-                                tags={article.tags}
-                            />
-                        </Suspense>
+                            {/* Comments Section */}
+                            {article.comments && article.comments.length > 0 && (
+                                <div className="bg-card rounded-2xl p-8 border border-border mb-8">
+                                    <div className="flex items-center gap-2 mb-6">
+                                        <MessageCircle className="w-5 h-5 text-primary" />
+                                        <h3 className="text-xl font-semibold text-foreground">
+                                            Comments ({article.comments.length})
+                                        </h3>
+                                    </div>
+                                    <div className="space-y-4">
+                                        {article.comments.map((comment) => (
+                                            <div key={comment.id} className="bg-secondary rounded-lg p-4 border border-border">
+                                                <div className="flex items-center gap-2 mb-2">
+                                                    <span className="text-primary font-medium">
+                                                        {comment.author?.username || 'Anonymous'}
+                                                    </span>
+                                                    <span className="text-muted-foreground text-sm">
+                                                        {formatDate(comment.createdAt)}
+                                                    </span>
+                                                </div>
+                                                <p className="text-muted-foreground">{comment.content}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
 
-                        {/* Back to Articles */}
-                        <div className="text-center mt-12">
-                            <Link
-                                href="/article"
-                                className="inline-flex items-center gap-2 text-amber-300 hover:text-amber-200 transition-colors duration-300 group"
-                            >
-                                <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-300" />
-                                <span>Back to All Articles</span>
-                            </Link>
+                            {/* Related Articles */}
+                            <Suspense fallback={<div className="h-64 bg-card rounded-2xl animate-pulse" />}>
+                                <RelatedArticles
+                                    currentArticleId={article.id}
+                                    category={article.category}
+                                    tags={article.tags}
+                                />
+                            </Suspense>
+
+                            {/* Back to Articles */}
+                            <div className="text-center mt-12">
+                                <Link
+                                    href="/article"
+                                    className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors duration-300 group"
+                                >
+                                    <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-300" />
+                                    <span>Back to All Articles</span>
+                                </Link>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
         </>
     );
 } 

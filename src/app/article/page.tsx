@@ -33,23 +33,17 @@ export default async function ArticlesPage() {
 
     if (!articles || articles.length === 0) {
         return (
-            <div className="min-h-screen bg-gradient-to-br from-amber-950/95 via-stone-900/95 to-amber-950/95 relative overflow-hidden">
-                {/* Background effects matching header/footer */}
-                <div className="absolute inset-0">
-                    <div className="absolute inset-0 bg-gradient-radial from-amber-500/3 via-orange-500/2 to-yellow-500/3 pointer-events-none" />
-                    <div className="absolute inset-0 bg-gradient-to-b from-amber-500/2 via-transparent to-orange-500/2 pointer-events-none" />
-                </div>
-
-                <div className="relative z-10 container mx-auto px-6 py-16">
+            <div className="min-h-screen bg-background text-foreground">
+                <div className="container mx-auto px-6 py-16">
                     <div className="max-w-4xl mx-auto text-center">
-                        <h1 className="text-5xl md:text-6xl font-serif text-white mb-8 tracking-tight">
+                        <h1 className="text-5xl md:text-6xl font-serif text-foreground mb-8 tracking-tight">
                             Articles
                         </h1>
-                        <div className="bg-white/8 backdrop-blur-sm rounded-2xl p-12 border border-white/15">
-                            <p className="text-xl text-gray-300 mb-6">
+                        <div className="bg-card rounded-2xl p-12 border border-border">
+                            <p className="text-xl text-muted-foreground mb-6">
                                 No articles available at the moment.
                             </p>
-                            <p className="text-gray-400">
+                            <p className="text-muted-foreground/80">
                                 Check back soon for insightful content about our premium products.
                             </p>
                         </div>
@@ -60,16 +54,10 @@ export default async function ArticlesPage() {
     }
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-amber-950/95 via-stone-900/95 to-amber-950/95 relative overflow-hidden">
-            {/* Background effects matching header/footer */}
-            <div className="absolute inset-0">
-                <div className="absolute inset-0 bg-gradient-radial from-amber-500/3 via-orange-500/2 to-yellow-500/3 pointer-events-none" />
-                <div className="absolute inset-0 bg-gradient-to-b from-amber-500/2 via-transparent to-orange-500/2 pointer-events-none" />
-            </div>
-
-            <div className="relative z-10 container mx-auto px-6 py-16">
+        <div className="min-h-screen bg-background text-foreground">
+            <div className="container mx-auto px-6 py-16">
                 <div className="max-w-4xl mx-auto">
-                    <h1 className="text-5xl md:text-6xl font-serif text-white text-center mb-12 tracking-tight">
+                    <h1 className="text-5xl md:text-6xl font-serif text-foreground text-center mb-12 tracking-tight">
                         Articles
                     </h1>
 
