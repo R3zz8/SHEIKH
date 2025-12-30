@@ -6,49 +6,29 @@ import React from 'react';
 import { getProductsByCategory } from '@/lib/data/products';
 import { ProductCategoryType } from '@prisma/client';
 import { buildLanguageAlternates, getBaseUrl } from '@/lib/seo/hreflang';
+import { AlertTriangle } from 'lucide-react';
 
-/**
- * Generate metadata for product listing page
- */
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = getBaseUrl();
   const canonicalPath = '/products';
   const canonicalUrl = `${baseUrl}${canonicalPath}`;
   
   return {
-    title: 'Premium Products Collection | Sheikh Shop',
-    description: 'Discover our curated collection of premium dates, saffron, honey, and authentic Middle Eastern products. Exceptional quality with worldwide shipping.',
-    keywords: [
-      'premium products',
-      'dates',
-      'saffron',
-      'honey',
-      'luxury food',
-      'sheikh shop',
-      'middle eastern products',
-      'authentic products',
-      'organic dates',
-      'premium saffron',
-    ],
+    title: 'Digital Assets | Crypto Vault',
+    description: 'Explore a curated selection of leading digital assets. Securely manage your investments in USDT, TRON, and more with Crypto Vault.',
+    keywords: ['digital assets', 'cryptocurrency', 'USDT', 'TRON', 'invest', 'crypto portfolio'],
     openGraph: {
-      title: 'Premium Products Collection | Sheikh Shop',
-      description: 'Discover our curated collection of premium Middle Eastern products.',
+      title: 'Digital Assets | Crypto Vault',
+      description: 'Explore a curated selection of leading digital assets.',
       type: 'website',
       url: canonicalUrl,
-      siteName: 'Sheikh Shop',
-      images: [
-        {
-          url: `${baseUrl}/og-products.jpg`,
-          width: 1200,
-          height: 630,
-          alt: 'Premium Products Collection - Sheikh Shop',
-        },
-      ],
+      siteName: 'Crypto Vault',
+      images: [{ url: `${baseUrl}/og-products.jpg`, width: 1200, height: 630, alt: 'Digital Assets - Crypto Vault' }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Premium Products Collection | Sheikh Shop',
-      description: 'Discover our curated collection of premium Middle Eastern products.',
+      title: 'Digital Assets | Crypto Vault',
+      description: 'Explore a curated selection of leading digital assets.',
       images: [`${baseUrl}/og-products.jpg`],
     },
     alternates: {
@@ -58,11 +38,9 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-// Use ISR for better performance instead of force-dynamic
 export const revalidate = 3600; // Revalidate every hour
 
 function serializeProducts(products: any[]) {
-  if (!products) return [];
   return products.map(product => ({
     ...product,
     basePrice: toNumber(product.basePrice),
@@ -79,69 +57,35 @@ export default async function Products() {
   try {
     const [data, units] = await Promise.all([
       getProductsByCategory(ProductCategoryType.SheikhFood),
-      prisma.unit.findMany({
-        where: {
-          isActive: true,
-        },
-        orderBy: {
-          sortOrder: 'asc',
-        },
-      }),
+      prisma.unit.findMany({ where: { isActive: true }, orderBy: { sortOrder: 'asc' } }),
     ]);
 
-    // Validate that we received data
-    if (!data || !Array.isArray(data)) {
-      console.error('Invalid data received from Prisma query');
+    if (!Array.isArray(data)) {
       throw new Error('Invalid data format received');
     }
 
-    const serializedProducts = serializeProducts(data);
-
     return (
-      <div className="min-h-screen">
+      <div className="min-h-screen bg-background text-foreground">
         <ProductListView
-          products={serializedProducts}
+          products={serializeProducts(data)}
           units={units}
-          title="Sheikh Food"
-          subtitle="Explore our premium selection of gourmet dates, nuts, and high-quality food items sourced with exceptional care."
+          title="Digital Assets"
+          subtitle="Explore our supported digital assets and start building your portfolio."
         />
       </div>
     );
   } catch (error) {
-    // Enhanced error logging and handling
-    console.error('Failed to fetch products:', {
-      error: error instanceof Error ? error.message : 'Unknown error',
-      stack: error instanceof Error ? error.stack : undefined,
-      timestamp: new Date().toISOString(),
-    });
-
-    // Return a user-friendly error page
+    console.error('Failed to fetch products:', error);
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-center p-8">
-          <div className="mb-4">
-            <svg
-              className="mx-auto h-12 w-12 text-gray-400"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-              />
-            </svg>
-          </div>
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">Error Loading Products</h1>
-          <p className="text-gray-600 mb-6">
-            We encountered an issue while loading the products. Please refresh the page to try again.
+      <div className="min-h-screen flex items-center justify-center bg-background text-foreground">
+        <div className="text-center p-8 max-w-lg mx-auto bg-card border border-destructive/20 rounded-lg">
+          <AlertTriangle className="mx-auto h-12 w-12 text-destructive mb-4" />
+          <h1 className="text-2xl font-bold text-foreground mb-2">Error Loading Assets</h1>
+          <p className="text-muted-foreground mb-6">
+            We encountered an issue while loading the available digital assets. Please try again later.
           </p>
-          <div className="text-sm text-gray-500">
+          <div className="text-xs text-muted-foreground/80">
             <p>If the problem persists, please contact support.</p>
-            <p className="mt-2">Error: {error instanceof Error ? error.message : 'Unknown error'}</p>
           </div>
         </div>
       </div>

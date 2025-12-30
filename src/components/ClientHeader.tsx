@@ -125,135 +125,92 @@ export default function ClientHeader() {
         className={cn(
           'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
           hasMounted && isScrolled
-            ? 'bg-primary-700/98 backdrop-blur-2xl shadow-lg'
-            : 'bg-primary-700/95 backdrop-blur-xl',
-          isMobileMenuOpen && 'z-40'
+            ? 'bg-background/80 backdrop-blur-lg'
+            : 'bg-transparent',
+          'border-b border-transparent',
+          hasMounted && isScrolled && 'border-border'
         )}
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-700/95 via-primary-900/95 to-primary-700/95 backdrop-blur-2xl border-b border-primary-200/10" />
-        <div className="absolute inset-0 bg-gradient-radial from-green-500/3 via-emerald-500/2 to-teal-500/3 pointer-events-none" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-8">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="flex items-center justify-between h-20">
-
             {/* LOGO */}
             <div className="flex items-center gap-3">
-              <div className="relative">
-                <Crown className="w-8 h-8 text-emerald-300" />
-                <div className="absolute inset-0 blur-xl bg-emerald-400 opacity-60" />
-              </div>
-              <Link href="/" className="font-bold text-2xl bg-gradient-to-r from-emerald-100 via-green-100 to-teal-100 bg-clip-text text-transparent">
-                Sheikh Shop
+              <Link href="/" className="flex items-center gap-3 group">
+                <div className="relative">
+                  <Crown className="w-8 h-8 text-primary transition-colors duration-300 group-hover:text-primary/80" />
+                  <div className="absolute inset-0 blur-lg bg-primary opacity-50 transition-opacity duration-300 group-hover:opacity-70" />
+                </div>
+                <span className="font-bold text-2xl text-foreground transition-colors duration-300 group-hover:text-foreground/80">
+                  Sheikh Shop
+                </span>
               </Link>
             </div>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-1">
+            <div className="hidden lg:flex items-center gap-2">
               {navigation.map((item) => {
                 const Icon = item.icon;
                 const active = isActive(item.href);
 
+                const linkClasses = cn(
+                  'relative group px-4 py-2 rounded-md flex items-center gap-2 text-sm font-medium transition-colors duration-300',
+                  active
+                    ? 'text-primary'
+                    : 'text-muted-foreground hover:text-foreground'
+                );
+
                 if (!item.subItems) {
                   return (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      className={cn(
-                        'relative group px-6 py-3 rounded-xl flex items-center gap-2 text-sm',
-                        active
-                          ? 'bg-gradient-to-r from-primary-600 to-emerald-600 text-white shadow-lg shadow-emerald-500/30'
-                          : 'text-gray-300 hover:bg-white/8 backdrop-blur-sm'
-                      )}
-                    >
+                    <Link key={item.name} href={item.href} className={linkClasses}>
                       <Icon className="w-4 h-4" />
-                      {item.name}
+                      <span>{item.name}</span>
+                      {active && <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-primary rounded-full" />}
                     </Link>
                   );
                 }
 
-                if (item.name === 'Products') {
-                  return (
-                    <div
-                      ref={productsRef}
-                      key={item.name}
-                      className="relative group"
-                      onMouseEnter={() => setIsProductsOpen(true)}
-                    >
+                const DropdownContent = (
+                  <div className="absolute left-0 mt-2 w-48 bg-card border border-border rounded-md shadow-lg z-50 animate-fadeIn p-2">
+                    {item.subItems.map((subItem) => (
                       <Link
-                        href={item.href}
-                        className={cn(
-                          'relative px-6 py-3 rounded-xl flex items-center gap-2 text-sm cursor-pointer',
-                          active || isProductsOpen
-                            ? 'bg-gradient-to-r from-primary-600 to-emerald-600 text-white shadow-lg shadow-emerald-500/30'
-                            : 'text-gray-300 hover:bg-white/8 backdrop-blur-sm'
-                        )}
+                        key={subItem.name}
+                        href={subItem.href}
+                        className="flex items-center gap-3 px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground rounded-md transition-colors duration-200"
                       >
-                        <Icon className="w-4 h-4" />
-                        {item.name}
-                        <ChevronDown className="w-4 h-4" />
+                        {item.name === 'About Us' && (
+                          subItem.name === 'Privacy Policy' ?
+                          <Lock className="w-4 h-4 text-primary" /> :
+                          <Mail className="w-4 h-4 text-primary" />
+                        )}
+                        <span>{subItem.name}</span>
                       </Link>
+                    ))}
+                  </div>
+                );
 
-                      {isProductsOpen && (
-                        <div
-                          onMouseLeave={() => setIsProductsOpen(false)}
-                          className="absolute left-0 mt-2 w-[140px] bg-gradient-to-r from-primary-600 to-emerald-600 backdrop-blur-xl border border-emerald-600 rounded-2xl shadow-2xl z-50 animate-fadeIn py-2"
-                        >
-                          {item.subItems.map((subItem) => (
-                            <Link
-                              key={subItem.name}
-                              href={subItem.href}
-                              className="flex items-center gap-2 px-4 py-2 text-white hover:bg-emerald-800/50 rounded-lg text-xs"
-                            >
-                              {subItem.name}
-                            </Link>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  );
-                }
+                const handleMouseEnter = item.name === 'Products' ? () => setIsProductsOpen(true) : () => setIsAboutOpen(true);
+                const handleMouseLeave = item.name === 'Products' ? () => setIsProductsOpen(false) : () => setIsAboutOpen(false);
+                const isOpen = item.name === 'Products' ? isProductsOpen : isAboutOpen;
+                const ref = item.name === 'Products' ? productsRef : aboutRef;
 
                 return (
                   <div
-                    ref={aboutRef}
+                    ref={ref}
                     key={item.name}
                     className="relative group"
-                    onMouseEnter={() => setIsAboutOpen(true)}
+                    onMouseEnter={handleMouseEnter}
+                    onMouseLeave={handleMouseLeave}
                   >
                     <Link
                       href={item.href}
-                      className={cn(
-                        'relative px-6 py-3 rounded-xl flex items-center gap-2 text-sm cursor-pointer',
-                        active || isAboutOpen
-                          ? 'bg-gradient-to-r from-primary-600 to-emerald-600 text-white shadow-lg shadow-emerald-500/30'
-                          : 'text-gray-300 hover:bg-white/8 backdrop-blur-sm'
-                      )}
+                      className={cn(linkClasses, 'cursor-pointer')}
                     >
                       <Icon className="w-4 h-4" />
-                      {item.name}
-                      <ChevronDown className="w-4 h-4" />
+                      <span>{item.name}</span>
+                      <ChevronDown className={cn('w-4 h-4 transition-transform duration-300', isOpen && 'rotate-180')} />
+                      {(active || isOpen) && <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-primary rounded-full" />}
                     </Link>
-
-                    {isAboutOpen && (
-                      <div
-                        onMouseLeave={() => setIsAboutOpen(false)}
-                        className="absolute left-0 mt-2 w-[140px] bg-gradient-to-r from-primary-600 to-emerald-600 backdrop-blur-xl border border-emerald-600 rounded-2xl shadow-2xl z-50 animate-fadeIn py-2"
-                      >
-                        {item.subItems.map((subItem) => (
-                          <Link
-                            key={subItem.name}
-                            href={subItem.href}
-                            className="flex items-center gap-2 px-4 py-2 text-white hover:bg-emerald-800/50 rounded-lg text-xs"
-                          >
-                            {subItem.name === 'Privacy Policy' ? (
-                              <Lock className="w-4 h-4" />
-                            ) : (
-                              <Mail className="w-4 h-4" />
-                            )}
-                            {subItem.name}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
+                    {isOpen && DropdownContent}
                   </div>
                 );
               })}
@@ -267,23 +224,18 @@ export default function ClientHeader() {
 
               {!user && (
                 <div className="hidden md:flex items-center gap-3">
-                  <Link href="/login">
-                    <button className="px-5 py-2.5 rounded-xl bg-primary-800/50 border border-primary-600 text-primary-100 font-medium">
-                      Sign In
-                    </button>
+                  <Link href="/login" className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+                    Sign In
                   </Link>
-
-                  <Link href="/register">
-                    <button className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-primary-600 to-emerald-600 text-white font-bold shadow-lg shadow-emerald-500/30">
-                      Get Started
-                    </button>
+                  <Link href="/register" className="px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors">
+                    Get Started
                   </Link>
                 </div>
               )}
 
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="lg:hidden w-12 h-12 rounded-xl flex items-center justify-center bg-white/8 backdrop-blur-sm border border-white/20 text-white"
+                className="lg:hidden w-10 h-10 rounded-md flex items-center justify-center bg-secondary text-foreground"
                 aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
               >
                 {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

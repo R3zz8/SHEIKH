@@ -120,16 +120,14 @@ export default function RootLayout({
         <ErrorBoundary>
           <ReactQueryProvider>
             <CurrencyProvider>
-              <div className="flex flex-col min-h-screen">
+              <div className="flex flex-col min-h-screen bg-background text-foreground">
                 <ClientHeader />
-                <div className="sticky top-20 z-40 w-full bg-green-950/90 backdrop-blur supports-[backdrop-filter]:bg-green-950/70 border-b border-green-200/10">
-                  <div className="max-w-7xl mx-auto px-6 md:px-8 py-3 flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
-                    <div className="w-full md:max-w-xl">
-                      <EnhancedAISearch showAdvancedOptions={false} showVRStoreButton={true} />
-                    </div>
+                <div className="sticky top-20 z-30 w-full bg-background/80 backdrop-blur-lg border-b border-border">
+                  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+                    <EnhancedAISearch showAdvancedOptions={false} showVRStoreButton={true} />
                   </div>
                 </div>
-                <main id="main-content" className="flex-1 pt-20 pb-20 md:pb-0">
+                <main id="main-content" className="flex-1">
                   {children}
                 </main>
                 <Footer />
