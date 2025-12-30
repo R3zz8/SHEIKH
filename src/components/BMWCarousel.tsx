@@ -2,7 +2,7 @@
 
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Pagination, EffectCoverflow } from 'swiper/modules';
+import { Pagination, EffectCoverflow, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/effect-coverflow';
 import 'swiper/css/pagination';
@@ -23,7 +23,7 @@ const images = [
 
 const slides: Slide[] = images.map((image, index) => ({
   id: index + 1,
-  title: `Class ${String.fromCharCode(65 + index)}`, // A, B, C, ...
+  title: `Asset Class ${String.fromCharCode(65 + index)}`,
   image,
 }));
 
@@ -35,29 +35,24 @@ export default function BMWCarousel() {
   }
 
   return (
-    <div
-      className="hidden lg:flex min-h-screen items-center justify-center p-4"
-      style={{ backgroundColor: '#3E1F0F' }}
-    >
-      <div className="w-full max-w-6xl">
+    <div className="hidden lg:flex min-h-screen items-center justify-center p-4 bg-background">
+      <div className="w-full max-w-7xl">
         <Swiper
           effect="coverflow"
           grabCursor={true}
           centeredSlides={true}
-          slidesPerView={2.75}
-          speed={600}
+          slidesPerView={2.5}
+          speed={800}
           loop={true}
-          modules={[EffectCoverflow, Pagination]}
-          pagination={{
-            el: '.custom-pagination',
-            clickable: false,
-          }}
+          modules={[EffectCoverflow, Pagination, Autoplay]}
+          autoplay={{ delay: 4000, disableOnInteraction: false }}
+          pagination={{ el: '.custom-pagination', clickable: true }}
           coverflowEffect={{
-            rotate: 10,
-            stretch: 0,
-            depth: 100,
-            modifier: 3,
-            slideShadows: true,
+            rotate: 0,
+            stretch: 80,
+            depth: 200,
+            modifier: 1,
+            slideShadows: false,
           }}
           className="pb-16"
         >
@@ -65,24 +60,23 @@ export default function BMWCarousel() {
             <SwiperSlide key={slide.id}>
               {({ isActive }) => (
                 <div
-                  className="relative h-96 rounded-2xl overflow-hidden filter grayscale-[0.6] bg-cover bg-center flex flex-col justify-end items-center pb-20"
-                  style={{
-                    backgroundImage: `url('${slide.image}')`,
-                  }}
+                  className="relative h-[500px] rounded-lg overflow-hidden bg-cover bg-center transition-all duration-500"
+                  style={{ backgroundImage: `url('${slide.image}')` }}
                 >
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
                   <div
-                    className={`text-center transition-opacity duration-300 ${
+                    className={`absolute bottom-0 left-0 right-0 text-center p-8 transition-opacity duration-500 ${
                       isActive ? 'opacity-100' : 'opacity-0'
                     }`}
                   >
-                    <h2 className="text-white text-xl font-normal uppercase tracking-wider mb-2">
+                    <h2 className="text-foreground text-2xl font-semibold uppercase tracking-wider mb-4">
                       {slide.title}
                     </h2>
                     <a
                       href="#"
-                      className="inline-block px-7 py-2 bg-white text-[#717171] font-medium text-sm uppercase rounded-full hover:text-[#005baa] transition-colors"
+                      className="inline-block px-8 py-3 bg-primary text-primary-foreground font-medium text-sm uppercase rounded-md hover:bg-primary/90 transition-colors"
                     >
-                      explore
+                      Explore
                     </a>
                   </div>
                 </div>
@@ -90,9 +84,16 @@ export default function BMWCarousel() {
             </SwiperSlide>
           ))}
         </Swiper>
-
-        <div className="custom-pagination flex justify-center gap-2 mt-8 scale-150"></div>
+        <div className="custom-pagination flex justify-center gap-2 mt-4"></div>
       </div>
+      <style jsx global>{`
+        .custom-pagination .swiper-pagination-bullet {
+          width: 10px; height: 10px; background-color: #2A2A2A; opacity: 1;
+        }
+        .custom-pagination .swiper-pagination-bullet-active {
+          background-color: #D4AF37;
+        }
+      `}</style>
     </div>
   );
 }

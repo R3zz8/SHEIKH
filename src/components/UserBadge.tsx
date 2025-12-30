@@ -1,9 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { UserCircle2, User2, Smile, Crown, Shield, Settings, LogOut, Sparkles, Trophy } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
@@ -40,98 +39,39 @@ interface UserBadgeProps {
   variant?: 'default' | 'compact' | 'mobile';
 }
 
-export default function UserBadge({
-  user,
-  onLogout,
-  className,
-  variant = 'default'
-}: UserBadgeProps) {
+export default function UserBadge({ user, onLogout, className, variant = 'default' }: UserBadgeProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [xp, setXp] = useState<number | null>(null);
   const [level, setLevel] = useState<number | null>(null);
 
-  // Get display name (username, full name, or email fallback)
-  const getDisplayName = () => {
-    if (user.username) return user.username;
-    if (user.firstName && user.lastName) return `${user.firstName} ${user.lastName}`;
-    if (user.firstName) return user.firstName;
-    return user.email.split('@')[0]; // Use email prefix as fallback
-  };
+  const getDisplayName = () => user.username || `${user.firstName} ${user.lastName}`.trim() || user.email.split('@')[0];
+  const getInitials = () => (user.firstName?.[0] || '') + (user.lastName?.[0] || '') || user.username?.[0] || user.email[0] || 'U';
 
-  // Get initials for avatar fallback
-  const getInitials = () => {
-    if (user.firstName && user.lastName) {
-      return `${user.firstName[0]}${user.lastName[0]}`.toUpperCase();
-    }
-    if (user.firstName) {
-      return user.firstName[0]?.toUpperCase() || 'U';
-    }
-    if (user.username) {
-      return user.username[0]?.toUpperCase() || 'U';
-    }
-    return user.email[0]?.toUpperCase() || 'U';
-  };
-
-  // Get gender-based icon
-  const getGenderIcon = () => {
-    switch (user.gender) {
-      case 'MALE':
-        return User2;
-      case 'FEMALE':
-        return UserCircle2;
-      case 'OTHER':
-        return Smile;
-      default:
-        return UserCircle2;
-    }
-  };
-
-  // Get role-based styling and icon
   const getRoleInfo = () => {
     switch (user.role) {
-      case 'SUPERADMIN':
-        return { icon: Crown, color: 'text-amber-400', bg: 'bg-amber-400/10', label: 'Super Admin' };
-      case 'ADMIN':
-        return { icon: Shield, color: 'text-red-400', bg: 'bg-red-400/10', label: 'Administrator' };
-      case 'MODERATOR':
-        return { icon: Shield, color: 'text-blue-400', bg: 'bg-blue-400/10', label: 'Moderator' };
-      case 'EDITOR':
-        return { icon: Settings, color: 'text-green-400', bg: 'bg-green-400/10', label: 'Editor' };
-      default:
-        return { icon: User2, color: 'text-gray-400', bg: 'bg-gray-400/10', label: 'User' };
+      case 'SUPERADMIN': return { icon: Crown, color: 'text-primary', bg: 'bg-primary/10', label: 'Super Admin' };
+      case 'ADMIN': return { icon: Shield, color: 'text-destructive', bg: 'bg-destructive/10', label: 'Administrator' };
+      default: return { icon: User2, color: 'text-muted-foreground', bg: 'bg-secondary', label: 'User' };
     }
   };
 
   const roleInfo = getRoleInfo();
-  const GenderIcon = getGenderIcon();
   const displayName = getDisplayName();
-  const initials = getInitials();
+  const initials = getInitials().toUpperCase();
 
-  // Load gamification summary lazily when dropdown opens
   useEffect(() => {
-    let mounted = true;
-    const fetchProfile = async () => {
-      if (!isOpen) return;
-      try {
-        const response = await fetch(`/api/user/profile/${user.id}`);
-        if (!response.ok) {
-          throw new Error('Failed to fetch profile');
-        }
-        const profile = await response.json();
-
-        if (mounted && profile) {
+    if (isOpen) {
+      fetch(`/api/user/profile/${user.id}`)
+        .then(res => res.ok ? res.json() : Promise.reject('Failed to fetch'))
+        .then(profile => {
           setXp(profile.experiencePoints ?? 0);
           setLevel(profile.level ?? 1);
-        }
-      } catch {
-        if (mounted) {
+        })
+        .catch(() => {
           setXp(null);
           setLevel(null);
-        }
-      }
-    };
-    fetchProfile();
-    return () => { mounted = false; };
+        });
+    }
   }, [isOpen, user.id]);
 
   if (variant === 'compact') {
@@ -139,187 +79,67 @@ export default function UserBadge({
       <TooltipProvider>
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button
-              variant="ghost"
-              size="sm"
-              className={cn(
-                'h-8 w-8 rounded-full p-0',
-                'bg-white/8 backdrop-blur-sm border border-white/20',
-                'hover:bg-white/12 hover:border-white/30',
-                'transition-all duration-300',
-                className
-              )}
-            >
-              <Avatar className="h-8 w-8">
+            <Button variant="ghost" size="icon" className={cn('h-9 w-9 rounded-full', className)}>
+              <Avatar className="h-9 w-9">
                 <AvatarImage src={user.profilePicture || undefined} alt={displayName} />
-                <AvatarFallback className="bg-gradient-to-br from-amber-400 to-orange-400 text-white text-xs font-semibold">
-                  {initials}
-                </AvatarFallback>
+                <AvatarFallback className="bg-primary text-primary-foreground text-xs font-semibold">{initials}</AvatarFallback>
               </Avatar>
             </Button>
           </TooltipTrigger>
-          <TooltipContent side="bottom" className="bg-amber-950/95 backdrop-blur-xl border border-amber-200/20">
-            <div className="flex items-center gap-2">
-              <GenderIcon className="w-4 h-4 text-amber-300" />
-              <span className="text-white font-medium">{displayName}</span>
-            </div>
-          </TooltipContent>
+          <TooltipContent side="bottom"><p>{displayName}</p></TooltipContent>
         </Tooltip>
       </TooltipProvider>
-    );
-  }
-
-  if (variant === 'mobile') {
-    return (
-      <div className={cn(
-        'flex items-center gap-3 p-4 bg-white/8 backdrop-blur-sm rounded-xl border border-white/20',
-        'transition-all duration-300 hover:bg-white/12',
-        className
-      )}>
-        <Avatar className="h-10 w-10">
-          <AvatarImage src={user.profilePicture || undefined} alt={displayName} />
-          <AvatarFallback className="bg-gradient-to-br from-amber-400 to-orange-400 text-white font-semibold">
-            {initials}
-          </AvatarFallback>
-        </Avatar>
-        <div className="flex-1 min-w-0">
-          <p className="text-white font-medium truncate">{displayName}</p>
-          <div className="flex items-center gap-2">
-            <GenderIcon className="w-3 h-3 text-amber-300" />
-            <span className="text-gray-400 text-sm truncate">{roleInfo.label}</span>
-          </div>
-        </div>
-      </div>
     );
   }
 
   return (
     <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
       <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          className={cn(
-            'flex items-center gap-3 px-3 py-2 rounded-xl',
-            'bg-white/8 backdrop-blur-sm border border-white/20',
-            'hover:bg-white/12 hover:border-white/30',
-            'transition-all duration-300',
-            'focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2',
-            className
-          )}
-        >
+        <Button variant="ghost" className={cn('flex items-center gap-3 px-3 py-2 rounded-md', className)}>
           <Avatar className="h-8 w-8">
             <AvatarImage src={user.profilePicture || undefined} alt={displayName} />
-            <AvatarFallback className="bg-gradient-to-br from-amber-400 to-orange-400 text-white text-sm font-semibold">
-              {initials}
-            </AvatarFallback>
+            <AvatarFallback className="bg-primary text-primary-foreground text-sm font-semibold">{initials}</AvatarFallback>
           </Avatar>
-
           <div className="hidden sm:flex flex-col items-start">
-            <span className="text-white font-medium text-sm leading-tight">
-              {displayName}
-            </span>
-            <div className="flex items-center gap-1">
-              <GenderIcon className="w-3 h-3 text-amber-300" />
-              <span className="text-gray-400 text-xs">{roleInfo.label}</span>
-            </div>
+            <span className="text-foreground font-medium text-sm leading-tight">{displayName}</span>
+            <span className="text-muted-foreground text-xs">{roleInfo.label}</span>
           </div>
-
-          <div className={cn(
-            'w-2 h-2 rounded-full',
-            roleInfo.bg,
-            roleInfo.color.replace('text-', 'border-')
-          )} />
         </Button>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent
-        align="end"
-        className={cn(
-          'w-64 bg-amber-950/95 backdrop-blur-xl border border-amber-200/20',
-          'shadow-2xl shadow-black/20'
-        )}
-      >
-        <DropdownMenuLabel className="p-4">
+      <DropdownMenuContent align="end" className="w-64">
+        <DropdownMenuLabel className="p-3">
           <div className="flex items-center gap-3">
-            <Avatar className="h-12 w-12">
+            <Avatar className="h-10 w-10">
               <AvatarImage src={user.profilePicture || undefined} alt={displayName} />
-              <AvatarFallback className="bg-gradient-to-br from-amber-400 to-orange-400 text-white font-semibold">
-                {initials}
-              </AvatarFallback>
+              <AvatarFallback className="bg-primary text-primary-foreground font-semibold">{initials}</AvatarFallback>
             </Avatar>
-            <div className="flex-1 min-w-0">
-              <p className="text-white font-semibold truncate">{displayName}</p>
-              <p className="text-gray-400 text-sm truncate">{user.email}</p>
-              <div className="flex items-center gap-2 mt-1">
-                <GenderIcon className="w-3 h-3 text-amber-300" />
-                <span className={cn('text-xs px-2 py-1 rounded-full', roleInfo.bg, roleInfo.color)}>
-                  {roleInfo.label}
-                </span>
-              </div>
+            <div>
+              <p className="font-semibold truncate">{displayName}</p>
+              <p className="text-muted-foreground text-sm truncate">{user.email}</p>
             </div>
           </div>
         </DropdownMenuLabel>
 
-        <DropdownMenuSeparator className="bg-amber-200/20" />
+        <DropdownMenuSeparator />
 
-        {/* Gamification summary */}
-        <div className="px-4 py-3 text-sm text-gray-300">
-          <div className="flex items-center justify-between mb-2">
-            <span className="flex items-center gap-2">
-              <Crown className="w-4 h-4 text-amber-400" />
-              Level
-            </span>
-            <span className="font-semibold text-white">{level ?? '--'}</span>
+        <div className="px-3 py-2 text-sm">
+          <div className="flex items-center justify-between">
+            <span className="flex items-center gap-2 text-muted-foreground"><Crown className="w-4 h-4 text-primary" /> Level</span>
+            <span className="font-semibold">{level ?? '--'}</span>
           </div>
-          <div className="flex items-center justify-between mb-2">
-            <span className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-400" />
-              XP
-            </span>
-            <span className="font-semibold text-white">{xp?.toLocaleString() ?? '--'}</span>
+          <div className="flex items-center justify-between mt-1">
+            <span className="flex items-center gap-2 text-muted-foreground"><Sparkles className="w-4 h-4 text-primary" /> XP</span>
+            <span className="font-semibold">{xp?.toLocaleString() ?? '--'}</span>
           </div>
-          {level && xp && (
-            <div className="mt-3 mb-3">
-              <div className="flex justify-between text-xs text-gray-400 mb-1">
-                <span>Progress to next level</span>
-                <span>{xp} / {Math.floor(Math.sqrt(level * 100) + 1) * 100} XP</span>
-              </div>
-              <div className="w-full bg-gray-700 rounded-full h-2">
-                <div 
-                  className="bg-gradient-to-r from-amber-400 to-orange-400 h-2 rounded-full transition-all duration-300"
-                  style={{ 
-                    width: `${Math.min(100, ((xp % 100) / 100) * 100)}%` 
-                  }}
-                />
-              </div>
-            </div>
-          )}
-          <Link href="/leaderboard" className="text-amber-300 hover:text-amber-200 flex items-center gap-2">
-            <Trophy className="w-4 h-4" />
-            View Leaderboard
-          </Link>
         </div>
 
-        <DropdownMenuSeparator className="bg-amber-200/20" />
-
-        <DropdownMenuItem className="flex items-center gap-3 p-3 text-gray-300 hover:text-white hover:bg-white/8 transition-colors">
-          <Settings className="w-4 h-4" />
-          <span>Account Settings</span>
-        </DropdownMenuItem>
-
-        <DropdownMenuItem className="flex items-center gap-3 p-3 text-gray-300 hover:text-white hover:bg-white/8 transition-colors">
-          <Shield className="w-4 h-4" />
-          <span>Security</span>
-        </DropdownMenuItem>
-
-        <DropdownMenuSeparator className="bg-amber-200/20" />
-
-        <DropdownMenuItem
-          onClick={onLogout}
-          className="flex items-center gap-3 p-3 text-red-400 hover:text-red-300 hover:bg-red-400/10 transition-colors"
-        >
-          <LogOut className="w-4 h-4" />
-          <span>Sign Out</span>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem asChild><Link href="/leaderboard" className="cursor-pointer"><Trophy className="w-4 h-4 mr-2" />Leaderboard</Link></DropdownMenuItem>
+        <DropdownMenuItem asChild><Link href="/user/settings" className="cursor-pointer"><Settings className="w-4 h-4 mr-2" />Settings</Link></DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={onLogout} className="text-destructive focus:text-destructive-foreground focus:bg-destructive">
+          <LogOut className="w-4 h-4 mr-2" />Sign Out
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

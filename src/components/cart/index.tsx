@@ -32,10 +32,10 @@ export default function CartDropdown() {
           variant="outline"
           aria-label="Open cart"
           className={cn(
-            'relative w-10 h-10 rounded-xl bg-white/8 backdrop-blur-sm',
-            'border border-white/20 text-gray-300 hover:text-white',
-            'transition-all duration-300 hover:bg-white/12 hover:border-white/30',
-            'focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2',
+            'relative w-10 h-10 p-0 flex items-center justify-center',
+            'bg-secondary border-border text-muted-foreground hover:text-foreground',
+            'rounded-md transition-colors duration-300',
+            'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
           )}
         >
           <ShoppingCart className="w-5 h-5" />
@@ -44,9 +44,9 @@ export default function CartDropdown() {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               className={cn(
-                'absolute -top-2 -right-2 w-5 h-5 flex items-center justify-center rounded-full',
-                'bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-semibold',
-                'shadow-lg border border-amber-300/30',
+                'absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center rounded-full',
+                'bg-primary text-primary-foreground text-xs font-semibold',
+                'border-2 border-background',
               )}
             >
               {cartTotals.itemCount > 99 ? '99+' : cartTotals.itemCount}
@@ -55,18 +55,15 @@ export default function CartDropdown() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className={cn(
-        'w-96 p-6 bg-white/12 backdrop-blur-2xl border border-white/20',
-        'shadow-2xl shadow-amber-900/30 rounded-2xl',
+        'w-96 p-4 bg-card border border-border',
+        'shadow-lg rounded-lg',
       )}>
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <ShoppingCart className="w-5 h-5 text-amber-300" />
-            <h4 className="text-lg font-semibold text-white">Shopping Cart</h4>
+            <ShoppingCart className="w-5 h-5 text-primary" />
+            <h4 className="text-lg font-semibold text-foreground">Shopping Cart</h4>
             {cartTotals.uniqueItems > 0 && (
-              <span className={cn(
-                'px-2 py-1 rounded-full text-xs font-semibold',
-                'bg-gradient-to-r from-amber-100 to-yellow-100 text-amber-900',
-              )}>
+              <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-primary/20 text-primary">
                 {cartTotals.uniqueItems} items
               </span>
             )}
@@ -76,7 +73,7 @@ export default function CartDropdown() {
               variant="ghost"
               size="sm"
               onClick={clearCart}
-              className="text-xs text-red-400 hover:text-red-300 hover:bg-red-400/10"
+              className="text-xs text-destructive hover:text-destructive hover:bg-destructive/10"
             >
               Clear All
             </Button>
@@ -85,31 +82,27 @@ export default function CartDropdown() {
 
         {isLoading ? (
           <div className="flex items-center justify-center py-8">
-            <div className="text-gray-300 text-sm">Loading cart...</div>
+            <div className="text-muted-foreground text-sm">Loading cart...</div>
           </div>
         ) : !cart || cart?.length === 0 ? (
           <div className="text-center py-8">
-            <Package className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-            <p className="text-gray-300 text-sm">Your cart is empty</p>
-            <p className="text-gray-400 text-xs mt-1">Add some premium products to get started</p>
+            <Package className="w-12 h-12 text-muted-foreground mx-auto mb-3" />
+            <p className="text-muted-foreground text-sm">Your cart is empty</p>
+            <p className="text-muted-foreground/80 text-xs mt-1">Add some premium products to get started</p>
           </div>
         ) : (
-          <div className="space-y-3 max-h-64 overflow-y-auto">
+          <div className="space-y-2 max-h-64 overflow-y-auto pr-2">
             <AnimatePresence>
               {cart?.map((item: CartWithProduct) => (
                 <motion.div
                   key={item.id}
+                  layout
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  className={cn(
-                    'flex items-center gap-3 p-3 rounded-xl',
-                    'bg-white/8 backdrop-blur-sm border border-white/15',
-                    'hover:bg-white/12 hover:border-white/25 transition-all duration-300',
-                  )}
+                  exit={{ opacity: 0, x: -20 }}
+                  className="flex items-center gap-3 p-2 rounded-md bg-secondary/50"
                 >
-                  {/* Product Image */}
-                  <div className="relative w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
+                  <div className="relative w-12 h-12 rounded-md overflow-hidden flex-shrink-0">
                     <Image
                       src={(item.product as any).images?.[0]?.image || '/assets/noImage.jpg'}
                       alt={item.product.name}
@@ -118,64 +111,45 @@ export default function CartDropdown() {
                       sizes="48px"
                     />
                   </div>
-
-                  {/* Product Info */}
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-white truncate">
+                    <p className="text-sm font-medium text-foreground truncate">
                       {item.product.name}
                     </p>
-                    <p className="text-xs text-amber-300 font-medium">
+                    <p className="text-xs text-primary font-medium">
                       {formatPrice(item.unitPrice || item.product.basePrice, 'EUR')}
                     </p>
                   </div>
-
-                  {/* Quantity Controls */}
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5">
                     <Button
-                      variant="ghost"
-                      size="sm"
+                      variant="outline"
+                      size="icon"
                       onClick={() => decrementQuantity(Number(item.id))}
                       aria-label="Decrement quantity"
-                      className="w-6 h-6 p-0 rounded-md bg-white/8 backdrop-blur-sm border border-white/20 text-gray-400 hover:text-white hover:bg-white/12"
+                      className="w-6 h-6 rounded-md"
                     >
                       <Minus className="w-3 h-3" />
                     </Button>
-
-                    <span className="text-sm text-white font-medium min-w-[2rem] text-center">
+                    <span className="text-sm font-medium text-foreground w-6 text-center">
                       {item.quantity}
                     </span>
-
                     <Button
-                      variant="ghost"
-                      size="sm"
+                      variant="outline"
+                      size="icon"
                       onClick={() => incrementQuantity(Number(item.id))}
                       aria-label="Increment quantity"
-                      className="w-6 h-6 p-0 rounded-md bg-white/8 backdrop-blur-sm border border-white/20 text-gray-400 hover:text-white hover:bg-white/12"
+                      className="w-6 h-6 rounded-md"
                     >
                       <Plus className="w-3 h-3" />
                     </Button>
                   </div>
-
-                  {/* Item Total */}
-                  <div className="text-right min-w-0">
-                    <p className="text-sm font-semibold text-amber-300">
-                      {formatPrice((item.unitPrice || item.product.basePrice) * item.quantity, 'EUR')}
-                    </p>
-                  </div>
-
-                  {/* Remove Button */}
                   <Button
                     variant="ghost"
-                    size="sm"
+                    size="icon"
                     onClick={() => removeCartItemById(Number(item.id))}
                     aria-label="Remove item"
-                    className={cn(
-                      'w-6 h-6 p-0 rounded-md bg-white/8 backdrop-blur-sm',
-                      'border border-white/20 text-gray-400 hover:text-red-400',
-                      'hover:bg-white/12 hover:border-red-400/30 transition-all duration-300',
-                    )}
+                    className="w-6 h-6 text-muted-foreground hover:text-destructive"
                   >
-                    <Trash2 className="w-3 h-3" />
+                    <Trash2 className="w-3.5 h-3.5" />
                   </Button>
                 </motion.div>
               ))}
@@ -185,23 +159,17 @@ export default function CartDropdown() {
 
         {cart && cart.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mt-4 pt-4 border-t border-white/10"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="mt-4 pt-4 border-t border-border"
           >
             <div className="flex items-center justify-between mb-3">
-              <span className="text-sm text-gray-300">Subtotal:</span>
-              <span className="text-lg font-semibold bg-gradient-to-r from-amber-100 via-yellow-100 to-orange-100 bg-clip-text text-transparent">
+              <span className="text-sm text-muted-foreground">Subtotal:</span>
+              <span className="text-lg font-semibold text-primary">
                 {formatPrice(cartTotals.subtotal, 'EUR')}
               </span>
             </div>
-            <Button asChild className={cn(
-              'w-full bg-gradient-to-r from-amber-600 via-yellow-600 to-orange-600',
-              'hover:from-amber-700 hover:via-yellow-700 hover:to-orange-700',
-              'text-white font-semibold py-2 px-4 rounded-xl border border-amber-500/30',
-              'shadow-lg hover:shadow-xl hover:shadow-amber-900/30 transition-all duration-300',
-              'transform hover:-translate-y-0.5 backdrop-blur-sm',
-            )}>
+            <Button asChild className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
               <Link href="/checkout">
                 <Sparkles className="w-4 h-4 mr-2" />
                 Proceed to Checkout
