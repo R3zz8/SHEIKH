@@ -1,16 +1,13 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Mail, Sparkles, Code, Database, Palette } from 'lucide-react';
+import { Shield, Zap, Gem, Users, TrendingUp, Lock } from 'lucide-react';
 import Image from 'next/image';
 
-const skills = [
-  { name: 'Next.js', icon: Code, color: 'from-blue-500 to-cyan-500' },
-  { name: 'React', icon: Code, color: 'from-cyan-400 to-blue-500' },
-  { name: 'Tailwind CSS', icon: Palette, color: 'from-teal-400 to-cyan-500' },
-  { name: 'Node.js', color: 'from-green-500 to-emerald-500' },
-  { name: 'Prisma', icon: Database, color: 'from-purple-500 to-pink-500' },
-  { name: 'PostgreSQL', icon: Database, color: 'from-blue-600 to-indigo-600' },
+const teamMembers = [
+  { name: 'John Doe', role: 'Founder & CEO', image: '/team/john-doe.jpg' },
+  { name: 'Jane Smith', role: 'Lead Blockchain Developer', image: '/team/jane-smith.jpg' },
+  { name: 'Peter Jones', role: 'Chief Security Officer', image: '/team/peter-jones.jpg' },
 ];
 
 const containerVariants = {
@@ -36,23 +33,7 @@ const itemVariants = {
   },
 };
 
-const imageVariants = {
-  hidden: { opacity: 0, scale: 0.8 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      duration: 0.8,
-      ease: [0.25, 0.46, 0.45, 0.94] as const,
-    },
-  },
-};
-
 export default function AboutUsPage() {
-  const handleContact = () => {
-    window.location.href = 'mailto:reza@example.com?subject=Project Inquiry&body=Hello Reza, I would like to discuss a project with you.';
-  };
-
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="container mx-auto px-6 py-16">
@@ -62,70 +43,24 @@ export default function AboutUsPage() {
           initial="hidden"
           animate="visible"
         >
-          {/* Profile Image */}
-          <motion.div
-            className="mb-12"
-            variants={imageVariants}
-          >
-            <div className="relative inline-block">
-              <div className="relative">
-                <Image
-                  src="/Reza.jpg"
-                  alt="Reza Dehghani - Full-Stack Web Developer"
-                  width={280}
-                  height={280}
-                  className="rounded-2xl shadow-2xl shadow-primary/20 border-2 border-primary/30 object-cover"
-                  priority
-                />
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Name */}
+          {/* Title */}
           <motion.h1
             className="text-5xl md:text-7xl font-bold text-foreground mb-4 tracking-tight"
             variants={itemVariants}
           >
-            REZA DEHGHANI
-            </motion.h1>
+            About Crypto Vault
+          </motion.h1>
 
-          {/* Title */}
-          <motion.div
-            className="mb-8"
-            variants={itemVariants}
-          >
-            <div className="inline-flex items-center gap-3 px-6 py-3 bg-card rounded-full border border-border">
-              <Sparkles className="w-5 h-5 text-primary" />
-              <h2 className="text-xl md:text-2xl font-semibold text-foreground">
-                Full-Stack Next.js Web Designer & Exporter
-              </h2>
-            </div>
-          </motion.div>
-
-          {/* Skills Section */}
+          {/* Subtitle */}
           <motion.div
             className="mb-12"
             variants={itemVariants}
           >
-            <div className="flex flex-wrap justify-center gap-3">
-              {skills.map((skill, index) => (
-                <motion.div
-                  key={skill.name}
-                  className="group relative"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 + 0.5 }}
-                >
-                  <div className="px-4 py-2 bg-card border border-border rounded-lg hover:border-primary/50 transition-all duration-300 group-hover:bg-secondary">
-                    <div className="flex items-center gap-2">
-                      {skill.icon && <skill.icon className="w-4 h-4 text-primary" />}
-                      <span className="text-foreground font-medium text-sm">{skill.name}</span>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
+            <div className="inline-flex items-center gap-3 px-6 py-3 bg-card rounded-full border border-border">
+              <Shield className="w-5 h-5 text-primary" />
+              <h2 className="text-xl md:text-2xl font-semibold text-foreground">
+                Your Trusted Partner in Digital Asset Investment
+              </h2>
             </div>
           </motion.div>
 
@@ -135,27 +70,88 @@ export default function AboutUsPage() {
             variants={itemVariants}
           >
             <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-              As a company engaged in both ecommerce website development and export sales, we possess deep insights into our client&apos;s requirements.
+              Crypto Vault was founded with a simple mission: to make cryptocurrency investment secure, accessible, and straightforward for everyone. We believe in the future of digital finance and are dedicated to building the tools and platforms that empower our users to invest with confidence.
             </p>
             <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-              I am a full-stack web designer and exporter who not only builds conversion-focused ecommerce platforms but also understands how to drive real business results through design.
+              Our team of experts in blockchain technology, cybersecurity, and financial markets works tirelessly to ensure the highest level of security and performance for our platform.
             </p>
           </motion.div>
+        </motion.div>
 
-          {/* CTA Button */}
-          <motion.div
-            variants={itemVariants}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            <button
-              onClick={handleContact}
-              className="group relative inline-flex items-center gap-3 px-8 py-4 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-lg rounded-xl shadow-2xl shadow-primary/20 hover:shadow-primary/30 transition-all duration-300 transform hover:-translate-y-1"
-            >
-              <Mail className="w-5 h-5" />
-              <span>Contact Me</span>
-            </button>
-          </motion.div>
+        {/* Core Values Section */}
+        <motion.div
+          className="my-16"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          <div className="max-w-5xl mx-auto text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold">Our Core Values</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <motion.div className="bg-card p-8 rounded-lg text-center border border-border" variants={itemVariants}>
+              <div className="mx-auto mb-4 flex items-center justify-center rounded-full bg-primary/10 w-16 h-16">
+                <Lock className="w-8 h-8 text-primary" />
+              </div>
+              <h3 className="text-xl font-semibold text-foreground mb-2">Security First</h3>
+              <p className="text-muted-foreground text-sm">
+                We prioritize the security of your assets with industry-leading practices and technologies.
+              </p>
+            </motion.div>
+            <motion.div className="bg-card p-8 rounded-lg text-center border border-border" variants={itemVariants}>
+              <div className="mx-auto mb-4 flex items-center justify-center rounded-full bg-primary/10 w-16 h-16">
+                <TrendingUp className="w-8 h-8 text-primary" />
+              </div>
+              <h3 className="text-xl font-semibold text-foreground mb-2">User Empowerment</h3>
+              <p className="text-muted-foreground text-sm">
+                We provide the tools and insights to help you make informed investment decisions.
+              </p>
+            </motion.div>
+            <motion.div className="bg-card p-8 rounded-lg text-center border border-border" variants={itemVariants}>
+              <div className="mx-auto mb-4 flex items-center justify-center rounded-full bg-primary/10 w-16 h-16">
+                <Users className="w-8 h-8 text-primary" />
+              </div>
+              <h3 className="text-xl font-semibold text-foreground mb-2">Community Trust</h3>
+              <p className="text-muted-foreground text-sm">
+                We are committed to transparency and building a trusted relationship with our community.
+              </p>
+            </motion.div>
+          </div>
+        </motion.div>
+
+        {/* Team Section */}
+        <motion.div
+          className="my-16"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          <div className="max-w-4xl mx-auto text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold">Meet Our Team</h2>
+            <p className="text-muted-foreground mt-4">
+              The experts dedicated to safeguarding your digital assets.
+            </p>
+          </div>
+          <div className="flex flex-wrap justify-center gap-8">
+            {teamMembers.map((member, index) => (
+              <motion.div
+                key={member.name}
+                className="group relative text-center"
+                whileHover={{ scale: 1.05 }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 + 0.5 }}
+              >
+                <div className="relative inline-block">
+                  <div
+                    className="w-[150px] h-[150px] rounded-full bg-secondary border-2 border-primary/30"
+                  />
+                </div>
+                <h3 className="text-lg font-semibold text-foreground mt-4">{member.name}</h3>
+                <p className="text-muted-foreground text-sm">{member.role}</p>
+              </motion.div>
+            ))}
+          </div>
         </motion.div>
       </div>
     </div>

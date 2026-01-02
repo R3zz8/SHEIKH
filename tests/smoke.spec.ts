@@ -8,9 +8,9 @@ test.describe('Production Smoke Tests', () => {
     await page.goto('/');
 
     // Verify the page title for SEO and correctness.
-    await expect(page).toHaveTitle(/Sheikh Shop/);
+    await expect(page).toHaveTitle(/Crypto Vault/);
 
     // Take a screenshot for visual verification.
-    await page.screenshot({ path: '/home/jules/verification/homepage-color-refactor.png' });
+    await page.screenshot({ path: '/home/jules/verification/homepage-rebrand.png' });
   });
 });
