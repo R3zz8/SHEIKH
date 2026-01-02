@@ -36,6 +36,8 @@
     "db:push": "dotenv -e .env.local -- npx prisma db push",
     "db:seed": "dotenv -e .env.local -- npx prisma db seed",
     "db:verify-seed": "tsx scripts/verify-seed.ts",
+    "db:migrate-wallets": "tsx scripts/migrate-wallets-to-usd.ts",
+    "db:migrate-prices": "tsx scripts/migrate-prices-to-usd.ts",
     "validate-seo": "tsx scripts/validate-seo.ts",
     "db:reset": "npx prisma migrate reset",
     "reset-db": "tsx scripts/reset-database.ts",

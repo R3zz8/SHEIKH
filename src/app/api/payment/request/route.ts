@@ -5,8 +5,6 @@ import { nanoid } from 'nanoid';
 // Request payload validation schema
 const paymentRequestSchema = z.object({
   amount: z.number().positive('Amount must be a positive number'),
-  currencyFrom: z.number().int('Currency code must be an integer'),
-  currencyTo: z.number().int('Currency code must be an integer'),
   firstName: z.string().min(1, 'First name is required'),
   lastName: z.string().min(1, 'Last name is required'),
   email: z.string().email('Invalid email format'),
@@ -60,7 +58,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const payload = validationResult.data;
+    const { amount, ...restOfPayload } = validationResult.data;
+
+    // The amount is now always in USD.
+    const usdAmount = amount;
+
+    const payload = { amount: usdAmount, ...restOfPayload };
 
     // Validate environment variables
     const merchantId = process.env.YEKPAY_MERCHANT_ID;
@@ -82,11 +85,14 @@ export async function POST(request: NextRequest) {
     const baseUrl = getBaseUrl();
     const callbackUrl = `${baseUrl}/api/payment/verify`;
 
+    // YekPay currency code for USD
+    const YEKPAY_USD_CURRENCY_CODE = '2';
+
     // Prepare YekPay request parameters
     const yekpayParams = new URLSearchParams({
       merchantId: merchantId,
-      fromCurrencyCode: payload.currencyFrom.toString(),
-      toCurrencyCode: payload.currencyTo.toString(),
+      fromCurrencyCode: YEKPAY_USD_CURRENCY_CODE,
+      toCurrencyCode: YEKPAY_USD_CURRENCY_CODE,
       amount: payload.amount.toString(),
       orderNumber: orderNumber,
       callback: callbackUrl,
