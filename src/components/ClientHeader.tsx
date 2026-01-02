@@ -19,7 +19,6 @@ import { useUser } from '@/hooks/useUser';
 import { cn } from '@/lib/utils';
 import UserBadge from '@/components/UserBadge';
 import PremiumMobileMenu from '@/components/PremiumMobileMenu';
-import CurrencySwitcher from '@/components/CurrencySwitcher';
 import { usePathname } from 'next/navigation';
 
 export default function ClientHeader() {
@@ -220,7 +219,6 @@ export default function ClientHeader() {
 
             {/* Right Side */}
             <div className="flex items-center gap-4">
-              <CurrencySwitcher variant="dropdown" className="hidden md:flex" />
               {user && <UserBadge user={user} onLogout={handleLogout} className="hidden md:flex" />}
               <CartDropdown />
 

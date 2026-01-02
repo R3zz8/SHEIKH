@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui';
 import { getOrGenerateExcerpt, stripHtmlTags } from '@/lib/seo/sanitize';
-import { formatEUR } from '@/lib/currency';
+import { formatUSD } from '@/lib/currency';
 
 interface Product {
     id: string;
@@ -104,7 +104,7 @@ export default function CategoryProducts({ products, categoryName, categorySlug 
 
                                     <div className="flex items-center justify-center space-x-2">
                                         <span className="text-xl sm:text-2xl font-bold text-amber-400">
-                                            {formatEUR(product.basePrice)}
+                                            {formatUSD(product.basePrice)}
                                         </span>
                                     </div>
                                 </div>
