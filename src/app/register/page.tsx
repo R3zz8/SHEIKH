@@ -1,7 +1,7 @@
 'use client';
 
-import { useMemo, useState, useTransition } from 'react';
-import { useRouter } from 'next/navigation';
+import { useEffect, useMemo, useState, useTransition } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowRight, Mail, User } from 'lucide-react';
 import Link from 'next/link';
 import AuthCard from '@/components/auth/AuthCard';
@@ -33,7 +33,14 @@ export default function RegisterPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [message, setMessage] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const [inviteCode, setInviteCode] = useState('');
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const ref = searchParams.get('ref');
+    setInviteCode(ref || '');
+  }, [searchParams]);
 
   const emailValid = useMemo(() => (email ? validateEmail(email) : true), [email]);
   const checks = useMemo(() => getChecks(password), [password]);
@@ -62,7 +69,8 @@ export default function RegisterPage() {
             password, 
             firstName: safeFirstName, 
             lastName,
-            username: `${safeFirstName.toLowerCase()}${Date.now()}` // Auto-generate username with safe fallback
+            username: `${safeFirstName.toLowerCase()}${Date.now()}`,
+            inviteCode,
           }),
         });
         const data = await res.json().catch(() => ({}));
@@ -147,6 +155,15 @@ export default function RegisterPage() {
               required
             />
           </div>
+
+          {inviteCode && (
+            <InputField
+              label="Invite Code"
+              type="text"
+              value={inviteCode}
+              readOnly
+            />
+          )}
 
           <PasswordStrength password={password} />
 

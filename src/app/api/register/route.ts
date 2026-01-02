@@ -4,6 +4,7 @@ import { hashPassword } from '@/lib/auth/password';
 import { createSession } from '@/lib/actions/auth/session';
 import { logAudit } from '@/lib/actions/auth/audit';
 import { z } from 'zod';
+import { nanoid } from 'nanoid';
 
 // Simplified registration validation schema for development
 const registrationSchema = z.object({
@@ -12,6 +13,7 @@ const registrationSchema = z.object({
     firstName: z.string().min(1, 'First name is required').max(100),
     lastName: z.string().min(1, 'Last name is required').max(100),
     username: z.string().min(3, 'Username must be at least 3 characters').max(50).optional(),
+    inviteCode: z.string().optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -31,7 +33,24 @@ export async function POST(req: NextRequest) {
             );
         }
 
-        const { email, password, firstName, lastName, username } = validationResult.data;
+        const { email, password, firstName, lastName, username, inviteCode } = validationResult.data;
+
+        let referredById: string | null = null;
+        if (inviteCode) {
+            const referringUser = await prisma.user.findUnique({
+                where: { inviteCode },
+                select: { id: true, email: true },
+            });
+            if (referringUser) {
+                if (referringUser.email.toLowerCase() === email.toLowerCase()) {
+                    return NextResponse.json(
+                        { success: false, message: 'You cannot refer yourself.' },
+                        { status: 400 },
+                    );
+                }
+                referredById = referringUser.id;
+            }
+        }
 
         // Security: Check if user already exists
         const existingUser = await prisma.user.findUnique({
@@ -77,6 +96,8 @@ export async function POST(req: NextRequest) {
                 canLogin: true,
                 disabled: false,
                 loginAttempts: 0,
+                inviteCode: nanoid(10),
+                referredById,
             },
             select: {
                 id: true,
