@@ -1,8 +1,7 @@
-import { PrismaClient } from '@prisma/client';
-import { deriveAddress, getMasterXpub, generateMnemonic } from './hd-wallet';
-import { WalletConfig } from '@prisma/client';
-
-const prisma = new PrismaClient();
+import { generateMnemonic } from 'bip39';
+import { deriveAddressFromXpub, generateXpub as getMasterXpub } from './hd-wallet';
+import type { WalletConfig, WalletAddress } from '@prisma/client';
+import { prisma } from '@/utils/prisma';
 
 /**
  * Initializes the wallet by generating a new mnemonic and storing the xpub.
@@ -24,7 +23,7 @@ export async function initializeWallet(): Promise<WalletConfig> {
   console.log('---');
 
   // Get the master xpub from the mnemonic.
-  const xpub = getMasterXpub(mnemonic);
+  const xpub = getMasterXpub(mnemonic, 0);
 
   // Store the xpub in the database.
   const walletConfig = await prisma.walletConfig.create({
@@ -58,7 +57,7 @@ export async function getNewDepositAddress(userId: string): Promise<WalletAddres
   const nextIndex = lastAddress ? lastAddress.derivationIndex + 1 : 0;
 
   // Derive the new address from the xpub.
-  const newAddressString = deriveAddress(walletConfig.xpub, nextIndex);
+  const newAddressString = deriveAddressFromXpub(walletConfig.xpub, nextIndex);
 
   // Save the new address to the database.
   const newAddress = await prisma.walletAddress.create({

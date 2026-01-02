@@ -33,15 +33,33 @@ export default function ProductItem({
 
   useEffect(() => {
     if (availableProductUnits.length > 0) {
-      setSelectedProductUnit(availableProductUnits[0]);
+      setSelectedProductUnit(availableProductUnits[0]!);
     }
   }, [availableProductUnits]);
 
   const selectedUnitInfo = selectedProductUnit || { price: product.basePrice, name: product.baseUnit?.symbol || 'unit' };
 
+  const unitForPricing: Unit = selectedProductUnit
+    ? {
+        ...selectedProductUnit,
+        symbol: selectedProductUnit.name, // Assume symbol is same as name for ProductUnit
+        multiplier: 1, // ProductUnit price is absolute, so multiplier is 1
+        sortOrder: 0, // Default value
+      }
+    : product.baseUnit ?? {
+        id: 'fallback-unit',
+        name: 'unit',
+        symbol: 'unit',
+        multiplier: 1,
+        sortOrder: 0,
+        isActive: true,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      };
+
   const pricing = calculateFinalPricing(
     Number(selectedUnitInfo.price),
-    null,
+    unitForPricing,
     1,
     product.discounts
   );

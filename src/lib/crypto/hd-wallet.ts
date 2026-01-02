@@ -1,55 +1,83 @@
-import * as bip39 from 'bip39';
+import { mnemonicToSeedSync } from 'bip39';
 import HDKey from 'hdkey';
-import TronWeb from 'tronweb';
+const TronWeb = require('tronweb');
 import secp256k1 from 'secp256k1';
 
 // Per BIP44, TRON's coin type is 195.
 const TRON_COIN_TYPE = 195;
-const DERIVATION_PATH = `m/44'/${TRON_COIN_TYPE}'/0'/0`;
 
 /**
- * Generates a new mnemonic phrase.
+ * Derives a TRON address from an extended public key (xpub) and an index.
  *
- * @returns {string} A new 24-word mnemonic phrase.
+ * @param xpub The extended public key.
+ * @param index The address index to derive.
+ * @returns The derived TRON address.
  */
-export function generateMnemonic(): string {
-  return bip39.generateMnemonic(256);
+export function deriveAddressFromXpub(xpub: string, index: number): string {
+  const hdkey = HDKey.fromExtendedKey(xpub);
+  const childKey = hdkey.derive(`m/0/${index}`);
+
+  // The public key from hdkey is compressed. TRON requires an uncompressed public key.
+  // We need to perform elliptic curve point decompression.
+  const compressedPublicKey = childKey.publicKey;
+  if (!compressedPublicKey) {
+    throw new Error(`Failed to derive public key for index ${index}.`);
+  }
+  const uncompressedPublicKey = secp256k1.publicKeyConvert(compressedPublicKey, false);
+
+  // The first byte (0x04) of an uncompressed public key indicates it's uncompressed.
+  // We need to remove it to get the X and Y coordinates.
+  const xyPublicKey = Buffer.from(uncompressedPublicKey).slice(1);
+
+  const tronWeb = new TronWeb({
+    fullHost: 'https://api.trongrid.io', // Dummy host, not used for address generation.
+  });
+
+  return tronWeb.address.fromPublicKey(xyPublicKey.toString('hex'));
 }
 
 /**
- * Generates the master extended public key (xpub) from a mnemonic.
- * This function should only be run offline to generate the xpub for storage.
+ * Derives a TRON address from a mnemonic, account, and index.
+ * This function should only be used in secure, offline environments.
  *
- * @param {string} mnemonic - The 24-word mnemonic phrase.
- * @returns {string} The master extended public key (xpub).
+ * @param mnemonic The BIP39 mnemonic phrase.
+ * @param account The account index.
+ * @param index The address index.
+ * @returns The derived TRON address.
  */
-export function getMasterXpub(mnemonic: string): string {
-  const seed = bip39.mnemonicToSeedSync(mnemonic);
-  const hdKey = HDKey.fromMasterSeed(seed);
-  const masterKey = hdKey.derive(DERIVATION_PATH);
-  return masterKey.publicExtendedKey;
-}
+export function deriveAddress(mnemonic: string, account: number, index: number): string {
+  const seed = mnemonicToSeedSync(mnemonic);
+  const hdkey = HDKey.fromMasterSeed(seed);
+  const childKey = hdkey.derive(`m/44'/${TRON_COIN_TYPE}'/${account}'/0/${index}`);
 
-/**
- * Derives a TRON address from an xpub at a given index.
- *
- * @param {string} xpub - The master extended public key.
- * @param {number} index - The derivation index for the child address.
- * @returns {string} The derived TRON address.
- */
-export function deriveAddress(xpub: string, index: number): string {
-  const hdKey = HDKey.fromExtendedKey(xpub);
-  const childKey = hdKey.deriveChild(index);
-
-  // To get the uncompressed public key, we must first have the private key.
   // This is a temporary and secure operation; the private key is never stored.
   const privateKey = childKey.privateKey;
+  if (!privateKey) {
+    throw new Error(`Failed to derive private key for account ${account}, index ${index}.`);
+  }
   const uncompressedPublicKey = secp256k1.publicKeyCreate(privateKey, false);
 
   const tronWeb = new TronWeb({
     fullHost: 'https://api.trongrid.io', // Dummy host, not used for address generation.
   });
 
-  // Generate the address from the uncompressed public key.
-  return tronWeb.address.fromHex(Buffer.from(uncompressedPublicKey).toString('hex'));
+  // Remove the 0x04 prefix from the uncompressed public key.
+  const xyPublicKey = Buffer.from(uncompressedPublicKey).slice(1);
+  return tronWeb.address.fromPublicKey(xyPublicKey.toString('hex'));
+}
+
+/**
+ * Generates an extended public key (xpub) from a mnemonic and account.
+ * This function should only be used in secure, offline environments.
+ *
+ * @param mnemonic The BIP39 mnemonic phrase.
+ * @param account The account index.
+ * @returns The extended public key.
+ */
+export function generateXpub(mnemonic: string, account: number): string {
+  const seed = mnemonicToSeedSync(mnemonic);
+  const hdkey = HDKey.fromMasterSeed(seed);
+  const accountKey = hdkey.derive(`m/44'/${TRON_COIN_TYPE}'/${account}'`);
+
+  return accountKey.publicExtendedKey;
 }
