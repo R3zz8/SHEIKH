@@ -202,6 +202,14 @@ model User {
   balanceLedger                 BalanceLedger[]
   wallet                        Wallet?
 
+  // New referral fields
+  inviteCode                    String?             @unique
+  referredById                  String?
+  referredBy                    User?               @relation("UserReferrals", fields: [referredById], references: [id], onDelete: SetNull)
+  referrals                     User[]              @relation("UserReferrals")
+  affiliateEarning              Float               @default(0)
+  commissions                   AffiliateCommission[]
+
   @@index([email])
   @@index([role])
   @@index([createdAt])
@@ -668,4 +676,16 @@ model Wallet {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   user      User     @relation(fields: [userId], references: [id])
+}
+
+model AffiliateCommission {
+  id              Int      @id @default(autoincrement())
+  affiliateId     String
+  referredUserId  String
+  amount          Float
+  createdAt       DateTime @default(now())
+  affiliate       User     @relation(fields: [affiliateId], references: [id])
+
+  @@index([affiliateId])
+  @@index([referredUserId])
 }
