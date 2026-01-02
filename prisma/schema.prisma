@@ -200,6 +200,7 @@ model User {
   cryptoPayments                CryptoPayment[]
   walletAddresses               WalletAddress[]
   balanceLedger                 BalanceLedger[]
+  wallet                        Wallet?
 
   @@index([email])
   @@index([role])
