@@ -151,7 +151,7 @@ export default function AmazingDeals() {
                           className="object-cover transition-transform duration-300 group-hover:scale-105"
                           sizes="(max-width: 640px) 100vw, 50vw"
                         />
-                        {product.discounts.length > 0 && (
+                        {product.discounts[0] && (
                           <div className="absolute top-3 left-3 bg-destructive text-destructive-foreground text-xs font-bold px-2 py-1 rounded-full">
                             -{product.discounts[0].value}%
                           </div>

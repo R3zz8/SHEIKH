@@ -55,7 +55,7 @@ export default function OptimizedCryptoCore({
     if (!ref.current) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry && entry.isIntersecting) {
           console.log('[OptimizedCryptoCore] Component is intersecting, setting visible.');
           setVisible(true);
           observer.unobserve(entry.target);

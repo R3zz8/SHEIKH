@@ -117,7 +117,7 @@ export default function RootLayout({
       >
         <AMPHead />
         <AccessibilityEnhancements />
-        <ErrorBoundary>
+        <ErrorBoundary fallback={<></>}>
           <ReactQueryProvider>
             <CurrencyProvider>
               <div className="flex flex-col min-h-screen bg-background text-foreground">

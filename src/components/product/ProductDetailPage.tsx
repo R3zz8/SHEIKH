@@ -19,7 +19,7 @@ export default function ProductDetailPage({ product, allProducts = [] }: Product
     }
 
     return (
-        <ErrorBoundary>
+        <ErrorBoundary fallback={<ProductDetailSkeleton />}>
             <div className="min-h-screen bg-gradient-to-br from-amber-950/95 via-stone-900/95 to-amber-950/95 relative overflow-hidden">
                 {/* Animated background effects */}
                 <div className="absolute inset-0">

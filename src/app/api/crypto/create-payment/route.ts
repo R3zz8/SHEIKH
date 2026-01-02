@@ -1,10 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
 import { getNewDepositAddress } from '@/lib/crypto/wallet-service';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
-
-const prisma = new PrismaClient();
+import { prisma } from '@/utils/prisma';
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);

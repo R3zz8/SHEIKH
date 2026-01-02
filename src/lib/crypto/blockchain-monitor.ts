@@ -1,8 +1,7 @@
-import { PrismaClient } from '@prisma/client';
-import TronWeb from 'tronweb';
-import { Decimal } from '@prisma/client/runtime';
-
-const prisma = new PrismaClient();
+import { Prisma } from '@prisma/client';
+import { prisma } from '@/utils/prisma';
+const TronWeb = require('tronweb');
+const { Decimal } = Prisma;
 const tronWeb = new TronWeb({
   fullHost: 'https://api.trongrid.io',
   headers: { 'TRON-PRO-API-KEY': process.env.TRONGRID_API_KEY },
@@ -59,7 +58,7 @@ async function processConfirmingPayments() {
       const confirmations = currentBlock.block_header.raw_data.number - tx.blockNumber;
 
       if (confirmations >= REQUIRED_CONFIRMATIONS) {
-        if (new Decimal(payment.amountReceived).gte(payment.amountExpected)) {
+        if (payment.amountReceived && new Decimal(payment.amountReceived).gte(payment.amountExpected)) {
           await prisma.$transaction([
             prisma.cryptoPayment.update({
               where: { id: payment.id },
