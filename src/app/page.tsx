@@ -6,7 +6,6 @@ import type { Metadata } from 'next';
 import { buildLanguageAlternates } from '@/lib/seo/hreflang';
 import {
   OptimizedCryptoCore,
-  SheikhScene,
   AmazingDeals,
   CarouselMobile,
 } from '@/components/DynamicClientComponents';
@@ -15,16 +14,16 @@ import { ShieldCheck, Zap, Gem } from 'lucide-react';
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = process.env.NODE_ENV === 'production' 
-    ? 'https://sheikhshops.com' 
+    ? 'https://cryptovault.com'
     : process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
   
   const canonicalPath = '/';
   const canonicalUrl = `${baseUrl}${canonicalPath}`;
   
   return {
-    title: 'Crypto Vault | Secure Digital Asset Management',
-    description: 'A refined approach to digital investment, where security, trust, and innovation come together. Manage your assets with confidence.',
-    keywords: ['crypto', 'digital assets', 'investment', 'security', 'blockchain'],
+    title: 'Crypto Vault | Invest in TRON, USDT, Dogecoin & Shiba Inu',
+    description: 'Crypto Vault provides secure investment opportunities in TRON, USDT, Dogecoin, and Shiba Inu. Join the future of digital finance.',
+    keywords: ['crypto', 'cryptocurrency', 'investment', 'TRON', 'USDT', 'Dogecoin', 'Shiba Inu', 'blockchain'],
     alternates: {
       canonical: canonicalUrl,
       languages: buildLanguageAlternates(canonicalPath),
@@ -33,22 +32,22 @@ export async function generateMetadata(): Promise<Metadata> {
       type: 'website',
       locale: 'en_US',
       url: canonicalUrl,
-      title: 'Crypto Vault | Secure Digital Asset Management',
-      description: 'A refined approach to digital investment, where security, trust, and innovation come together.',
+      title: 'Crypto Vault | Invest in TRON, USDT, Dogecoin & Shiba Inu',
+      description: 'Crypto Vault provides secure investment opportunities in TRON, USDT, Dogecoin, and Shiba Inu. Join the future of digital finance.',
       siteName: 'Crypto Vault',
       images: [
         {
           url: `${baseUrl}/og-image-crypto.jpg`,
           width: 1200,
           height: 630,
-          alt: 'Crypto Vault - Secure Digital Asset Management',
+          alt: 'Crypto Vault - Cryptocurrency Investment Platform',
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Crypto Vault | Secure Digital Asset Management',
-      description: 'A refined approach to digital investment, where security, trust, and innovation come together.',
+      title: 'Crypto Vault | Invest in TRON, USDT, Dogecoin & Shiba Inu',
+      description: 'Crypto Vault provides secure investment opportunities in TRON, USDT, Dogecoin, and Shiba Inu. Join the future of digital finance.',
       images: [`${baseUrl}/og-image-crypto.jpg`],
     },
   };
@@ -67,12 +66,12 @@ export default function Home() {
                 Welcome to Crypto Vault
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground mb-8">
-                A refined approach to digital investment, where security, trust, and innovation come together.
+                Securely invest in TRON, USDT, Dogecoin, and Shiba Inu. Join the future of digital finance with Crypto Vault.
               </p>
               <div className="flex flex-wrap items-center gap-4">
-                <Link href="/products">
+                <Link href="/invest">
                   <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
-                    Explore Products
+                    Explore Investments
                   </Button>
                 </Link>
                 <Link href="/register">
@@ -143,15 +142,22 @@ export default function Home() {
         <BMWCarousel />
 
         {/* Additional Scenes */}
-        <SheikhScene />
+        <OptimizedCryptoCore
+          height="400px"
+          enableControls={false}
+          autoRotate={true}
+          intensity={1.5}
+          className="rounded-lg my-16"
+          posterImage="/tree3d.jpeg"
+        />
 
       </div>
 
       <FAQSchema
         faqs={[
-          { question: 'Do you support all cryptocurrencies?', answer: 'We support a wide range of major cryptocurrencies and are constantly expanding our offerings.' },
-          { question: 'What are the fees?', answer: 'We offer competitive and transparent fees. Please see our pricing page for details.' },
-          { question: 'How do I get started?', answer: 'Signing up is easy. Click "Get Started" and follow the instructions to create your secure vault.' },
+          { question: 'What cryptocurrencies can I invest in?', answer: 'We currently support TRON, USDT, Dogecoin, and Shiba Inu, with more assets coming soon.' },
+          { question: 'What are the investment fees?', answer: 'Crypto Vault offers competitive and transparent fees. Please visit our pricing page for detailed information.' },
+          { question: 'How do I start investing?', answer: 'Getting started is simple. Click the "Get Started" button, create an account, and you can begin investing in minutes.' },
         ]}
       />
     </div>

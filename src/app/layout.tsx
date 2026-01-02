@@ -54,8 +54,8 @@ export async function generateMetadata(): Promise<Metadata> {
   // Page-specific metadata will override this, ensuring titles and descriptions
   // are not duplicated or incorrectly applied globally.
   return generatePageSEO({
-    title: 'Sheikh Shop | Premium Honey, Dates, and Saffron',
-    description: 'Discover the finest selection of 100% natural mountain honey, premium Majdool dates, and Super Negin saffron. Sheikh Shop offers authentic, high-quality products with free worldwide shipping.',
+    title: 'Crypto Vault | Invest in TRON, USDT, Dogecoin & Shiba Inu',
+    description: 'Crypto Vault provides secure investment opportunities in TRON, USDT, Dogecoin, and Shiba Inu. Join the future of digital finance.',
   });
 }
 
@@ -72,17 +72,17 @@ export default function RootLayout({
   return (
     <html lang={lang} dir={isArabic ? 'rtl' : 'ltr'}>
       <head>
-        <meta name="application-name" content="SheikhShops" />
+        <meta name="application-name" content="CryptoVault" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="apple-mobile-web-app-title" content="SheikhShops" />
+        <meta name="apple-mobile-web-app-title" content="CryptoVault" />
         <meta name="mobile-web-app-capable" content="yes" />
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16x16.png" />
         <link rel="manifest" href="/site.webmanifest" />
-        <meta name="theme-color" content="#451a03" />
+        <meta name="theme-color" content="#0A0A0A" />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
         <meta name="p:domain_verify" content="211124b09592c994a2df8c1c9dfce648" />
         <script

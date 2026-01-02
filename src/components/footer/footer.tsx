@@ -29,10 +29,10 @@ export default function Footer() {
             <div className="text-center md:text-left">
               <div className="flex items-center justify-center md:justify-start gap-2 mb-2">
                 <Sparkles className="w-5 h-5 text-primary" />
-                <h3 className="text-xl font-semibold text-foreground">Need Premium Consultation?</h3>
+                <h3 className="text-xl font-semibold text-foreground">Need Investment Consultation?</h3>
               </div>
               <p className="text-muted-foreground text-sm">
-                Experience personalized guidance from our luxury product experts
+                Experience personalized guidance from our cryptocurrency experts
               </p>
             </div>
             <Button
@@ -58,15 +58,15 @@ export default function Footer() {
             <div className="flex items-center gap-3 mb-6">
               <Crown className="w-8 h-8 text-primary" />
               <h3 className="text-2xl font-bold text-foreground">
-                Sheikh Shop
+                Crypto Vault
               </h3>
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-              Curating the world&apos;s finest premium products with exceptional quality and craftsmanship. Experience luxury redefined.
+              Your trusted partner for secure cryptocurrency investments. Join the future of digital finance with Crypto Vault.
             </p>
             <div className="flex items-center gap-2 text-primary text-sm">
-              <Star className="w-4 h-4" />
-              <span>Premium Quality Guaranteed</span>
+              <Shield className="w-4 h-4" />
+              <span>Secure Investments Guaranteed</span>
             </div>
           </div>
 
@@ -74,15 +74,15 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-2 mb-6">
               <ShoppingBag className="w-5 h-5 text-primary" />
-              <h4 className="text-lg font-semibold text-foreground">Shop</h4>
+              <h4 className="text-lg font-semibold text-foreground">Invest</h4>
             </div>
             <ul className="space-y-3">
               {[
-                { name: 'Premium Drinks', href: '#' },
-                { name: 'Luxury Supplements', href: '#' },
-                { name: 'Artisan Spices', href: '#' },
-                { name: 'Exclusive Collections', href: '#' },
-                { name: 'Limited Editions', href: '#' },
+                { name: 'Invest in TRON', href: '/invest/tron' },
+                { name: 'USDT Wallet', href: '/invest/usdt' },
+                { name: 'Dogecoin Investments', href: '/invest/dogecoin' },
+                { name: 'Shiba Inu Portfolio', href: '/invest/shiba-inu' },
+                { name: 'All Assets', href: '/invest' },
               ].map((item) => (
                 <li key={item.name}>
                   <a
@@ -106,9 +106,9 @@ export default function Footer() {
             <ul className="space-y-3">
               {[
                 { name: 'Customer Service', href: '#' },
-                { name: 'Shipping Information', href: '#' },
+                { name: 'Transaction Information', href: '#' },
                 { name: 'Returns & Exchanges', href: '#' },
-                { name: 'Size Guide', href: '#' },
+                { name: 'Wallet Guide', href: '#' },
                 { name: 'FAQ', href: '/faq' },
               ].map((item) => (
                 <li key={item.name}>
@@ -133,8 +133,8 @@ export default function Footer() {
             <ul className="space-y-3 mb-8">
               {[
                 { name: 'About Us', href: '/about-us' },
-                { name: 'Our Story', href: '#' },
-                { name: 'Sustainability', href: '#' },
+                { name: 'Our Mission', href: '#' },
+                { name: 'Security', href: '#' },
                 { name: 'Careers', href: '#' },
                 { name: 'Press', href: '#' },
               ].map((item) => (
@@ -152,15 +152,15 @@ export default function Footer() {
             <div className="space-y-3">
               <div className="flex items-center gap-3 text-muted-foreground text-sm">
                 <Phone className="w-4 h-4 text-primary" />
-                <span>+212 (753) 862-853</span>
+                <span>+1 (555) 123-4567</span>
               </div>
               <div className="flex items-center gap-3 text-muted-foreground text-sm">
                 <Mail className="w-4 h-4 text-primary" />
-                <span>sheikhshops.com@gmail.com</span>
+                <span>support@cryptovault.com</span>
               </div>
               <div className="flex items-center gap-3 text-muted-foreground text-sm">
                 <MapPin className="w-4 h-4 text-primary" />
-                <span>Luxury District, Premium City</span>
+                <span>Crypto Valley, Digital City</span>
               </div>
             </div>
           </div>
@@ -198,7 +198,7 @@ export default function Footer() {
             <form className="flex items-center gap-2 w-full max-w-sm">
               <input
                 type="email"
-                placeholder="Your email for luxury insights"
+                placeholder="Your email for crypto insights"
                 className="bg-secondary border border-border text-foreground text-sm rounded-md w-full px-4 py-2 focus:ring-2 focus:ring-primary focus:outline-none"
               />
               <Button
@@ -216,7 +216,7 @@ export default function Footer() {
         <div className="border-t border-border pt-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="text-muted-foreground text-sm">
-              &copy; {new Date().getFullYear()} Sheikh Shop. All rights reserved.
+              &copy; {new Date().getFullYear()} Crypto Vault. All rights reserved.
             </div>
             <div className="flex items-center gap-4 text-muted-foreground text-sm">
               <a href="#" className="hover:text-primary transition-colors duration-300">Privacy Policy</a>

@@ -94,12 +94,14 @@ export default function ClientHeader() {
   const navigation = [
     { name: 'Home', href: '/', icon: Home },
     {
-      name: 'Products',
-      href: '/products',
+      name: 'Investments',
+      href: '/invest',
       icon: ShoppingBag,
       subItems: [
-        { name: 'Sheikh Food', href: '/products' },
-        { name: 'Sheikh Tech', href: '/tech-products' },
+        { name: 'TRON', href: '/invest/tron' },
+        { name: 'USDT', href: '/invest/usdt' },
+        { name: 'Dogecoin', href: '/invest/dogecoin' },
+        { name: 'Shiba Inu', href: '/invest/shiba-inu' },
       ],
     },
     {
@@ -107,8 +109,8 @@ export default function ClientHeader() {
       href: '/about-us',
       icon: Users,
       subItems: [
-        { name: 'Privacy Policy', href: 'https://sheikhshops.com/privacy' },
-        { name: 'Contact Us', href: 'https://sheikhshops.com/contact' },
+        { name: 'Privacy Policy', href: '/privacy' },
+        { name: 'Contact Us', href: '/contact' },
       ],
     },
     { name: 'Article', href: '/article', icon: FileText },
@@ -141,7 +143,7 @@ export default function ClientHeader() {
                   <div className="absolute inset-0 blur-lg bg-primary opacity-50 transition-opacity duration-300 group-hover:opacity-70" />
                 </div>
                 <span className="font-bold text-2xl text-foreground transition-colors duration-300 group-hover:text-foreground/80">
-                  Sheikh Shop
+                  Crypto Vault
                 </span>
               </Link>
             </div>
