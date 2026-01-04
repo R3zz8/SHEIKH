@@ -252,6 +252,27 @@ export function generateSessionId(): string {
   return randomBytes(32).toString('hex');
 }
 
+import { NextRequest } from 'next/server';
+
 export function generateTokenId(): string {
   return randomBytes(16).toString('hex');
+}
+
+export async function getUserIdFromToken(req: NextRequest): Promise<string | null> {
+  const accessToken = req.cookies.get('access-token')?.value;
+  const sessionToken = req.cookies.get('session-token')?.value;
+
+  const token = accessToken || sessionToken;
+
+  if (!token) {
+    return null;
+  }
+
+  try {
+    const payload = await verifyJwtToken(token);
+    return payload?.id || null;
+  } catch (error) {
+    console.error('Error verifying token in getUserIdFromToken:', error);
+    return null;
+  }
 }
