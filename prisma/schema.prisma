@@ -209,6 +209,8 @@ model User {
   referrals                     User[]              @relation("UserReferrals")
   affiliateEarning              Float               @default(0)
   commissions                   AffiliateCommission[]
+  tickets                       Ticket[]
+  responses                     Response[]
 
   @@index([email])
   @@index([role])
@@ -688,4 +690,38 @@ model AffiliateCommission {
 
   @@index([affiliateId])
   @@index([referredUserId])
+}
+
+model Ticket {
+  id          String       @id @default(cuid())
+  title       String
+  description String
+  status      TicketStatus @default(OPEN)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  userId      String
+  user        User         @relation(fields: [userId], references: [id])
+  responses   Response[]
+
+  @@index([userId])
+  @@index([status])
+}
+
+model Response {
+  id        String   @id @default(cuid())
+  content   String
+  createdAt DateTime @default(now())
+  ticketId  String
+  ticket    Ticket   @relation(fields: [ticketId], references: [id])
+  adminId   String
+  admin     User     @relation(fields: [adminId], references: [id])
+
+  @@index([ticketId])
+  @@index([adminId])
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  CLOSED
 }
