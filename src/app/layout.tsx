@@ -11,7 +11,7 @@ import { CurrencyProvider } from '@/providers/CurrencyProvider';
 import { OrganizationJsonLd, WebsiteJsonLd } from '@/components/seo/JsonLd';
 import { generatePageSEO } from '@/lib/seo/core';
 import AccessibilityEnhancements from '@/components/accessibility/AccessibilityEnhancements';
-import { ShoppingChatbot, EnhancedAISearch } from '@/components/DynamicClientComponents';
+import { ShoppingChatbot, EnhancedAISearch, SheikhScene } from '@/components/DynamicClientComponents';
 import AMPHead from '@/components/seo/AMPHead';
 import Script from 'next/script';
 import Link from 'next/link';
@@ -130,6 +130,9 @@ export default function RootLayout({
                 <main id="main-content" className="flex-1">
                   {children}
                 </main>
+                <div className="sheikh-scan-container">
+                  <SheikhScene />
+                </div>
                 <Footer />
                 <MobileFooter />
               </div>

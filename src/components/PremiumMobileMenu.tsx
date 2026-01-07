@@ -69,6 +69,7 @@ export default function PremiumMobileMenu({ isOpen, onClose, user, onLogout }: P
     { name: 'FAQ', href: '/faq', icon: HelpCircle },
     { name: 'Affiliate', href: '/affiliate', icon: Handshake },
     { name: 'Privacy', href: '/privacy', icon: Shield },
+    { name: 'Support', href: '/support', icon: HelpCircle },
   ];
 
   return (
@@ -85,7 +86,7 @@ export default function PremiumMobileMenu({ isOpen, onClose, user, onLogout }: P
             <div className="flex items-center justify-between p-4 border-b border-border">
               <Link href="/" className="flex items-center gap-2">
                 <Crown className="w-8 h-8 text-primary" />
-                <h1 className="text-2xl font-bold">Sheikh Shop</h1>
+                <h1 className="text-2xl font-bold">Crypto Vault</h1>
               </Link>
               <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close menu">
                 <X className="w-6 h-6" />
