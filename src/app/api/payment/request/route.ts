@@ -113,8 +113,8 @@ export async function POST(request: NextRequest) {
     console.log('[YekPay] Sending payment request:', {
       orderNumber,
       amount: payload.amount,
-      currencyFrom: payload.currencyFrom,
-      currencyTo: payload.currencyTo,
+      currencyFrom: YEKPAY_USD_CURRENCY_CODE,
+      currencyTo: YEKPAY_USD_CURRENCY_CODE,
       callbackUrl,
     });
 

@@ -1,8 +1,8 @@
 // scripts/migrate-prices-to-usd.ts
-import { PrismaClient } from '@prisma/client';
-import { Decimal } from '@prisma/client/runtime/library';
+import { PrismaClient, Prisma } from '@prisma/client';
 
 const prisma = new PrismaClient();
+const { Decimal } = Prisma;
 
 // This is the same fixed rate used in the wallet balance migration.
 // Using a fixed rate is crucial for a one-time data migration to ensure consistency.
@@ -24,11 +24,11 @@ async function main() {
 
     // 2. Iterate and update each product in a transaction
     for (const product of products) {
-      // Assuming product.basePrice is a Decimal type and stored in EUR
+      // product.basePrice is a Float, not a Decimal
       const priceInEUR = product.basePrice;
 
       // Convert the price to USD
-      const priceInUSD = priceInEUR.mul(new Decimal(EUR_TO_USD_RATE));
+      const priceInUSD = priceInEUR * EUR_TO_USD_RATE;
 
       // Update the product with the new USD price
       await prisma.product.update({
