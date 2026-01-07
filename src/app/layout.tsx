@@ -15,37 +15,53 @@ import { ShoppingChatbot, EnhancedAISearch, SheikhScene } from '@/components/Dyn
 import AMPHead from '@/components/seo/AMPHead';
 import Script from 'next/script';
 import Link from 'next/link';
-import { Inter, Tajawal, Poppins, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 
-// FIXED: Optimized font loading to eliminate render-blocking CSS.
-// Using next/font automatically self-hosts fonts and inlines the critical font-face CSS,
-// which is the modern, recommended approach for performance in Next.js.
-const inter = Inter({
-  subsets: ['latin'],
+const inter = localFont({
+  src: [
+    { path: '../../public/fonts/inter/inter-v20-latin-300.woff2', weight: '300' },
+    { path: '../../public/fonts/inter/inter-v20-latin-regular.woff2', weight: '400' },
+    { path: '../../public/fonts/inter/inter-v20-latin-500.woff2', weight: '500' },
+    { path: '../../public/fonts/inter/inter-v20-latin-600.woff2', weight: '600' },
+    { path: '../../public/fonts/inter/inter-v20-latin-700.woff2', weight: '700' },
+    { path: '../../public/fonts/inter/inter-v20-latin-800.woff2', weight: '800' },
+    { path: '../../public/fonts/inter/inter-v20-latin-900.woff2', weight: '900' },
+  ],
   display: 'swap',
   variable: '--font-inter',
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
 });
 
-const tajawal = Tajawal({
-  subsets: ['arabic'],
+const tajawal = localFont({
+  src: [
+    { path: '../../public/fonts/tajawal/tajawal-v12-arabic-regular.woff2', weight: '400' },
+    { path: '../../public/fonts/tajawal/tajawal-v12-arabic-700.woff2', weight: '700' },
+  ],
   display: 'swap',
   variable: '--font-tajawal',
-  weight: ['400', '700'],
 });
 
-const poppins = Poppins({
-  subsets: ['latin'],
+const poppins = localFont({
+  src: [
+    { path: '../../public/fonts/poppins/poppins-v24-latin-300.woff2', weight: '300' },
+    { path: '../../public/fonts/poppins/poppins-v24-latin-regular.woff2', weight: '400' },
+    { path: '../../public/fonts/poppins/poppins-v24-latin-500.woff2', weight: '500' },
+    { path: '../../public/fonts/poppins/poppins-v24-latin-600.woff2', weight: '600' },
+    { path: '../../public/fonts/poppins/poppins-v24-latin-700.woff2', weight: '700' },
+    { path: '../../public/fonts/poppins/poppins-v24-latin-800.woff2', weight: '800' },
+    { path: '../../public/fonts/poppins/poppins-v24-latin-900.woff2', weight: '900' },
+  ],
   display: 'swap',
   variable: '--font-poppins',
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
+const jetbrainsMono = localFont({
+  src: [
+    { path: '../../public/fonts/jetbrains-mono/jetbrains-mono-v24-latin-regular.woff2', weight: '400' },
+    { path: '../../public/fonts/jetbrains-mono/jetbrains-mono-v24-latin-500.woff2', weight: '500' },
+    { path: '../../public/fonts/jetbrains-mono/jetbrains-mono-v24-latin-600.woff2', weight: '600' },
+  ],
   display: 'swap',
   variable: '--font-jetbrains-mono',
-  weight: ['400', '500', '600'],
 });
 
 // === generateMetadata ===

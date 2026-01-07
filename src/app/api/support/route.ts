@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getUserIdFromToken } from '@/lib/auth/jwt';
 import { z } from 'zod';
@@ -8,7 +8,7 @@ const supportSchema = z.object({
   description: z.string().min(1, 'Description is required'),
 });
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
   try {
     const userId = await getUserIdFromToken(req);
     if (!userId) {
@@ -29,7 +29,8 @@ export async function POST(req: Request) {
     return NextResponse.json(ticket);
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: error.errors[0].message }, { status: 400 });
+      const errorMessage = error.errors?.[0]?.message || 'Invalid input.';
+      return NextResponse.json({ error: errorMessage }, { status: 400 });
     }
     console.error('Support ticket creation failed:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });

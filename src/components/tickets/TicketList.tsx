@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Ticket, Response as TicketResponse } from '@prisma/client';
+import type { Ticket, Response as TicketResponse } from '@prisma/client';
 
 interface TicketWithResponses extends Ticket {
   responses: TicketResponse[];
