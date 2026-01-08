@@ -11,32 +11,9 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: [
-          'Inter',           // انگلیسی
-          'Tajawal',         // عربی
-          'ui-sans-serif',
-          'system-ui',
-          '-apple-system',
-          'BlinkMacSystemFont',
-          '"Segoe UI"',
-          'Roboto',
-          '"Helvetica Neue"',
-          'Arial',
-          '"Noto Sans"',
-          'sans-serif',
-          '"Apple Color Emoji"',
-          '"Segoe UI Emoji"',
-          '"Segoe UI Symbol"',
-          '"Noto Color Emoji"',
-        ],
-        heading: [
-          'Poppins',
-          'Inter',
-          'Tajawal',
-          'ui-sans-serif',
-          'system-ui',
-        ],
-        mono: ['JetBrains Mono', 'monospace'],
+        sans: ['var(--font-inter)', 'var(--font-tajawal)', 'sans-serif'],
+        heading: ['var(--font-poppins)', 'var(--font-inter)', 'var(--font-tajawal)', 'sans-serif'],
+        mono: ['var(--font-jetbrains-mono)', 'monospace'],
       },
       colors: {
         background: 'hsl(var(--background))',
