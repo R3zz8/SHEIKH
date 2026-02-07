@@ -10,8 +10,9 @@ import {
   Heart,
   User,
   MessageCircle,
+  CircleDollarSign,
 } from 'lucide-react';
-import { useMemo } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 
 type NavItem = {
   href: string;
@@ -34,12 +35,20 @@ function cx(...classes: Array<string | false | null | undefined>) {
 
 export default function MobileNavigation() {
   const pathname = usePathname();
+  const [isHeartbeatActive, setIsHeartbeatActive] = useState(true);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIsHeartbeatActive(prev => !prev);
+    }, 1500); // Toggle every 1.5 seconds to create a heartbeat effect
+    return () => clearInterval(interval);
+  }, []);
 
   const activeKey = useMemo(() => {
     if (!pathname) return '';
     if (pathname === '/') return 'home';
     if (pathname.startsWith('/categories')) return 'categories';
-    if (pathname.startsWith('/products')) return 'products';
+    if (pathname.startsWith('/products')) return 'investing';
     if (pathname.startsWith('/wishlist')) return 'favorites';
     if (pathname.startsWith('/register') || pathname.startsWith('/user')) return 'profile';
     return '';
@@ -64,12 +73,56 @@ export default function MobileNavigation() {
             <div className="absolute inset-0 rounded-full shadow-[inset_0_10px_14px_rgba(0,0,0,0.08)]" />
           </div>
 
-          {/* Grid for five items with the center reserved for Products button */}
-          <div className="grid grid-cols-5 items-end px-4 py-3">
+          {/* Grid for six items with the center reserved for Products button */}
+          <div className="grid grid-cols-6 items-end px-4 py-3">
             {/* Home */}
             <NavLink href="/" label="Home" active={isActive('home')}>
               <Home className={iconClass(isActive('home'))} />
             </NavLink>
+
+            {/* Investing Item */}
+            <div className="relative flex flex-col items-center justify-center h-12">
+              <motion.div
+                className="absolute -top-1"
+                animate={{ scale: isHeartbeatActive ? [1, 1.2, 1] : 1 }}
+                transition={{
+                  duration: 1.5,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+              >
+                <Heart
+                  className="w-4 h-4"
+                  style={{ color: '#39FF14', fill: 'currentColor' }}
+                />
+              </motion.div>
+              <Link
+                href="/products"
+                aria-label="Investing"
+                className={cx(
+                  'relative flex flex-col items-center justify-center w-full h-full rounded-xl transition-colors',
+                  'pt-2' // Padding to make space for the heart
+                )}
+              >
+                {isActive('investing') && (
+                  <span
+                    className="absolute inset-0 rounded-xl bg-amber-300/10 border border-amber-300/30"
+                    aria-hidden
+                  />
+                )}
+                <CircleDollarSign className={iconClass(isActive('investing'))} />
+                <span
+                  className={cx(
+                    'text-xs font-medium -mt-0.5',
+                    isActive('investing')
+                      ? 'text-[--brand-gold]'
+                      : 'text-[--brand-brown] opacity-90'
+                  )}
+                >
+                  Investing
+                </span>
+              </Link>
+            </div>
 
             {/* Categories */}
             <NavLink href="/categories" label="Categories" active={isActive('categories')}>
