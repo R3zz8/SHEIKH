@@ -1,5 +1,6 @@
 import { Prisma } from '@prisma/client';
-import { prisma } from '@/utils/prisma';
+import { prisma } from '@/lib/prisma';
+import { BalanceService } from '@/lib/services/balance-service';
 const TronWeb = require('tronweb');
 const { Decimal } = Prisma;
 const tronWeb = new TronWeb({
@@ -33,7 +34,7 @@ async function processPendingPayments() {
           data: {
             txHash,
             amountReceived: amountReceived.toString(),
-            status: 'CONFIRMING',
+            status: 'DETECTED',
           },
         });
         break;
@@ -44,7 +45,7 @@ async function processPendingPayments() {
 
 async function processConfirmingPayments() {
   const confirmingPayments = await prisma.cryptoPayment.findMany({
-    where: { status: 'CONFIRMING' },
+    where: { status: 'DETECTED' },
   });
 
   if (confirmingPayments.length === 0) return;
@@ -59,25 +60,21 @@ async function processConfirmingPayments() {
 
       if (confirmations >= REQUIRED_CONFIRMATIONS) {
         if (payment.amountReceived && new Decimal(payment.amountReceived).gte(payment.amountExpected)) {
-          await prisma.$transaction([
-            prisma.cryptoPayment.update({
+          await prisma.$transaction(async (tx) => {
+            await tx.cryptoPayment.update({
               where: { id: payment.id },
               data: { status: 'CONFIRMED', isConfirmed: true, confirmations },
-            }),
-            prisma.user.update({
-              where: { id: payment.userId },
-              data: { balance: { increment: payment.amountExpected } },
-            }),
-            prisma.balanceLedger.create({
-              data: {
-                userId: payment.userId,
-                amount: payment.amountExpected,
-                type: 'DEPOSIT',
-                description: `Crypto deposit: ${payment.amountExpected} USDT`,
-                referenceId: payment.id,
-              },
-            }),
-          ]);
+            });
+
+            await BalanceService.credit(
+              payment.userId,
+              payment.amountExpected,
+              'DEPOSIT',
+              payment.id,
+              `Crypto deposit: ${payment.amountExpected} USDT`,
+              tx
+            );
+          });
         } else {
           await prisma.cryptoPayment.update({
             where: { id: payment.id },

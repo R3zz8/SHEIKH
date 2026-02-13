@@ -1,48 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { verifyJwtToken } from '@/lib/auth/jwt';
+import { verifyJwtToken, getUserIdFromToken } from '@/lib/auth/jwt';
+import { BalanceService } from '@/lib/services/balance-service';
+import { nanoid } from 'nanoid';
 
-async function getUserIdFromToken(request: NextRequest): Promise<string | null> {
-    const timestamp = new Date().toISOString();
-
-    try {
-        const sessionToken = request.cookies.get('session-token')?.value;
-        const accessToken = request.cookies.get('access-token')?.value;
-        const refreshToken = request.cookies.get('refresh-token')?.value;
-
-        if (accessToken) {
-            try {
-                const user = await verifyJwtToken(accessToken);
-                if (user?.id) return user.id;
-            } catch (error) {
-                console.warn(`[${timestamp}] Access token verification failed:`, error instanceof Error ? error.message : 'Unknown error');
-            }
-        }
-
-        if (refreshToken) {
-            try {
-                const user = await verifyJwtToken(refreshToken);
-                if (user?.id) return user.id;
-            } catch (error) {
-                console.warn(`[${timestamp}] Refresh token verification failed:`, error instanceof Error ? error.message : 'Unknown error');
-            }
-        }
-
-        if (sessionToken) {
-            try {
-                const user = await verifyJwtToken(sessionToken);
-                if (user?.id) return user.id;
-            } catch (error) {
-                console.warn(`[${timestamp}] Session token verification failed:`, error instanceof Error ? error.message : 'Unknown error');
-            }
-        }
-
-        return null;
-    } catch (error) {
-        console.error(`[${timestamp}] Error in getUserIdFromToken:`, error instanceof Error ? error.message : 'Unknown error');
-        return null;
-    }
-}
 
 export async function POST(request: NextRequest) {
   const userId = await getUserIdFromToken(request);
@@ -58,30 +19,33 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const userWallet = await prisma.wallet.findUnique({
-      where: { userId },
-      select: { balance: true, profit: true },
-    });
+    const withdrawalId = `wd_${nanoid()}`;
 
-    if (!userWallet) {
-      return NextResponse.json({ error: 'Wallet not found' }, { status: 404 });
+    await BalanceService.debit(
+      userId,
+      withdrawAmount,
+      'WITHDRAWAL',
+      withdrawalId,
+      `User withdrawal: ${withdrawAmount} USDT`
+    );
+
+    // Keep legacy wallet in sync for now (optional but helps backward compatibility)
+    try {
+      const userWallet = await prisma.wallet.findUnique({ where: { userId } });
+      if (userWallet) {
+        const totalWallet = userWallet.balance + userWallet.profit;
+        const newTotal = Math.max(0, totalWallet - withdrawAmount);
+        await prisma.wallet.update({
+          where: { userId },
+          data: {
+            balance: newTotal,
+            profit: 0
+          }
+        });
+      }
+    } catch (syncError) {
+      console.warn('Failed to sync legacy wallet during withdrawal:', syncError);
     }
-
-    const totalBalance = userWallet.balance + userWallet.profit;
-
-    if (totalBalance < withdrawAmount) {
-      return NextResponse.json({ error: 'Insufficient balance' }, { status: 400 });
-    }
-
-    const newBalance = userWallet.balance - withdrawAmount;
-
-    await prisma.wallet.update({
-      where: { userId },
-      data: {
-        balance: newBalance > 0 ? newBalance : 0,
-        profit: newBalance > 0 ? userWallet.profit : totalBalance - withdrawAmount,
-      },
-    });
 
     return NextResponse.json({ message: 'Withdrawal successful' });
   } catch (error) {
