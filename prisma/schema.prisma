@@ -626,6 +626,8 @@ model CryptoPayment {
   status            PaymentStatus @default(PENDING)
   confirmations     Int           @default(0)
   isConfirmed       Boolean       @default(false)
+  metadata          Json?
+  errorMessage      String?
   createdAt         DateTime      @default(now())
   updatedAt         DateTime      @updatedAt
   user              User          @relation(fields: [userId], references: [id])
@@ -655,10 +657,12 @@ model BalanceLedger {
 
 enum CryptoCurrency {
   USDT_TRC20
+  USDT_ERC20
 }
 
 enum Network {
   TRON
+  ETHEREUM
 }
 
 enum PaymentStatus {
