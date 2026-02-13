@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { z } from 'zod';
 import { getUserIdFromToken } from '@/lib/auth/jwt';
+import { BalanceService } from '@/lib/services/balance-service';
+import { nanoid } from 'nanoid';
 
 const depositSuccessSchema = z.object({
   amount: z.number().positive(),
@@ -37,24 +39,37 @@ export async function POST(req: NextRequest) {
 
     if (user?.referredById) {
       const commission = amount * 0.1;
+      const commissionId = `comm_${nanoid()}`;
 
-      await prisma.$transaction([
-        prisma.affiliateCommission.create({
+      await prisma.$transaction(async (tx) => {
+        await tx.affiliateCommission.create({
           data: {
-            affiliateId: user.referredById,
+            affiliateId: user.referredById as string,
             referredUserId: userId,
             amount: commission,
           },
-        }),
-        prisma.user.update({
-          where: { id: user.referredById },
+        });
+
+        // Update legacy affiliateEarning field
+        await tx.user.update({
+          where: { id: user.referredById as string },
           data: {
             affiliateEarning: {
               increment: commission,
             },
           },
-        }),
-      ]);
+        });
+
+        // Credit authoritative balance
+        await BalanceService.credit(
+          user.referredById as string,
+          commission,
+          'COMMISSION',
+          commissionId,
+          `Affiliate commission from user ${userId}`,
+          tx
+        );
+      });
     }
 
     return NextResponse.json({ success: true, message: 'Commission processed successfully' });

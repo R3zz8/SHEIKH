@@ -187,7 +187,7 @@ model User {
   lockedUntil                   DateTime?
   createdAt                     DateTime            @default(now())
   updatedAt                     DateTime            @updatedAt
-  balance                       Decimal             @default(0) @db.Decimal(12, 2)
+  balance                       Decimal             @default(0) @db.Decimal(36, 18)
   affiliate                     Affiliate?
   articles                      Article[]
   auditLogs                     AuditLog[]
@@ -198,6 +198,7 @@ model User {
   sessions                      Session[]
   likes                         UserLike[]
   cryptoPayments                CryptoPayment[]
+  transactions                  Transaction[]
   walletAddresses               WalletAddress[]
   balanceLedger                 BalanceLedger[]
   wallet                        Wallet?
@@ -487,14 +488,17 @@ model AffiliateTransaction {
 
 model Transaction {
   id          String   @id @default(cuid())
+  userId      String?
   authority   String   @unique
   reference   String?
-  amount      Int
+  amount      Decimal  @db.Decimal(36, 18)
   status      String
   description String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  user        User?    @relation(fields: [userId], references: [id])
 
+  @@index([userId])
   @@index([status])
   @@index([createdAt])
   @@index([reference])
@@ -615,8 +619,8 @@ model CryptoPayment {
   userId            String
   walletAddressId   String
   txHash            String?       @unique
-  amountExpected    Decimal       @db.Decimal(18, 8)
-  amountReceived    Decimal?      @db.Decimal(18, 8)
+  amountExpected    Decimal       @db.Decimal(36, 18)
+  amountReceived    Decimal?      @db.Decimal(36, 18)
   currency          CryptoCurrency
   network           Network
   status            PaymentStatus @default(PENDING)
@@ -636,13 +640,14 @@ model CryptoPayment {
 model BalanceLedger {
   id          String         @id @default(cuid())
   userId      String
-  amount      Decimal        @db.Decimal(12, 2)
+  amount      Decimal        @db.Decimal(36, 18)
   type        LedgerEntryType
   description String
-  referenceId String?
+  referenceId String
   createdAt   DateTime       @default(now())
   user        User           @relation(fields: [userId], references: [id])
 
+  @@unique([userId, referenceId, type])
   @@index([userId])
   @@index([type])
   @@index([referenceId])
@@ -658,7 +663,7 @@ enum Network {
 
 enum PaymentStatus {
   PENDING
-  CONFIRMING
+  DETECTED
   CONFIRMED
   FAILED
   UNDERPAID
@@ -669,6 +674,7 @@ enum LedgerEntryType {
   WITHDRAWAL
   PURCHASE
   REFUND
+  COMMISSION
 }
 model Wallet {
   id        String   @id @default(cuid())
@@ -684,7 +690,7 @@ model AffiliateCommission {
   id              Int      @id @default(autoincrement())
   affiliateId     String
   referredUserId  String
-  amount          Float
+  amount          Decimal  @db.Decimal(36, 18)
   createdAt       DateTime @default(now())
   affiliate       User     @relation(fields: [affiliateId], references: [id])
 
