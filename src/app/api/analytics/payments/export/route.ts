@@ -141,6 +141,7 @@ export async function GET(request: NextRequest) {
       const csvContent = generateCSV(
         transactions.map((t: Transaction) => ({
           ...t,
+          amount: Number(t.amount),
           createdAt: t.createdAt instanceof Date ? t.createdAt.toISOString() : t.createdAt,
         })),
         summary,

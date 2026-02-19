@@ -14,14 +14,23 @@ async function backup() {
 
   const BATCH_SIZE = 500;
 
-  async function backupModel(modelName: string, prismaModel: any) {
+  async function backupModel<
+    T extends {
+      findMany: (args: {
+        take: number;
+        skip: number;
+        cursor?: { id: string };
+        orderBy: { id: 'asc' | 'desc' };
+      }) => Promise<Array<{ id: string }>>;
+    },
+  >(modelName: string, prismaModel: T) {
     const filePath = path.join(backupDir, `${modelName}_${timestamp}.jsonl`);
     const writeStream = fs.createWriteStream(filePath);
     let count = 0;
-    let lastId = undefined;
+    let lastId: string | undefined = undefined;
 
     while (true) {
-      const records = await prismaModel.findMany({
+      const records: Array<{ id: string }> = await prismaModel.findMany({
         take: BATCH_SIZE,
         skip: lastId ? 1 : 0,
         cursor: lastId ? { id: lastId } : undefined,
@@ -35,7 +44,12 @@ async function backup() {
         count++;
       }
 
-      lastId = records[records.length - 1].id;
+      const lastRecord = records[records.length - 1];
+      if (lastRecord) {
+        lastId = lastRecord.id;
+      } else {
+        break;
+      }
       console.log(`Progress for ${modelName}: ${count} records...`);
     }
 

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+export const dynamic = 'force-dynamic';
 import { monitorEngine } from '@/lib/crypto/monitor-engine';
 import { rateLimit } from '@/lib/rate-limit';
 import { env } from '@/lib/env';
