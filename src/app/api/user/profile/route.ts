@@ -34,6 +34,7 @@ export async function GET(req: NextRequest) {
                 role: true,
                 emailVerified: true,
                 twoFactorEnabled: true,
+                balance: true,
                 createdAt: true,
                 lastLoginAt: true,
             },
@@ -48,7 +49,10 @@ export async function GET(req: NextRequest) {
 
         return NextResponse.json({
             success: true,
-            user,
+            user: {
+                ...user,
+                balance: user.balance ? Number(user.balance) : 0,
+            },
         });
 
     } catch (error) {

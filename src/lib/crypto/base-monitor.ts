@@ -65,28 +65,35 @@ export abstract class BaseMonitor {
       return;
     }
 
-    // Double check amount vs expected
+    // Handle Underpayment
     if (new Decimal(payment.amountReceived).lt(payment.amountExpected)) {
+      console.warn(`[BaseMonitor] Payment ${paymentId} is underpaid: ${payment.amountReceived} < ${payment.amountExpected}`);
       await this.updatePaymentStatus(paymentId, 'UNDERPAID', { confirmations });
       return;
     }
 
+    // Handle Overpayment & Exact Match - Credit the actual amount received
+    const amountToCredit = payment.amountReceived;
+
     await prisma.$transaction(async (tx) => {
+      // 1. Update Payment Status first (Locks the record if using select for update, but here we just update)
       await tx.cryptoPayment.update({
         where: { id: paymentId },
         data: {
           status: 'CONFIRMED',
           isConfirmed: true,
           confirmations,
+          updatedAt: new Date(),
         },
       });
 
+      // 2. Credit balance using BalanceService (which has its own idempotency checks)
       await BalanceService.credit(
         payment.userId,
-        payment.amountExpected,
+        amountToCredit,
         'DEPOSIT',
         payment.id,
-        `Crypto deposit: ${payment.amountExpected} ${payment.currency}`,
+        `Crypto deposit: ${amountToCredit} ${payment.currency}`,
         tx
       );
     });

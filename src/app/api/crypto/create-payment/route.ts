@@ -1,44 +1,51 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getNewDepositAddress } from '@/lib/crypto/wallet-service';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
-import { prisma } from '@/utils/prisma';
+import { prisma } from '@/lib/prisma';
+import { getUserIdFromToken } from '@/lib/auth/jwt';
+import { WalletService } from '@/lib/services/wallet-service';
 
 export async function POST(req: NextRequest) {
-  const session = await getServerSession(authOptions);
-  if (!session || !session.user) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
+    try {
+        const userId = await getUserIdFromToken(req);
+        if (!userId) {
+            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+        }
 
-  const { amount } = await req.json();
-  if (!amount || typeof amount !== 'number' || amount <= 0) {
-    return NextResponse.json({ error: 'Invalid amount' }, { status: 400 });
-  }
+        const { amount, currency, network } = await req.json();
 
-  try {
-    const userId = session.user.id;
-    const address = await getNewDepositAddress(userId);
+        if (!amount || isNaN(Number(amount)) || Number(amount) < 10) {
+            return NextResponse.json({ error: 'Minimum deposit is 10 USDT' }, { status: 400 });
+        }
 
-    const payment = await prisma.cryptoPayment.create({
-      data: {
-        userId: userId,
-        walletAddressId: address.id,
-        amountExpected: amount,
-        currency: 'USDT_TRC20',
-        network: 'TRON',
-        status: 'PENDING',
-      },
-    });
+        // Standardize currency and network
+        const selectedCurrency = currency || 'USDT_TRC20';
+        const selectedNetwork = network || 'TRON';
 
-    return NextResponse.json({
-      paymentId: payment.id,
-      address: address.address,
-      amount: amount,
-      currency: 'USDT_TRC20',
-      network: 'TRON',
-    });
-  } catch (error) {
-    console.error('Error creating payment:', error);
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
-  }
+        // Get or create wallet address for user
+        const walletAddress = await WalletService.getOrCreateAddress(userId, selectedNetwork);
+
+        // Create crypto payment record
+        const payment = await prisma.cryptoPayment.create({
+            data: {
+                userId,
+                walletAddressId: walletAddress.id,
+                amountExpected: Number(amount),
+                currency: selectedCurrency as any,
+                network: selectedNetwork as any,
+                status: 'PENDING',
+            }
+        });
+
+        return NextResponse.json({
+            success: true,
+            paymentId: payment.id,
+            address: walletAddress.address,
+            amount: Number(payment.amountExpected),
+            currency: payment.currency,
+            network: payment.network,
+            status: payment.status
+        });
+    } catch (error: any) {
+        console.error('Error creating payment:', error);
+        return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
+    }
 }

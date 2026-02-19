@@ -14,6 +14,7 @@ interface User {
     role: string;
     emailVerified: boolean;
     twoFactorEnabled: boolean;
+    balance?: number;
 }
 
 interface AuthContextType {
@@ -24,6 +25,7 @@ interface AuthContextType {
     register: (data: RegisterData) => Promise<boolean>;
     refreshToken: () => Promise<boolean>;
     updateProfile: (data: Partial<User>) => Promise<boolean>;
+    refreshProfile: () => Promise<void>;
     changePassword: (currentPassword: string, newPassword: string) => Promise<boolean>;
 }
 
@@ -268,6 +270,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         register,
         refreshToken,
         updateProfile,
+        refreshProfile: checkAuth,
         changePassword,
     };
 

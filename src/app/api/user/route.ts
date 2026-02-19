@@ -83,6 +83,7 @@ export async function GET(req: NextRequest) {
         canLogin: true,
         disabled: true,
         emailVerified: true,
+        balance: true,
       },
     });
 
@@ -107,6 +108,7 @@ export async function GET(req: NextRequest) {
       email: dbUser.email,
       role: dbUser.role,
       emailVerified: dbUser.emailVerified,
+      balance: dbUser.balance ? Number(dbUser.balance) : 0,
     });
 
   } catch (error) {

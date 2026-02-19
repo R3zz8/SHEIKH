@@ -16,3 +16,6 @@ export * from './textarea';
 export * from './theme-switcher';
 export * from './checkbox';
 export * from './tooltip';
+export * from './progress';
+export * from './separator';
+export * from './tabs';

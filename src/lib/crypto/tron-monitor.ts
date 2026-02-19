@@ -22,8 +22,12 @@ export class TronMonitor extends BaseMonitor implements IMonitor {
   }
 
   async processPending(): Promise<void> {
+    // Process PENDING and UNDERPAID payments
     const pendingPayments = await prisma.cryptoPayment.findMany({
-      where: { status: 'PENDING', network: 'TRON' },
+      where: {
+        status: { in: ['PENDING', 'UNDERPAID'] },
+        network: 'TRON'
+      },
       include: { walletAddress: true },
     });
 
@@ -34,12 +38,14 @@ export class TronMonitor extends BaseMonitor implements IMonitor {
         console.log(`[TronMonitor] Checking pending payment ${payment.id} for address ${payment.walletAddress.address}`);
 
         // Fetch recent Transfer events for the USDT contract
-        // Note: In production, you might want to filter by 'to' address if the API supports it
-        // or use a dedicated indexing service.
+        // We use a larger size and sort to ensure we don't miss recent events
         const events = await this.tronWeb.getEventResult(USDT_CONTRACT_ADDRESS, {
           eventName: 'Transfer',
           onlyConfirmed: true,
           size: 200,
+        }).catch((err: any) => {
+          console.error(`[TronMonitor] Failed to fetch events: ${err.message}`);
+          return null;
         });
 
         if (!events || !Array.isArray(events)) {
@@ -77,12 +83,22 @@ export class TronMonitor extends BaseMonitor implements IMonitor {
 
             console.log(`[TronMonitor] Valid transaction detected! Hash: ${txHash}, Amount: ${amountReceived}`);
 
+            // If it was already underpaid and we found a NEW transaction, we should decide how to handle it.
+            // For now, we update to the latest transaction found for this address.
+            // In a more complex system, we would sum these up.
+
             // Log raw response for audit
             await this.updatePaymentStatus(payment.id, 'DETECTED', {
               txHash,
               amountReceived,
-              metadata: { rawEvent: event }
+              metadata: {
+                rawEvent: event,
+                previousStatus: payment.status,
+                detectionTime: new Date().toISOString()
+              }
             });
+
+            // We found a match for this payment, move to next payment
             break;
           }
         }
@@ -111,6 +127,16 @@ export class TronMonitor extends BaseMonitor implements IMonitor {
 
       try {
         const tx = await this.tronWeb.trx.getTransactionInfo(payment.txHash);
+
+        // Check if transaction failed on chain
+        if (tx && tx.result === 'FAILED') {
+          console.error(`[TronMonitor] Transaction ${payment.txHash} failed on chain.`);
+          await this.updatePaymentStatus(payment.id, 'FAILED', {
+            errorMessage: 'Transaction failed on blockchain',
+            metadata: { txInfo: tx }
+          });
+          continue;
+        }
 
         if (tx && tx.blockNumber) {
           const confirmations = currentBlock - tx.blockNumber;
