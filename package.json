@@ -187,7 +187,7 @@
     "@types/webpack-bundle-analyzer": "^4.7.0",
     "autoprefixer": "^10.4.22",
     "babel-plugin-react-compiler": "^1.0.0",
-    "baseline-browser-mapping": "^2.9.19",
+    "baseline-browser-mapping": "^2.10.0",
     "chrome-launcher": "^1.2.0",
     "dotenv": "^17.2.3",
     "dotenv-cli": "^10.0.0",

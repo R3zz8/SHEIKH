@@ -469,12 +469,16 @@ export default function PaymentAnalyticsPage() {
                     <YAxis yAxisId="left" />
                     <YAxis yAxisId="right" orientation="right" />
                     <Tooltip
-                      formatter={(value: number, name: string) => [
-                        name === 'Amount (€)' 
-                          ? `€${value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-                          : value.toLocaleString(),
-                        name,
-                      ]}
+                      formatter={(value: number | string | (number | string)[] | undefined, name: string | undefined) => {
+                        const numericValue = typeof value === 'number' ? value : 0;
+                        const label = name ?? '';
+                        return [
+                          label === 'Amount (€)'
+                            ? `€${numericValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                            : numericValue.toLocaleString(),
+                          label,
+                        ];
+                      }}
                       labelFormatter={(label) => formatDate(label)}
                     />
                     <Legend />
@@ -579,10 +583,13 @@ export default function PaymentAnalyticsPage() {
                   />
                   <YAxis />
                   <Tooltip
-                    formatter={(value: number) => [
-                      value.toLocaleString(),
-                      'Count',
-                    ]}
+                    formatter={(value: number | string | (number | string)[] | undefined) => {
+                      const numericValue = typeof value === 'number' ? value : 0;
+                      return [
+                        numericValue.toLocaleString(),
+                        'Count',
+                      ];
+                    }}
                     labelFormatter={(label) => formatMonth(label)}
                   />
                   <Legend />

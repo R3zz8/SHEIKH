@@ -27,8 +27,9 @@ export async function POST(req: NextRequest) {
       // --- Request Reset flow ---
       const validation = requestResetSchema.safeParse(body);
       if (!validation.success) {
+        const message = validation.error.errors[0]?.message ?? 'Invalid request data';
         return NextResponse.json(
-          { success: false, message: validation.error.errors[0].message },
+          { success: false, message },
           { status: 400 }
         );
       }
@@ -85,8 +86,9 @@ export async function POST(req: NextRequest) {
       // --- Execute Reset flow ---
       const validation = executeResetSchema.safeParse(body);
       if (!validation.success) {
+        const message = validation.error.errors[0]?.message ?? 'Invalid request data';
         return NextResponse.json(
-          { success: false, message: validation.error.errors[0].message },
+          { success: false, message },
           { status: 400 }
         );
       }
