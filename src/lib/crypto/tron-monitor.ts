@@ -2,6 +2,7 @@ import { Prisma, Network } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { BaseMonitor } from './base-monitor';
 import type { IMonitor } from './monitor-interface';
+import { AuditLogger } from '@/lib/audit';
 const TronWeb = require('tronweb');
 
 const { Decimal } = Prisma;
@@ -77,15 +78,57 @@ export class TronMonitor extends BaseMonitor implements IMonitor {
                 continue;
               } else {
                 console.warn(`[TronMonitor] Replay attack detected or duplicate hash: ${txHash}. Already used by payment ${existingPaymentWithHash.id}`);
+                await AuditLogger.log({
+                  userId: payment.userId,
+                  action: 'ABNORMAL_PATTERN_DETECTED',
+                  metadata: {
+                    type: 'REPLAY_ATTACK_OR_DUPLICATE_HASH',
+                    txHash,
+                    paymentId: payment.id,
+                    existingPaymentId: existingPaymentWithHash.id,
+                  }
+                });
                 continue;
               }
             }
 
-            console.log(`[TronMonitor] Valid transaction detected! Hash: ${txHash}, Amount: ${amountReceived}`);
+            // ABNORMAL PATTERN DETECTION: Velocity Check
+            // Check if user has many deposits in a short time
+            const recentDepositsCount = await prisma.cryptoPayment.count({
+              where: {
+                userId: payment.userId,
+                status: { in: ['DETECTED', 'CONFIRMED'] },
+                updatedAt: { gte: new Date(Date.now() - 3600000) } // Last hour
+              }
+            });
 
-            // If it was already underpaid and we found a NEW transaction, we should decide how to handle it.
-            // For now, we update to the latest transaction found for this address.
-            // In a more complex system, we would sum these up.
+            if (recentDepositsCount > 10) {
+              console.warn(`[TronMonitor] High velocity detected for user ${payment.userId}: ${recentDepositsCount} deposits in 1 hour.`);
+              await AuditLogger.log({
+                userId: payment.userId,
+                action: 'ABNORMAL_PATTERN_DETECTED',
+                metadata: {
+                  type: 'HIGH_VELOCITY_DEPOSITS',
+                  count: recentDepositsCount,
+                  paymentId: payment.id,
+                }
+              });
+            }
+
+            // ABNORMAL PATTERN DETECTION: Unusually large deposit
+            if (amountReceived.gt(10000)) {
+               await AuditLogger.log({
+                userId: payment.userId,
+                action: 'ABNORMAL_PATTERN_DETECTED',
+                metadata: {
+                  type: 'LARGE_DEPOSIT',
+                  amount: amountReceived.toString(),
+                  paymentId: payment.id,
+                }
+              });
+            }
+
+            console.log(`[TronMonitor] Valid transaction detected! Hash: ${txHash}, Amount: ${amountReceived}`);
 
             // Log raw response for audit
             await this.updatePaymentStatus(payment.id, 'DETECTED', {
@@ -95,6 +138,16 @@ export class TronMonitor extends BaseMonitor implements IMonitor {
                 rawEvent: event,
                 previousStatus: payment.status,
                 detectionTime: new Date().toISOString()
+              }
+            });
+
+            await AuditLogger.log({
+              userId: payment.userId,
+              action: 'PAYMENT_DETECTED',
+              metadata: {
+                paymentId: payment.id,
+                txHash,
+                amount: amountReceived.toString(),
               }
             });
 
@@ -134,6 +187,16 @@ export class TronMonitor extends BaseMonitor implements IMonitor {
           await this.updatePaymentStatus(payment.id, 'FAILED', {
             errorMessage: 'Transaction failed on blockchain',
             metadata: { txInfo: tx }
+          });
+          await AuditLogger.log({
+            userId: payment.userId,
+            action: 'PAYMENT_FAILED',
+            metadata: {
+              paymentId: payment.id,
+              txHash: payment.txHash,
+              reason: 'ON_CHAIN_FAILURE',
+              txInfo: tx
+            }
           });
           continue;
         }

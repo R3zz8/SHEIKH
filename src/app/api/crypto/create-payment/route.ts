@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getUserIdFromToken } from '@/lib/auth/jwt';
 import { WalletService } from '@/lib/services/wallet-service';
+import { createPaymentSchema } from '@/lib/validations/crypto';
+import { ZodError } from 'zod';
+import { rateLimit } from '@/lib/rate-limit';
 
 export async function POST(req: NextRequest) {
     try {
@@ -10,27 +13,35 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
 
-        const { amount, currency, network } = await req.json();
+        // Rate limiting: 5 requests per 10 minutes per user
+        const ip = req.headers.get('x-forwarded-for') || 'unknown';
+        const rl = await rateLimit({
+            identifier: userId || ip,
+            limit: 5,
+            windowMs: 10 * 60 * 1000,
+            action: 'CREATE_PAYMENT'
+        });
 
-        if (!amount || isNaN(Number(amount)) || Number(amount) < 10) {
-            return NextResponse.json({ error: 'Minimum deposit is 10 USDT' }, { status: 400 });
+        if (!rl.success) {
+            return NextResponse.json({ error: 'Too many requests. Please try again later.' }, { status: 429 });
         }
 
-        // Standardize currency and network
-        const selectedCurrency = currency || 'USDT_TRC20';
-        const selectedNetwork = network || 'TRON';
+        const body = await req.json();
+        const validatedData = createPaymentSchema.parse(body);
+
+        const { amount, currency, network } = validatedData;
 
         // Get or create wallet address for user
-        const walletAddress = await WalletService.getOrCreateAddress(userId, selectedNetwork);
+        const walletAddress = await WalletService.getOrCreateAddress(userId, network);
 
         // Create crypto payment record
         const payment = await prisma.cryptoPayment.create({
             data: {
                 userId,
                 walletAddressId: walletAddress.id,
-                amountExpected: Number(amount),
-                currency: selectedCurrency as any,
-                network: selectedNetwork as any,
+                amountExpected: amount,
+                currency,
+                network,
                 status: 'PENDING',
             }
         });
@@ -45,6 +56,12 @@ export async function POST(req: NextRequest) {
             status: payment.status
         });
     } catch (error: any) {
+        if (error instanceof ZodError) {
+            return NextResponse.json({
+                error: 'Validation failed',
+                details: error.errors.map(e => ({ path: e.path, message: e.message }))
+            }, { status: 400 });
+        }
         console.error('Error creating payment:', error);
         return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
     }
