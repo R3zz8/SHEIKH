@@ -9,7 +9,11 @@ export type AuditAction =
   | 'PAYMENT_FAILED'
   | 'ADMIN_OVERRIDE'
   | 'ABNORMAL_PATTERN_DETECTED'
-  | 'RATE_LIMIT_EXCEEDED';
+  | 'RATE_LIMIT_EXCEEDED'
+  | 'MONITOR_RUN_STARTED'
+  | 'MONITOR_RUN_COMPLETED'
+  | 'MONITOR_RUN_FAILED'
+  | 'SYSTEM_HEALTH_CHECK';
 
 export interface AuditLogOptions {
   userId?: string;

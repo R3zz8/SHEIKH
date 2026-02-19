@@ -64,7 +64,10 @@
     "db:health": "npm run db:validate && npm run db:status",
     "db:backup": "bash scripts/backup.sh",
     "db:diff:baseline": "bash scripts/generate-baseline.sh",
-    "db:deploy:safe": "npm run db:health && dotenv -e .env.local -- npx prisma migrate deploy --schema prisma/schema.prisma"
+    "db:deploy:safe": "npm run db:health && dotenv -e .env.local -- npx prisma migrate deploy --schema prisma/schema.prisma",
+    "validate:deploy": "dotenv -e .env.local -- tsx scripts/validate-deployment.ts",
+    "db:backup-transactions": "dotenv -e .env.local -- tsx scripts/backup-transactions.ts",
+    "test:crypto-load": "dotenv -e .env.local -- tsx scripts/load-test-crypto.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
