@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma';
 import { PaymentStatus, Prisma } from '@prisma/client';
 import { BalanceService } from '@/lib/services/balance-service';
+import { AuditLogger } from '@/lib/audit';
 
 const { Decimal } = Prisma;
 
@@ -96,6 +97,17 @@ export abstract class BaseMonitor {
         `Crypto deposit: ${amountToCredit} ${payment.currency}`,
         tx
       );
+
+      // 3. Audit log
+      await AuditLogger.log({
+        userId: payment.userId,
+        action: 'PAYMENT_CONFIRMED',
+        metadata: {
+          paymentId,
+          amount: amountToCredit.toString(),
+          txHash: payment.txHash,
+        }
+      });
     });
 
     console.log(`[BaseMonitor] Payment ${paymentId} finalized and credited.`);
