@@ -132,12 +132,12 @@ function addSecurityHeaders(response: NextResponse): NextResponse {
   return response;
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const isApiRoute = pathname.startsWith('/api');
   const hasJwtSecret = !!getJwtSecret();
 
-  console.log('[MIDDLEWARE] Processing request', { 
+  console.log('[PROXY] Processing request', {
     pathname, 
     isApiRoute, 
     method: request.method,
@@ -147,7 +147,7 @@ export async function middleware(request: NextRequest) {
   // Security: Prevent redirect loops by checking if we're already on an auth page
   const isAuthPage = ['/login', '/register', '/forgot-password', '/reset-password', '/system-login', '/verify-email-sent'].includes(pathname);
   if (isAuthPage) {
-    console.log('[MIDDLEWARE] Auth page, skipping auth check');
+    console.log('[PROXY] Auth page, skipping auth check');
     const response = NextResponse.next();
     setCurrencyCookieIfNeeded(request, response);
     return addSecurityHeaders(response);
@@ -216,7 +216,7 @@ export async function middleware(request: NextRequest) {
 
   let user: { id: string; email: string; role: string; sessionId: string } | null = null;
 
-  console.log('[MIDDLEWARE] Token validation', { 
+  console.log('[PROXY] Token validation', {
     hasAccessToken: !!accessToken, 
     hasRefreshToken: !!refreshToken,
     accessTokenLength: accessToken?.length || 0,
@@ -229,7 +229,7 @@ export async function middleware(request: NextRequest) {
     }
     // Verify access token first
     if (accessToken) {
-      console.log('[MIDDLEWARE] Verifying access token');
+      console.log('[PROXY] Verifying access token');
       const JWT_SECRET = getJwtSecret();
       if (!JWT_SECRET) throw new Error('Missing JWT secret');
       const { payload } = await jwtVerify(
@@ -241,18 +241,18 @@ export async function middleware(request: NextRequest) {
           audience: 'sheikh-shop-users',
         },
       );
-      console.log('[MIDDLEWARE] Access token valid', { userId: payload.id });
+      console.log('[PROXY] Access token valid', { userId: payload.id });
       // Fast path: resolve user from cache using sessionId
       const cached = payload.sessionId ? await getCachedSession(String(payload.sessionId)) : null;
       user = cached || (payload as { id: string; email: string; role: string; sessionId: string });
-      console.log('[MIDDLEWARE] User resolved', { userId: user?.id, fromCache: !!cached });
+      console.log('[PROXY] User resolved', { userId: user?.id, fromCache: !!cached });
     }
   } catch (error) {
-    console.log('[MIDDLEWARE] Access token invalid', { error: error instanceof Error ? error.message : 'Unknown error' });
+    console.log('[PROXY] Access token invalid', { error: error instanceof Error ? error.message : 'Unknown error' });
     // Access token invalid/expired, try refresh token (validate only, avoid DB when possible)
     if (refreshToken) {
       try {
-        console.log('[MIDDLEWARE] Attempting refresh token');
+        console.log('[PROXY] Attempting refresh token');
         const JWT_SECRET = getJwtSecret();
         if (!JWT_SECRET) throw new Error('Missing JWT secret');
         const { payload } = await jwtVerify(
@@ -264,16 +264,16 @@ export async function middleware(request: NextRequest) {
             audience: 'sheikh-shop-refresh',
           },
         );
-        console.log('[MIDDLEWARE] Refresh token valid', { userId: payload.id });
+        console.log('[PROXY] Refresh token valid', { userId: payload.id });
         const cached = payload.sessionId ? await getCachedSession(String(payload.sessionId)) : null;
         if (cached && cached.sessionId && cached.id) {
           user = cached;
-          console.log('[MIDDLEWARE] User resolved from refresh cache', { userId: user.id });
+          console.log('[PROXY] User resolved from refresh cache', { userId: user.id });
         }
       } catch (refreshError) {
         // If refresh token is also invalid, clear cookies and redirect to login
-        console.warn('[MIDDLEWARE] Refresh token invalid:', refreshError);
-        console.log('[MIDDLEWARE] Clearing cookies and redirecting to login');
+        console.warn('[PROXY] Refresh token invalid:', refreshError);
+        console.log('[PROXY] Clearing cookies and redirecting to login');
         const response = isApiRoute
           ? NextResponse.json({ error: 'Session expired. Please log in again.' }, { status: 401 })
           : NextResponse.redirect(new URL('/login', request.url));
@@ -294,7 +294,7 @@ export async function middleware(request: NextRequest) {
                              (request.method === 'POST' || request.method === 'PATCH' || request.method === 'PUT');
   
   if (!isArticleOperation && isRateLimited(ip, user?.role)) {
-    console.log('[MIDDLEWARE] Rate limited', { ip, role: user?.role, pathname });
+    console.log('[PROXY] Rate limited', { ip, role: user?.role, pathname });
     const response = isApiRoute
       ? NextResponse.json({ error: 'Too many requests' }, { status: 429 })
       : NextResponse.redirect(new URL('/login', request.url));

@@ -38,6 +38,7 @@ export class AuditLogger {
     } catch (error) {
       console.error('[AuditLogger] Failed to create audit log:', error);
       // We don't throw here to avoid breaking the main flow if logging fails
+      return null;
     }
   }
 }

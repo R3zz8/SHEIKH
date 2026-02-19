@@ -3,7 +3,7 @@ import { prisma } from '@/lib/prisma';
 import { BaseMonitor } from './base-monitor';
 import type { IMonitor } from './monitor-interface';
 import { AuditLogger } from '@/lib/audit';
-const TronWeb = require('tronweb');
+import { TronWeb } from 'tronweb';
 
 const { Decimal } = Prisma;
 
@@ -174,14 +174,19 @@ export class TronMonitor extends BaseMonitor implements IMonitor {
     if (confirmingPayments.length === 0) return;
 
     try {
-      const currentBlockResponse = await this.withRetry(() => this.tronWeb.trx.getCurrentBlock());
+      const currentBlockResponse = await this.withRetry(() => this.tronWeb.trx.getCurrentBlock()) as {
+        block_header: { raw_data: { number: number } };
+      };
       const currentBlock = currentBlockResponse.block_header.raw_data.number;
 
       for (const payment of confirmingPayments) {
         if (!payment.txHash) continue;
 
         try {
-          const tx = await this.withRetry(() => this.tronWeb.trx.getTransactionInfo(payment.txHash));
+          const tx = await this.withRetry(() => this.tronWeb.trx.getTransactionInfo(payment.txHash)) as {
+            result?: string;
+            blockNumber?: number;
+          };
 
           if (tx && tx.result === 'FAILED') {
             await this.updatePaymentStatus(payment.id, 'FAILED', {
@@ -196,7 +201,7 @@ export class TronMonitor extends BaseMonitor implements IMonitor {
             continue;
           }
 
-          if (tx && tx.blockNumber) {
+          if (tx && typeof tx.blockNumber === 'number') {
             const confirmations = currentBlock - tx.blockNumber;
             if (confirmations >= REQUIRED_CONFIRMATIONS) {
               await this.finalizePayment(payment.id, confirmations);
