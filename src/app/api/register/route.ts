@@ -84,6 +84,7 @@ export async function POST(req: NextRequest) {
         const hashedPassword = await hashPassword(password);
 
         // Security: Create user with all required fields
+        // Refactor: Users are now verified by default upon registration
         const user = await prisma.user.create({
             data: {
                 email: email.toLowerCase(),
@@ -92,7 +93,7 @@ export async function POST(req: NextRequest) {
                 lastName,
                 username: username || null,
                 role: 'USER',
-                emailVerified: false,
+                emailVerified: true, // Mark as verified by default
                 canLogin: true,
                 disabled: false,
                 loginAttempts: 0,
@@ -131,44 +132,6 @@ export async function POST(req: NextRequest) {
             sessionId: session.id,
         });
 
-        // Security: Send verification email automatically
-        try {
-            const { sendVerificationEmail, generateVerificationCode, hashVerificationCode, EMAIL_CONFIG } = await import('@/lib/email/sendEmail');
-            
-            const verificationCode = generateVerificationCode();
-            const codeHash = hashVerificationCode(verificationCode);
-            const expiresAt = new Date(Date.now() + EMAIL_CONFIG.VERIFICATION_CODE_EXPIRY);
-
-            // Create verification record
-            await prisma.emailVerification.create({
-                data: {
-                    userId: user.id,
-                    email: user.email,
-                    codeHash,
-                    expiresAt,
-                    attempts: 0,
-                },
-            });
-
-            // Send verification email
-            await sendVerificationEmail(
-                user.email,
-                user.firstName || 'User',
-                verificationCode,
-                15
-            );
-
-            await logAudit(user.id, 'verification_code_sent', {
-                email: user.email,
-                ip,
-                userAgent,
-                autoSent: true,
-            });
-        } catch (emailError) {
-            console.error('Failed to send verification email:', emailError);
-            // Don't fail registration if email fails
-        }
-
         // Security: Set cookies for immediate login
         const response = NextResponse.json({
             success: true,
@@ -182,7 +145,7 @@ export async function POST(req: NextRequest) {
                 role: user.role,
                 emailVerified: user.emailVerified,
             },
-            requiresEmailVerification: !user.emailVerified,
+            requiresEmailVerification: false, // Refactor: No longer required after signup
         });
 
         // Set secure cookies

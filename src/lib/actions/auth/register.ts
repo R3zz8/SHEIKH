@@ -45,7 +45,7 @@ export async function register(email: string, password: string, csrfToken: strin
             email: email.toLowerCase(),
             password: hashedPassword,
             role: 'USER', // Default role
-            emailVerified: false, // Require email verification
+            emailVerified: true, // Mark as verified by default
             canLogin: true,
             disabled: false,
             loginAttempts: 0,

@@ -233,6 +233,81 @@ export async function sendVerificationEmail(
   return sendEmail(to, template.subject, template.html, template.text);
 }
 
+// Password reset email template
+export function generatePasswordResetEmailTemplate(
+  userFirstName: string,
+  resetUrl: string,
+  expiryHours: number = 1
+): EmailTemplate {
+  const subject = 'Reset Your Password - Sheikh Shop';
+
+  const html = `
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Password Reset</title>
+      <style>
+        body { font-family: sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; }
+        .container { background-color: #ffffff; border-radius: 8px; padding: 30px; border: 1px solid #e5e7eb; }
+        .button { display: inline-block; background-color: #f59e0b; color: white; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold; margin: 20px 0; }
+        .footer { margin-top: 30px; font-size: 12px; color: #6b7280; text-align: center; }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <h2>Reset Your Password</h2>
+        <p>Hello ${userFirstName || 'there'},</p>
+        <p>We received a request to reset your password for your Sheikh Shop account. Click the button below to set a new password:</p>
+        <div style="text-align: center;">
+          <a href="${resetUrl}" class="button">Reset Password</a>
+        </div>
+        <p>If you didn't request a password reset, you can safely ignore this email. Your password will remain unchanged.</p>
+        <p>This link will expire in ${expiryHours} hour.</p>
+        <p>Best regards,<br>The Sheikh Shop Team</p>
+      </div>
+      <div class="footer">
+        <p>&copy; ${new Date().getFullYear()} Sheikh Shop. All rights reserved.</p>
+      </div>
+    </body>
+    </html>
+  `;
+
+  const text = `
+    Reset Your Password - Sheikh Shop
+
+    Hello ${userFirstName || 'there'},
+
+    We received a request to reset your password for your Sheikh Shop account. Please use the following link to set a new password:
+
+    ${resetUrl}
+
+    If you didn't request a password reset, you can safely ignore this email. Your password will remain unchanged.
+
+    This link will expire in ${expiryHours} hour.
+
+    Best regards,
+    The Sheikh Shop Team
+  `;
+
+  return { subject, html, text };
+}
+
+// Send password reset email
+export async function sendPasswordResetEmail(
+  to: string,
+  userFirstName: string,
+  resetToken: string,
+  expiryHours: number = 1
+): Promise<{ success: boolean; messageId?: string; error?: string }> {
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+  const resetUrl = `${baseUrl}/reset-password?token=${resetToken}`;
+  const template = generatePasswordResetEmailTemplate(userFirstName, resetUrl, expiryHours);
+
+  return sendEmail(to, template.subject, template.html, template.text);
+}
+
 // Generate secure verification code
 export function generateVerificationCode(): string {
   return Math.floor(100000 + Math.random() * 900000).toString();
