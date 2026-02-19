@@ -76,9 +76,8 @@ export default function RegisterPage() {
         const data = await res.json().catch(() => ({}));
         if (res.ok && data?.success) {
           toast.success('Account created successfully!');
-          // Store email for verification page
-          localStorage.setItem('pendingVerificationEmail', email);
-          router.push('/verify-email');
+          // Redirect to dashboard immediately as verification is no longer required
+          router.push('/dashboard');
           return;
         }
         if (res.status === 409) {
