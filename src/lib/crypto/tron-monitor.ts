@@ -22,146 +22,147 @@ export class TronMonitor extends BaseMonitor implements IMonitor {
     });
   }
 
+  private async withRetry<T>(fn: () => Promise<T>, retries = 3, delay = 1000): Promise<T> {
+    try {
+      return await fn();
+    } catch (error) {
+      if (retries <= 0) throw error;
+      await new Promise(resolve => setTimeout(resolve, delay));
+      return this.withRetry(fn, retries - 1, delay * 2);
+    }
+  }
+
   async processPending(): Promise<void> {
-    // Process PENDING and UNDERPAID payments
-    const pendingPayments = await prisma.cryptoPayment.findMany({
-      where: {
-        status: { in: ['PENDING', 'UNDERPAID'] },
-        network: 'TRON'
-      },
-      include: { walletAddress: true },
-    });
+    try {
+      // 1. Get last processed state
+      let state = await prisma.monitorState.findUnique({ where: { network: 'TRON' } });
+      if (!state) {
+        state = await prisma.monitorState.create({
+          data: { network: 'TRON', lastProcessedTime: new Date(Date.now() - 3600000) } // Default to 1 hour ago
+        });
+      }
 
-    if (pendingPayments.length === 0) return;
+      console.log(`[TronMonitor] Processing events since ${state.lastProcessedTime.toISOString()}`);
 
-    for (const payment of pendingPayments) {
-      try {
-        console.log(`[TronMonitor] Checking pending payment ${payment.id} for address ${payment.walletAddress.address}`);
-
-        // Fetch recent Transfer events for the USDT contract
-        // We use a larger size and sort to ensure we don't miss recent events
-        const events = await this.tronWeb.getEventResult(USDT_CONTRACT_ADDRESS, {
+      // 2. Fetch events since lastProcessedTime
+      const events = await this.withRetry(() =>
+        this.tronWeb.getEventResult(USDT_CONTRACT_ADDRESS, {
           eventName: 'Transfer',
           onlyConfirmed: true,
+          sinceTimestamp: state!.lastProcessedTime.getTime(),
           size: 200,
-        }).catch((err: any) => {
-          console.error(`[TronMonitor] Failed to fetch events: ${err.message}`);
-          return null;
+        })
+      );
+
+      if (!events || !Array.isArray(events) || events.length === 0) {
+        console.log(`[TronMonitor] No new events found.`);
+        // Update timestamp to now to avoid re-scanning
+        await prisma.monitorState.update({
+          where: { network: 'TRON' },
+          data: { lastProcessedTime: new Date() }
         });
+        return;
+      }
 
-        if (!events || !Array.isArray(events)) {
-           console.warn(`[TronMonitor] No events found for contract ${USDT_CONTRACT_ADDRESS}`);
-           continue;
-        }
+      // 3. Get all pending payments
+      const pendingPayments = await prisma.cryptoPayment.findMany({
+        where: {
+          status: { in: ['PENDING', 'UNDERPAID'] },
+          network: 'TRON'
+        },
+        include: { walletAddress: true },
+      });
 
-        for (const event of events) {
-          const { transaction: txHash, result: { to, value } } = event;
+      if (pendingPayments.length === 0) {
+        console.log(`[TronMonitor] No pending payments to match.`);
+        await prisma.monitorState.update({
+          where: { network: 'TRON' },
+          data: { lastProcessedTime: new Date() }
+        });
+        return;
+      }
 
-          // Validate hash format
+      // Create a map for faster lookup
+      const addressMap = new Map();
+      pendingPayments.forEach(p => addressMap.set(p.walletAddress.address, p));
+
+      let processedCount = 0;
+      let maxTimestamp = state.lastProcessedTime.getTime();
+
+      for (const event of events) {
+        const { transaction: txHash, result: { to, value }, timestamp } = event;
+        maxTimestamp = Math.max(maxTimestamp, timestamp);
+
+        const eventToAddress = this.tronWeb.address.fromHex(to);
+        const payment = addressMap.get(eventToAddress);
+
+        if (payment) {
           if (!this.validateHash(txHash)) continue;
 
-          // Convert to hex-based address for comparison
-          const eventToAddress = this.tronWeb.address.fromHex(to);
+          // Replay protection
+          const existingWithHash = await prisma.cryptoPayment.findFirst({
+            where: { txHash }
+          });
 
-          if (eventToAddress === payment.walletAddress.address) {
-            const amountReceived = new Decimal(value).div(new Decimal(10).pow(6));
-
-            // SECURITY: Prevent duplicate hash processing (Replay Attack Protection)
-            // Check if this txHash has already been used by ANY payment in the system
-            const existingPaymentWithHash = await prisma.cryptoPayment.findFirst({
-              where: { txHash: txHash }
-            });
-
-            if (existingPaymentWithHash) {
-              if (existingPaymentWithHash.id === payment.id) {
-                // Already detected for this payment, skip
-                continue;
-              } else {
-                console.warn(`[TronMonitor] Replay attack detected or duplicate hash: ${txHash}. Already used by payment ${existingPaymentWithHash.id}`);
-                await AuditLogger.log({
-                  userId: payment.userId,
-                  action: 'ABNORMAL_PATTERN_DETECTED',
-                  metadata: {
-                    type: 'REPLAY_ATTACK_OR_DUPLICATE_HASH',
-                    txHash,
-                    paymentId: payment.id,
-                    existingPaymentId: existingPaymentWithHash.id,
-                  }
-                });
-                continue;
-              }
-            }
-
-            // ABNORMAL PATTERN DETECTION: Velocity Check
-            // Check if user has many deposits in a short time
-            const recentDepositsCount = await prisma.cryptoPayment.count({
-              where: {
-                userId: payment.userId,
-                status: { in: ['DETECTED', 'CONFIRMED'] },
-                updatedAt: { gte: new Date(Date.now() - 3600000) } // Last hour
-              }
-            });
-
-            if (recentDepositsCount > 10) {
-              console.warn(`[TronMonitor] High velocity detected for user ${payment.userId}: ${recentDepositsCount} deposits in 1 hour.`);
-              await AuditLogger.log({
-                userId: payment.userId,
-                action: 'ABNORMAL_PATTERN_DETECTED',
-                metadata: {
-                  type: 'HIGH_VELOCITY_DEPOSITS',
-                  count: recentDepositsCount,
-                  paymentId: payment.id,
-                }
-              });
-            }
-
-            // ABNORMAL PATTERN DETECTION: Unusually large deposit
-            if (amountReceived.gt(10000)) {
+          if (existingWithHash) {
+            if (existingWithHash.id !== payment.id) {
                await AuditLogger.log({
                 userId: payment.userId,
                 action: 'ABNORMAL_PATTERN_DETECTED',
-                metadata: {
-                  type: 'LARGE_DEPOSIT',
-                  amount: amountReceived.toString(),
-                  paymentId: payment.id,
-                }
+                metadata: { type: 'REPLAY_ATTACK_OR_DUPLICATE_HASH', txHash, paymentId: payment.id, existingPaymentId: existingWithHash.id }
               });
             }
-
-            console.log(`[TronMonitor] Valid transaction detected! Hash: ${txHash}, Amount: ${amountReceived}`);
-
-            // Log raw response for audit
-            await this.updatePaymentStatus(payment.id, 'DETECTED', {
-              txHash,
-              amountReceived,
-              metadata: {
-                rawEvent: event,
-                previousStatus: payment.status,
-                detectionTime: new Date().toISOString()
-              }
-            });
-
-            await AuditLogger.log({
-              userId: payment.userId,
-              action: 'PAYMENT_DETECTED',
-              metadata: {
-                paymentId: payment.id,
-                txHash,
-                amount: amountReceived.toString(),
-              }
-            });
-
-            // We found a match for this payment, move to next payment
-            break;
+            continue;
           }
+
+          const amountReceived = new Decimal(value).div(new Decimal(10).pow(6));
+
+          // Velocity check
+          const recentCount = await prisma.cryptoPayment.count({
+            where: {
+              userId: payment.userId,
+              status: { in: ['DETECTED', 'CONFIRMED'] },
+              updatedAt: { gte: new Date(Date.now() - 3600000) }
+            }
+          });
+
+          if (recentCount > 10) {
+             await AuditLogger.log({
+              userId: payment.userId,
+              action: 'ABNORMAL_PATTERN_DETECTED',
+              metadata: { type: 'HIGH_VELOCITY_DEPOSITS', count: recentCount, paymentId: payment.id }
+            });
+          }
+
+          console.log(`[TronMonitor] Match found! Hash: ${txHash}, Amount: ${amountReceived} for address ${eventToAddress}`);
+
+          await this.updatePaymentStatus(payment.id, 'DETECTED', {
+            txHash,
+            amountReceived,
+            metadata: { rawEvent: event, detectionTime: new Date().toISOString() }
+          });
+
+          await AuditLogger.log({
+            userId: payment.userId,
+            action: 'PAYMENT_DETECTED',
+            metadata: { paymentId: payment.id, txHash, amount: amountReceived.toString() }
+          });
+
+          processedCount++;
         }
-      } catch (error: any) {
-        console.error(`[TronMonitor] Error processing pending payment ${payment.id}:`, error);
-        await this.updatePaymentStatus(payment.id, 'PENDING', {
-          errorMessage: error.message,
-          metadata: { error: error.stack }
-        });
       }
+
+      // 4. Update state with the latest event timestamp + 1ms to avoid re-processing the last one
+      await prisma.monitorState.update({
+        where: { network: 'TRON' },
+        data: { lastProcessedTime: new Date(maxTimestamp + 1) }
+      });
+
+      console.log(`[TronMonitor] Processed ${events.length} events, matched ${processedCount} payments.`);
+
+    } catch (error: any) {
+      console.error(`[TronMonitor] Error in processPending:`, error);
+      throw error; // Let MonitorEngine handle it
     }
   }
 
@@ -172,53 +173,47 @@ export class TronMonitor extends BaseMonitor implements IMonitor {
 
     if (confirmingPayments.length === 0) return;
 
-    const currentBlockResponse = await this.tronWeb.trx.getCurrentBlock();
-    const currentBlock = currentBlockResponse.block_header.raw_data.number;
+    try {
+      const currentBlockResponse = await this.withRetry(() => this.tronWeb.trx.getCurrentBlock());
+      const currentBlock = currentBlockResponse.block_header.raw_data.number;
 
-    for (const payment of confirmingPayments) {
-      if (!payment.txHash) continue;
+      for (const payment of confirmingPayments) {
+        if (!payment.txHash) continue;
 
-      try {
-        const tx = await this.tronWeb.trx.getTransactionInfo(payment.txHash);
+        try {
+          const tx = await this.withRetry(() => this.tronWeb.trx.getTransactionInfo(payment.txHash));
 
-        // Check if transaction failed on chain
-        if (tx && tx.result === 'FAILED') {
-          console.error(`[TronMonitor] Transaction ${payment.txHash} failed on chain.`);
-          await this.updatePaymentStatus(payment.id, 'FAILED', {
-            errorMessage: 'Transaction failed on blockchain',
-            metadata: { txInfo: tx }
-          });
-          await AuditLogger.log({
-            userId: payment.userId,
-            action: 'PAYMENT_FAILED',
-            metadata: {
-              paymentId: payment.id,
-              txHash: payment.txHash,
-              reason: 'ON_CHAIN_FAILURE',
-              txInfo: tx
-            }
-          });
-          continue;
-        }
-
-        if (tx && tx.blockNumber) {
-          const confirmations = currentBlock - tx.blockNumber;
-          console.log(`[TronMonitor] Payment ${payment.id} has ${confirmations} confirmations.`);
-
-          if (confirmations >= REQUIRED_CONFIRMATIONS) {
-             await this.finalizePayment(payment.id, confirmations);
-          } else {
-            await this.updatePaymentStatus(payment.id, 'DETECTED', {
-              confirmations,
-              metadata: { lastCheck: new Date().toISOString(), txInfo: tx }
+          if (tx && tx.result === 'FAILED') {
+            await this.updatePaymentStatus(payment.id, 'FAILED', {
+              errorMessage: 'Transaction failed on blockchain',
+              metadata: { txInfo: tx }
             });
+            await AuditLogger.log({
+              userId: payment.userId,
+              action: 'PAYMENT_FAILED',
+              metadata: { paymentId: payment.id, txHash: payment.txHash, reason: 'ON_CHAIN_FAILURE' }
+            });
+            continue;
           }
-        } else {
-           console.warn(`[TronMonitor] Could not find transaction info for ${payment.txHash}`);
+
+          if (tx && tx.blockNumber) {
+            const confirmations = currentBlock - tx.blockNumber;
+            if (confirmations >= REQUIRED_CONFIRMATIONS) {
+              await this.finalizePayment(payment.id, confirmations);
+            } else {
+              await this.updatePaymentStatus(payment.id, 'DETECTED', {
+                confirmations,
+                metadata: { lastCheck: new Date().toISOString() }
+              });
+            }
+          }
+        } catch (error: any) {
+          console.error(`[TronMonitor] Error confirming payment ${payment.id}:`, error);
         }
-      } catch (error: any) {
-        console.error(`[TronMonitor] Error processing confirming payment ${payment.id}:`, error);
       }
+    } catch (error: any) {
+      console.error(`[TronMonitor] Error in processConfirming:`, error);
+      throw error;
     }
   }
 }

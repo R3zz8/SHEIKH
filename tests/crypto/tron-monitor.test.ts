@@ -10,6 +10,15 @@ jest.mock('@/lib/prisma', () => ({
       findUnique: jest.fn(),
       findFirst: jest.fn(),
       update: jest.fn(),
+      count: jest.fn(),
+    },
+    monitorState: {
+      findUnique: jest.fn(),
+      create: jest.fn(),
+      update: jest.fn(),
+    },
+    auditLog: {
+      create: jest.fn(),
     },
     $transaction: jest.fn((callback) => callback(prisma)),
   },
@@ -52,6 +61,10 @@ describe('TronMonitor', () => {
       status: 'PENDING',
     };
 
+    (prisma.monitorState.findUnique as jest.Mock).mockResolvedValue({
+      network: 'TRON',
+      lastProcessedTime: new Date(Date.now() - 3600000),
+    });
     (prisma.cryptoPayment.findMany as jest.Mock).mockResolvedValue([mockPayment]);
     (prisma.cryptoPayment.findUnique as jest.Mock).mockResolvedValue(mockPayment);
     (prisma.cryptoPayment.findFirst as jest.Mock).mockResolvedValue(null); // No duplicate hash
@@ -85,6 +98,10 @@ describe('TronMonitor', () => {
       status: 'PENDING',
     };
 
+    (prisma.monitorState.findUnique as jest.Mock).mockResolvedValue({
+      network: 'TRON',
+      lastProcessedTime: new Date(Date.now() - 3600000),
+    });
     (prisma.cryptoPayment.findMany as jest.Mock).mockResolvedValue([mockPayment]);
     (prisma.cryptoPayment.findFirst as jest.Mock).mockResolvedValue({ id: 'other_pay' }); // Duplicate hash!
 

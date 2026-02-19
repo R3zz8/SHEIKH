@@ -1,5 +1,6 @@
 import type { IMonitor } from './monitor-interface';
 import { TronMonitor } from './tron-monitor';
+import { AuditLogger } from '@/lib/audit';
 
 export class MonitorEngine {
   private static instance: MonitorEngine;
@@ -19,17 +20,46 @@ export class MonitorEngine {
   }
 
   public async runAll() {
-    console.log(`[MonitorEngine] Starting run at ${new Date().toISOString()}`);
+    const startTime = new Date();
+    console.log(`[MonitorEngine] Starting run at ${startTime.toISOString()}`);
+
+    await AuditLogger.log({
+      action: 'MONITOR_RUN_STARTED',
+      metadata: { startTime: startTime.toISOString() }
+    });
+
+    const results: any = {};
+
     for (const monitor of this.monitors) {
       try {
         console.log(`[MonitorEngine] Running monitor for ${monitor.network}`);
         await monitor.processPending();
         await monitor.processConfirming();
-      } catch (error) {
+        results[monitor.network] = 'SUCCESS';
+      } catch (error: any) {
         console.error(`[MonitorEngine] Error running monitor for ${monitor.network}:`, error);
+        results[monitor.network] = { status: 'FAILED', error: error.message };
+
+        await AuditLogger.log({
+          action: 'MONITOR_RUN_FAILED',
+          metadata: { network: monitor.network, error: error.message, stack: error.stack }
+        });
       }
     }
-    console.log(`[MonitorEngine] Run finished at ${new Date().toISOString()}`);
+
+    const endTime = new Date();
+    const duration = endTime.getTime() - startTime.getTime();
+    console.log(`[MonitorEngine] Run finished at ${endTime.toISOString()}. Duration: ${duration}ms`);
+
+    await AuditLogger.log({
+      action: 'MONITOR_RUN_COMPLETED',
+      metadata: {
+        startTime: startTime.toISOString(),
+        endTime: endTime.toISOString(),
+        durationMs: duration,
+        results
+      }
+    });
   }
 }
 
