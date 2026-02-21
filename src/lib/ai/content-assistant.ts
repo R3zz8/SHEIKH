@@ -2,10 +2,25 @@ import OpenAI from 'openai';
 import { z } from 'zod';
 import { cacheSession } from '@/lib/redis';
 
-// Initialize OpenAI client conditionally
-const openai = process.env.OPENAI_API_KEY ? new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-}) : null;
+// Lazy-loaded OpenAI client to prevent build-time evaluation
+let _openai: OpenAI | null = null;
+
+function getOpenAI(): OpenAI | null {
+  if (_openai) return _openai;
+
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey) return null;
+
+  try {
+    _openai = new OpenAI({
+      apiKey,
+    });
+    return _openai;
+  } catch (error) {
+    console.error('[AI_CONTENT_ASSISTANT] Failed to initialize OpenAI:', error);
+    return null;
+  }
+}
 
 // AI Content Assistant Request Schema
 export const contentAssistantRequestSchema = z.object({
@@ -86,6 +101,7 @@ const TRUSTED_DOMAINS = [
 
 // Generate content with OpenAI
 export async function generateContentWithAI(request: ContentAssistantRequest): Promise<ContentAssistantResponse> {
+  const openai = getOpenAI();
   if (!openai) {
     throw new Error('OpenAI API key not configured');
   }
@@ -272,6 +288,7 @@ export async function optimizeTitleWithAI(request: TitleOptimizationRequest): Pr
   data?: TitleOptimizationResponse;
   error?: string;
 }> {
+  const openai = getOpenAI();
   if (!openai) {
     return { success: false, error: 'OpenAI API key not configured' };
   }
