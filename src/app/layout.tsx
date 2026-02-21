@@ -7,6 +7,7 @@ import MobileFooter from '@/components/MobileFooter';
 import { Toaster } from '@/components/ui';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import ReactQueryProvider from '@/providers/ReactQuery';
+import { AuthProvider } from '@/hooks/useAuth';
 import { CurrencyProvider } from '@/providers/CurrencyProvider';
 import { OrganizationJsonLd, WebsiteJsonLd } from '@/components/seo/JsonLd';
 import { generatePageSEO } from '@/lib/seo/core';
@@ -88,26 +89,28 @@ export default function RootLayout({
         <AccessibilityEnhancements />
         <ErrorBoundary fallback={<></>}>
           <ReactQueryProvider>
-            <CurrencyProvider>
-              <div className="flex flex-col min-h-screen bg-background text-foreground">
-                <ClientHeader />
-                <div className="sticky top-20 z-30 w-full bg-background/80 backdrop-blur-lg border-b border-border">
-                  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-                    <EnhancedAISearch showAdvancedOptions={false} showVRStoreButton={true} />
+            <AuthProvider>
+              <CurrencyProvider>
+                <div className="flex flex-col min-h-screen bg-background text-foreground">
+                  <ClientHeader />
+                  <div className="sticky top-20 z-30 w-full bg-background/80 backdrop-blur-lg border-b border-border">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+                      <EnhancedAISearch showAdvancedOptions={false} showVRStoreButton={true} />
+                    </div>
                   </div>
+                  <main id="main-content" className="flex-1">
+                    {children}
+                  </main>
+                  <div className="sheikh-scan-container">
+                    <SheikhScene />
+                  </div>
+                  <Footer />
+                  <MobileFooter />
                 </div>
-                <main id="main-content" className="flex-1">
-                  {children}
-                </main>
-                <div className="sheikh-scan-container">
-                  <SheikhScene />
-                </div>
-                <Footer />
-                <MobileFooter />
-              </div>
-              <Toaster />
-              <ShoppingChatbot />
-            </CurrencyProvider>
+                <Toaster />
+                <ShoppingChatbot />
+              </CurrencyProvider>
+            </AuthProvider>
           </ReactQueryProvider>
         </ErrorBoundary>
       </body>

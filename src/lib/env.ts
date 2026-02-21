@@ -8,11 +8,35 @@ const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
 });
 
-const _env = envSchema.safeParse(process.env);
+export type Env = z.infer<typeof envSchema>;
 
-if (!_env.success) {
-  console.error('❌ Invalid environment variables:', _env.error.format());
-  throw new Error('Invalid environment variables');
-}
+/**
+ * Lazy-loaded and validated environment variables.
+ * This ensures that environment validation only runs at runtime when a variable is accessed,
+ * preventing build-time failures when secrets are not present during static analysis.
+ */
+let _env: Env | undefined;
 
-export const env = _env.data;
+export const env = new Proxy({} as Env, {
+  get(_, prop: string) {
+    // Ignore internal property accesses (e.g. by React or inspection tools)
+    if (typeof prop !== 'string' || prop.startsWith('$$') || prop === 'toJSON' || prop === 'constructor') {
+      return undefined;
+    }
+
+    if (!_env) {
+      const result = envSchema.safeParse(process.env);
+
+      if (!result.success) {
+        // In production runtime, we want to be strict and fail fast.
+        // During build time, if we're not accessing a variable, we shouldn't throw.
+        // If we ARE accessing a variable at build time that is missing, we still throw.
+        console.error('❌ Invalid environment variables:', result.error.format());
+        throw new Error(`Invalid environment variable access: ${prop}. Make sure it is defined in your environment.`);
+      }
+      _env = result.data;
+    }
+
+    return _env[prop as keyof Env];
+  }
+});

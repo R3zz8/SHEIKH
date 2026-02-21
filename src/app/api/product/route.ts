@@ -4,8 +4,8 @@ import { formatProductUnitResponse } from '@/lib/pricing';
 import { toNumber } from '@/lib/currency';
 import type { ProductWithUnits } from '@/types';
 
-// Revalidate this route every 60 seconds
-export const revalidate = 60;
+// Force dynamic rendering as this route uses request.url for filtering and pagination
+export const dynamic = 'force-dynamic';
 
 function serializeProductForProductAPI(product: any) {
   if (!product) return null;

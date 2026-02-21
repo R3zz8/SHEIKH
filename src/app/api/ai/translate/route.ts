@@ -1,19 +1,31 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
+import OpenAI from 'openai';
 import { getRedis } from '@/lib/redis';
 import { logAudit } from '@/lib/actions/auth/audit';
 import { getCurrentUserId } from '@/lib/actions/auth/session';
 import { supportedLanguages } from '@/i18n.config';
 
-// OpenAI import (assuming it's already configured)
-let openai: any = null;
-try {
-  const OpenAI = require('openai');
-  openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY,
-  });
-} catch (error) {
-  console.warn('OpenAI not configured:', error);
+// Lazy-loaded OpenAI client to prevent build-time evaluation
+let _openai: OpenAI | null = null;
+
+function getOpenAI(): OpenAI | null {
+  if (_openai) return _openai;
+
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey) {
+    return null;
+  }
+
+  try {
+    _openai = new OpenAI({
+      apiKey,
+    });
+    return _openai;
+  } catch (error) {
+    console.error('[AI_TRANSLATE] Failed to initialize OpenAI:', error);
+    return null;
+  }
 }
 
 // Validation schema
@@ -50,6 +62,7 @@ function isRateLimited(userId: string): boolean {
 
 export async function POST(req: NextRequest) {
   try {
+    const openai = getOpenAI();
     if (!openai) {
       return NextResponse.json(
         { error: 'Translation service not configured' },
@@ -241,5 +254,3 @@ export async function POST(req: NextRequest) {
     );
   }
 }
-
-
