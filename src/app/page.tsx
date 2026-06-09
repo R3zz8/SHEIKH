@@ -11,12 +11,7 @@ import {
 } from '@/components/DynamicClientComponents';
 import BMWCarousel from '@/components/BMWCarousel';
 import { ShieldCheck, Zap, Gem } from 'lucide-react';
-import dynamic from 'next/dynamic';
-
-const TronHologramHero = dynamic(() => import('@/components/hero/TronHologramHero'), {
-  ssr: false,
-  loading: () => <div className="w-full h-screen bg-[#050505] animate-pulse" />
-});
+import TronHeroClient from '@/components/hero/TronHeroClient';
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = process.env.NODE_ENV === 'production' 
@@ -65,7 +60,7 @@ export default function Home() {
       
       <div className="relative z-10">
         {/* Hero Section */}
-        <TronHologramHero />
+        <TronHeroClient />
 
         {/* Categories Section */}
         <Categories />
