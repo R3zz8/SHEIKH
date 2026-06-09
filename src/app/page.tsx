@@ -11,6 +11,12 @@ import {
 } from '@/components/DynamicClientComponents';
 import BMWCarousel from '@/components/BMWCarousel';
 import { ShieldCheck, Zap, Gem } from 'lucide-react';
+import dynamic from 'next/dynamic';
+
+const TronHologramHero = dynamic(() => import('@/components/hero/TronHologramHero'), {
+  ssr: false,
+  loading: () => <div className="w-full h-screen bg-[#050505] animate-pulse" />
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = process.env.NODE_ENV === 'production' 
@@ -59,40 +65,7 @@ export default function Home() {
       
       <div className="relative z-10">
         {/* Hero Section */}
-        <section className="container mx-auto px-4 py-16 md:py-24">
-          <div className="grid md:grid-cols-2 items-center gap-12">
-            <div className="text-left">
-              <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-                Welcome to Crypto Vault
-              </h1>
-              <p className="text-lg md:text-xl text-muted-foreground mb-8">
-                Securely invest in TRON, USDT, Dogecoin, and Shiba Inu. Join the future of digital finance with Crypto Vault.
-              </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <Link href="/invest">
-                  <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
-                    Explore Investments
-                  </Button>
-                </Link>
-                <Link href="/register">
-                  <Button size="lg" variant="outline" className="border-border hover:bg-secondary">
-                    Get Started
-                  </Button>
-                </Link>
-              </div>
-            </div>
-            <div className="relative h-64 md:h-96">
-              <OptimizedCryptoCore
-                height="100%"
-                enableControls={true}
-                autoRotate={true}
-                intensity={1.2}
-                className="rounded-lg"
-                posterImage="/tree3d.jpeg"
-              />
-            </div>
-          </div>
-        </section>
+        <TronHologramHero />
 
         {/* Categories Section */}
         <Categories />
