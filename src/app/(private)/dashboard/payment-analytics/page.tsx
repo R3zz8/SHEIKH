@@ -469,7 +469,7 @@ export default function PaymentAnalyticsPage() {
                     <YAxis yAxisId="left" />
                     <YAxis yAxisId="right" orientation="right" />
                     <Tooltip
-                      formatter={(value: number | string | (number | string)[] | undefined, name: string | undefined) => {
+                      formatter={(value: any, name: any) => {
                         const numericValue = typeof value === 'number' ? value : 0;
                         const label = name ?? '';
                         return [
@@ -583,7 +583,7 @@ export default function PaymentAnalyticsPage() {
                   />
                   <YAxis />
                   <Tooltip
-                    formatter={(value: number | string | (number | string)[] | undefined) => {
+                    formatter={(value: any) => {
                       const numericValue = typeof value === 'number' ? value : 0;
                       return [
                         numericValue.toLocaleString(),

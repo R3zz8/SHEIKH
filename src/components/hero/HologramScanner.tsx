@@ -1,0 +1,55 @@
+'use client';
+
+import React, { useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import * as THREE from 'three';
+
+export const HologramScanner = () => {
+  const scannerRef = useRef<THREE.Mesh>(null);
+
+  useFrame((state) => {
+    if (!scannerRef.current) return;
+
+    const t = state.clock.getElapsedTime();
+    const cycle = (t * 0.5) % 2; // 2 seconds cycle
+    const yPos = 1.5 - cycle * 1.5; // Move from 1.5 to -1.5
+
+    scannerRef.current.position.y = yPos;
+
+    // Fade in/out at the ends of the scan
+    const opacity = Math.sin((cycle / 2) * Math.PI);
+    if (scannerRef.current.material instanceof THREE.MeshStandardMaterial) {
+      scannerRef.current.material.opacity = opacity * 0.3;
+    }
+  });
+
+  return (
+    <mesh ref={scannerRef} rotation={[Math.PI / 2, 0, 0]}>
+      <planeGeometry args={[4, 0.05]} />
+      <meshStandardMaterial
+        color="#FF060A"
+        emissive="#FF060A"
+        emissiveIntensity={10}
+        transparent
+        opacity={0.3}
+        side={THREE.DoubleSide}
+        blending={THREE.AdditiveBlending}
+      />
+      {/* Secondary wider beam for softer glow */}
+      <mesh rotation={[0, 0, 0]} position={[0, 0, 0.01]}>
+        <planeGeometry args={[4.2, 0.2]} />
+        <meshStandardMaterial
+          color="#FF4500"
+          emissive="#FF4500"
+          emissiveIntensity={2}
+          transparent
+          opacity={0.1}
+          side={THREE.DoubleSide}
+          blending={THREE.AdditiveBlending}
+        />
+      </mesh>
+    </mesh>
+  );
+};
+
+export default HologramScanner;

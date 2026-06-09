@@ -2,7 +2,6 @@ import { prisma } from '@/lib/prisma';
 import { NextRequest, NextResponse } from 'next/server';
 import { formatProductUnitResponse } from '@/lib/pricing';
 import { toNumber } from '@/lib/currency';
-import type { ProductWithUnits } from '@/types';
 
 // Force dynamic rendering for this API route
 export const dynamic = 'force-dynamic';
@@ -24,31 +23,43 @@ function serializeProductForAmazingDeals(product: any) {
 export async function GET(req: NextRequest) {
   try {
     // Fetch amazing deals products with correct schema relations
-    const amazingDeals = await prisma.product.findMany({
-      where: {
-        isAmazing: true,
-        status: 'ACTIVE',
-      },
-      include: {
-        images: true,
-        baseUnit: true,
-        units: {
-          where: {
-            isActive: true,
-          },
-        },
-        discounts: {
-          where: {
-            isActive: true,
-            startDate: { lte: new Date() },
-            endDate: { gte: new Date() },
-          },
-          orderBy: { value: 'desc' },
-          take: 1,
-        },
-      },
-      orderBy: { createdAt: 'desc' },
-    });
+    let amazingDeals = [];
+    try {
+        amazingDeals = await prisma.product.findMany({
+            where: {
+                isAmazing: true,
+                status: 'ACTIVE',
+            },
+            include: {
+                images: true,
+                baseUnit: true,
+                units: {
+                    where: {
+                        isActive: true,
+                    },
+                },
+                discounts: {
+                    where: {
+                        isActive: true,
+                        startDate: { lte: new Date() },
+                        endDate: { gte: new Date() },
+                    },
+                    orderBy: { value: 'desc' },
+                    take: 1,
+                },
+            },
+            orderBy: { createdAt: 'desc' },
+        });
+    } catch (dbError) {
+        console.error('Database unreachable in amazing-deals API:', dbError);
+        // Return empty array on database failure
+        return NextResponse.json({
+            success: true,
+            data: [],
+            count: 0,
+            message: 'Database unavailable, showing empty deals.'
+        });
+    }
 
     // Transform products to include formatted units
     const serializedDeals = amazingDeals.map(serializeProductForAmazingDeals).filter(Boolean);
@@ -65,21 +76,8 @@ export async function GET(req: NextRequest) {
     });
   } catch (error) {
     console.error('Amazing Deals API error:', error);
-    
-    // Provide more specific error messages based on the error type
-    let errorMessage = 'Internal server error';
-    if (error instanceof Error) {
-      if (error.message.includes('Can\'t reach database server')) {
-        errorMessage = 'Database connection failed. Please check if the database is running.';
-      } else if (error.message.includes('Unknown column') || error.message.includes('column') && error.message.includes('does not exist')) {
-        errorMessage = 'Database schema mismatch. Please run database migrations.';
-      } else {
-        errorMessage = error.message;
-      }
-    }
-    
     return NextResponse.json(
-      { error: errorMessage },
+      { error: 'Internal server error' },
       { status: 500 }
     );
   }
