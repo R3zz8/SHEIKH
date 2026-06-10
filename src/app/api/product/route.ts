@@ -76,27 +76,46 @@ export async function GET(req: NextRequest) {
     }
 
     // Execute queries in parallel
-    const [products, total] = await Promise.all([
-      prisma.product.findMany({
-        where,
-        include: { 
-          images: true,
-          units: true,
-          Category: true, // Include category information
-          discounts: {
-            where: {
-              isActive: true,
-              startDate: { lte: new Date() },
-              endDate: { gte: new Date() }
+    let products: any[] = [];
+    let total = 0;
+
+    try {
+      [products, total] = await Promise.all([
+        prisma.product.findMany({
+          where,
+          include: {
+            images: true,
+            units: true,
+            Category: true, // Include category information
+            discounts: {
+              where: {
+                isActive: true,
+                startDate: { lte: new Date() },
+                endDate: { gte: new Date() }
+              }
             }
-          }
+          },
+          orderBy: { [sortBy]: sortOrder },
+          skip: (page - 1) * limit,
+          take: limit,
+        }),
+        prisma.product.count({ where }),
+      ]);
+    } catch (dbError) {
+      console.error('Database unreachable in product API:', dbError);
+      // Return empty data on DB failure to avoid 500 error
+      return NextResponse.json({
+        data: [],
+        pagination: {
+          page,
+          limit,
+          total: 0,
+          totalPages: 0,
+          hasNext: false,
+          hasPrev: false,
         },
-        orderBy: { [sortBy]: sortOrder },
-        skip: (page - 1) * limit,
-        take: limit,
-      }),
-      prisma.product.count({ where }),
-    ]);
+      });
+    }
 
     const totalPages = Math.ceil(total / limit);
 

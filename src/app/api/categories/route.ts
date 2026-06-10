@@ -33,13 +33,22 @@ export async function GET(req: NextRequest) {
       };
     }
 
-    const categories = await prisma.category.findMany({
-      where,
-      include,
-      orderBy: {
-        sortOrder: 'asc'
-      }
-    });
+    let categories = [];
+    try {
+      categories = await prisma.category.findMany({
+        where,
+        include,
+        orderBy: {
+          sortOrder: 'asc'
+        }
+      });
+    } catch (dbError) {
+      console.error('Database error in categories GET:', dbError);
+      return NextResponse.json(
+        { success: false, error: 'Database unavailable' },
+        { status: 503 }
+      );
+    }
 
     const response = NextResponse.json({
       success: true,
@@ -125,5 +134,3 @@ export async function POST(req: NextRequest) {
     );
   }
 }
-
-

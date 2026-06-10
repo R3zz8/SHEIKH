@@ -13,6 +13,7 @@ import { formatPrice } from '@/lib/currency';
 import { buildLanguageAlternates, getBaseUrl } from '@/lib/seo/hreflang';
 import { generatePageSEO } from '@/lib/seo/core';
 import { sanitizeDescription } from '@/lib/seo/helpers';
+import { AlertTriangle } from 'lucide-react';
 
 // Cache product pages for 5 minutes (same as /product/[id])
 export const revalidate = 300;
@@ -28,52 +29,60 @@ export async function generateMetadata({
 }: {
   params: { slug: string };
 }): Promise<Metadata> {
-  const { slug } = params;
-  const product = await getProductByIdOrSlug(slug);
-  
-  if (!product) {
+  try {
+    const { slug } = params;
+    const product = await getProductByIdOrSlug(slug);
+
+    if (!product) {
+      return generatePageSEO({
+          title: 'Product Not Found',
+          description: 'The requested product could not be found.',
+          noIndex: true,
+      });
+    }
+
+    const canonicalPath = `/products/${product.slug || product.id}`;
+
+    // Use the existing strong fallback logic
+    const title = product.seoTitle || product.name;
+    const description = product.seoDescription || product.excerpt || sanitizeDescription(product.description, 150);
+    const keywords = product.metaKeywords || [];
+
+    if (process.env.NODE_ENV === 'development') {
+        console.log(`[SEO Debug] Generating metadata for product: "${product.name}"`);
+        if (!product.seoTitle) console.log(`  - Title: Fallback to product name.`);
+        if (!product.seoDescription) console.log(`  - Description: Fallback to excerpt or description.`);
+    }
+
+    const baseSEO = generatePageSEO({
+        title,
+        description,
+        keywords,
+        ogTitle: product.ogTitle,
+        ogDescription: product.ogDescription,
+        ogImage: product.ogImage,
+        canonical: canonicalPath,
+    });
+
+    // Enhance with product-specific metadata
+    return {
+      ...baseSEO,
+      openGraph: {
+          ...baseSEO.openGraph,
+          type: 'website',
+      },
+      alternates: {
+          ...baseSEO.alternates,
+          languages: buildLanguageAlternates(canonicalPath),
+      },
+    };
+  } catch (error) {
+    console.error('Error generating product metadata:', error);
     return generatePageSEO({
-        title: 'Product Not Found',
-        description: 'The requested product could not be found.',
-        noIndex: true,
+        title: 'Digital Asset | Crypto Vault',
+        description: 'Secure digital asset investment platform.',
     });
   }
-
-  const canonicalPath = `/products/${product.slug || product.id}`;
-
-  // Use the existing strong fallback logic
-  const title = product.seoTitle || product.name;
-  const description = product.seoDescription || product.excerpt || sanitizeDescription(product.description, 150);
-  const keywords = product.metaKeywords || [];
-
-  if (process.env.NODE_ENV === 'development') {
-      console.log(`[SEO Debug] Generating metadata for product: "${product.name}"`);
-      if (!product.seoTitle) console.log(`  - Title: Fallback to product name.`);
-      if (!product.seoDescription) console.log(`  - Description: Fallback to excerpt or description.`);
-  }
-
-  const baseSEO = generatePageSEO({
-      title,
-      description,
-      keywords,
-      ogTitle: product.ogTitle,
-      ogDescription: product.ogDescription,
-      ogImage: product.ogImage,
-      canonical: canonicalPath,
-  });
-  
-  // Enhance with product-specific metadata
-  return {
-    ...baseSEO,
-    openGraph: {
-        ...baseSEO.openGraph,
-        type: 'website',
-    },
-    alternates: {
-        ...baseSEO.alternates,
-        languages: buildLanguageAlternates(canonicalPath),
-    },
-  };
 }
 
 // Helper function to serialize product (same as /product/[id])
@@ -154,8 +163,8 @@ async function getProduct(identifier: string) {
     }
 
     if (!fullProduct.baseUnit) {
-      console.error('Product missing baseUnit for identifier:', identifier);
-      return null;
+      console.warn('Product missing baseUnit for identifier:', identifier);
+      // Don't crash if baseUnit is missing
     }
 
     return serializeProduct(fullProduct);
@@ -212,7 +221,7 @@ export default async function ProductPage({
 
     const breadcrumbs = [
       { name: 'Products', url: '/products' },
-      { name: product.category, url: `/categories/${product.category.toLowerCase()}` },
+      { name: product.category || 'Category', url: `/categories/${(product.category || 'all').toLowerCase()}` },
       { name: product.name, url: `/products/${product.slug || product.id}` },
     ];
 
@@ -229,7 +238,7 @@ export default async function ProductPage({
     const breadcrumbItems = [
       { name: 'Home', url: '/' },
       { name: 'Products', url: '/products' },
-      { name: product.category, url: `/categories/${product.category.toLowerCase()}` },
+      { name: product.category || 'Category', url: `/categories/${(product.category || 'all').toLowerCase()}` },
       { name: product.name, url: `/products/${product.slug || product.id}` },
     ];
 
@@ -255,7 +264,16 @@ export default async function ProductPage({
     );
   } catch (error) {
     console.error('Exception in ProductPage function:', error);
-    throw error;
+    return (
+        <div className="min-h-screen flex items-center justify-center bg-background text-foreground">
+            <div className="text-center p-8 max-w-lg mx-auto bg-card border border-destructive/20 rounded-lg">
+                <AlertTriangle className="mx-auto h-12 w-12 text-destructive mb-4" />
+                <h1 className="text-2xl font-bold text-foreground mb-2">Error Loading Product</h1>
+                <p className="text-muted-foreground mb-6">
+                    We encountered an issue while loading the product details. Please try again later.
+                </p>
+            </div>
+        </div>
+    );
   }
 }
-

@@ -20,25 +20,33 @@ export async function generateMetadata({
 }: {
     params: Promise<{ id: string }>;
 }) {
-    const data = await params;
-    const { id } = data;
+    try {
+        const data = await params;
+        const { id } = data;
 
-    const product = await prisma.product.findUnique({
-        where: { id },
-        include: { images: true },
-    });
+        const product = await prisma.product.findUnique({
+            where: { id },
+            include: { images: true },
+        });
 
-    if (!product) {
+        if (!product) {
+            return {
+                title: 'Product Not Found | Crypto Vault',
+                description: 'The requested product could not be found.',
+            };
+        }
+
+        return generateProductMetadata({
+        ...product,
+        description: product.description ?? null,
+        });
+    } catch (error) {
+        console.error('Error generating metadata:', error);
         return {
-            title: 'Product Not Found | Sheikh Shop',
-            description: 'The requested product could not be found.',
+            title: 'Digital Asset | Crypto Vault',
+            description: 'Explore secure digital asset investments.',
         };
     }
-
-    return generateProductMetadata({
-      ...product,
-      description: product.description ?? null,
-    });
 }
 
 async function getProduct(id: string) {
@@ -64,8 +72,8 @@ async function getProduct(id: string) {
         }
 
         if (!product.baseUnit) {
-            console.error('Product missing baseUnit for ID:', id);
-            return null;
+            console.warn('Product missing baseUnit for ID:', id);
+            // Don't fail if baseUnit is missing, just provide safe fallback if possible or handle in UI
         }
 
         return serializeProduct(product);
@@ -159,7 +167,7 @@ async function page({ params }: { params: Promise<{ id: string }> }) {
 
         const breadcrumbs = [
             { name: 'Products', url: '/products' },
-            { name: product.category, url: `/categories/${product.category.toLowerCase()}` },
+            { name: product.category || 'Category', url: `/categories/${(product.category || 'all').toLowerCase()}` },
             { name: product.name, url: `/product/${product.id}` },
         ];
 
@@ -230,7 +238,17 @@ async function page({ params }: { params: Promise<{ id: string }> }) {
         );
     } catch (error) {
         console.error('Exception in page function:', error);
-        throw error;
+        // Return error UI instead of crashing
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-background text-foreground">
+                <div className="text-center p-8 max-w-lg mx-auto bg-card border border-destructive/20 rounded-lg">
+                    <h1 className="text-2xl font-bold text-foreground mb-2">Error Loading Product</h1>
+                    <p className="text-muted-foreground mb-6">
+                        We encountered an issue while loading the product details. Please try again later.
+                    </p>
+                </div>
+            </div>
+        );
     }
 }
 

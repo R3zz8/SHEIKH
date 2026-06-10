@@ -1,105 +1,50 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { jwtVerify } from 'jose';
-import { getUserPreferredCurrency, parseCurrency, type CurrencyCode, type Locale } from '@/lib/currency';
 import { getCachedSession } from '@/lib/redis';
 
-// Security: Accessor to read JWT secret on demand to avoid build-time/runtime init throws
-function getJwtSecret(): string | null {
-  const secret = process.env.JWT_SECRET || '';
-  if (!secret || secret.length < 32) return null;
-  return secret;
-}
+// Security: Use strong secret from env
+const getJwtSecret = () => process.env.JWT_SECRET || process.env.JWT_SECRETS || '';
+const hasJwtSecret = !!getJwtSecret();
 
-// Currency/Region helpers
-function detectCountryCode(request: NextRequest): string | null {
-  return (
-    request.headers.get('x-vercel-ip-country') ||
-    request.headers.get('cf-ipcountry') ||
-    request.headers.get('x-country-code') ||
-    null
-  );
-}
+// Allowed roles for protected routes
+type AllowedRole = 'ADMIN' | 'USER' | 'VENDOR' | 'AFFILIATE';
+const ALLOWED_ROLES: AllowedRole[] = ['ADMIN', 'USER', 'VENDOR', 'AFFILIATE'];
 
-function detectLocaleFromPathname(pathname: string): Locale {
-  const first = pathname.split('/').filter(Boolean)[0];
-  return first === 'ar' ? 'ar' : 'en';
-}
+// Simple in-memory rate limiting (simulated)
+const rateLimitMap = new Map<string, { count: number; lastReset: number }>();
+const RATE_LIMIT_WINDOW = 60 * 1000; // 1 minute
+const MAX_REQUESTS = 150; // Requests per minute
 
-function chooseCurrency(locale: Locale, country: string | null, userPreference?: string): CurrencyCode {
-  // 1. Check user's manual preference first
-  const parsedPreference = parseCurrency(userPreference);
-  if (parsedPreference) {
-    return parsedPreference;
-  }
-  
-  // 2. Use locale-based mapping
-  const localeCurrency = getUserPreferredCurrency(locale);
-  
-  // 3. Fallback to EUR (default)
-  return localeCurrency;
-}
+function isRateLimited(ip: string, role?: string): boolean {
+  // Admins are not rate limited
+  if (role === 'ADMIN') return false;
 
-function setCurrencyCookieIfNeeded(request: NextRequest, response: NextResponse) {
-  try {
-    const pathname = request.nextUrl.pathname;
-    const locale = detectLocaleFromPathname(pathname);
-    const country = detectCountryCode(request);
-    const existingPreference = request.cookies.get('preferred-currency')?.value;
-    const desired = chooseCurrency(locale, country, existingPreference);
-
-    // Only set cookie if it's different from existing or doesn't exist
-    if (existingPreference !== desired) {
-      response.cookies.set('preferred-currency', desired, {
-        httpOnly: false,
-        sameSite: 'lax',
-        secure: process.env.NODE_ENV === 'production',
-        path: '/',
-        maxAge: 60 * 60 * 24 * 30, // 30 days
-      });
-    }
-  } catch {
-    // Silently handle errors to avoid breaking the middleware
-  }
-}
-
-// Security: Define allowed roles for restricted app areas
-const ALLOWED_ROLES = ['AUTHOR', 'EDITOR', 'ADMIN', 'SUPERADMIN', 'SYSTEM'] as const;
-type AllowedRole = typeof ALLOWED_ROLES[number];
-
-// Security: Simple in-memory rate limiting (use Redis in production)
-const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
-
-function isRateLimited(ip: string, userRole?: string): boolean {
   const now = Date.now();
-  const windowMs = 15 * 60 * 1000; // 15 minutes
-  const maxRequests = 200; // Increased from 100 for admin operations
+  const record = rateLimitMap.get(ip) || { count: 0, lastReset: now };
 
-  console.log('[RATE_LIMIT] Checking rate limit', { ip, now, userRole });
-
-  // Skip rate limiting for admin users
-  if (userRole && ['SUPERADMIN', 'ADMIN', 'EDITOR'].includes(userRole)) {
-    console.log('[RATE_LIMIT] Admin user, skipping rate limit', { ip, userRole });
+  if (now - record.lastReset > RATE_LIMIT_WINDOW) {
+    record.count = 1;
+    record.lastReset = now;
+    rateLimitMap.set(ip, record);
     return false;
-  }
-
-  const record = rateLimitMap.get(ip);
-  if (!record || now > record.resetTime) {
-    rateLimitMap.set(ip, { count: 1, resetTime: now + windowMs });
-    console.log('[RATE_LIMIT] New window started', { ip, count: 1 });
-    return false;
-  }
-
-  if (record.count >= maxRequests) {
-    console.log('[RATE_LIMIT] Rate limit exceeded', { ip, count: record.count, maxRequests });
-    return true;
   }
 
   record.count++;
-  console.log('[RATE_LIMIT] Request allowed', { ip, count: record.count, maxRequests });
-  return false;
+  rateLimitMap.set(ip, record);
+  return record.count > MAX_REQUESTS;
 }
 
-// Security: Add security headers to response
+function setCurrencyCookieIfNeeded(request: NextRequest, response: NextResponse) {
+  const currency = request.cookies.get('currency')?.value;
+  if (!currency) {
+    response.cookies.set('currency', 'USD', {
+      path: '/',
+      maxAge: 60 * 60 * 24 * 365, // 1 year
+      sameSite: 'lax',
+    });
+  }
+}
+
 function addSecurityHeaders(response: NextResponse): NextResponse {
   // Security: Strict security headers
   response.headers.set('X-Frame-Options', 'DENY');
@@ -112,49 +57,27 @@ function addSecurityHeaders(response: NextResponse): NextResponse {
     'Content-Security-Policy',
     [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
-      "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: https:",
-      "font-src 'self'",
-      "connect-src 'self'",
-      "frame-ancestors 'none'",
+      "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://vercel.live https://va.vercel-scripts.com https://*.googletagmanager.com https://www.google-analytics.com https://ssl.google-analytics.com https://script.google.com",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "font-src 'self' https://fonts.gstatic.com",
+      "img-src 'self' data: https: blob: https://res.cloudinary.com https://raw.githack.com",
+      "connect-src 'self' https://vercel.live https://va.vercel-scripts.com https://vitals.vercel-insights.com https://www.google-analytics.com https://ssl.google-analytics.com https://*.googletagmanager.com https://script.google.com https://raw.githack.com",
+      "frame-src 'self'",
+      "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",
+      "frame-ancestors 'none'",
+      "upgrade-insecure-requests",
     ].join('; ')
   );
-  
-  // Security: Additional security headers
-  response.headers.set('X-XSS-Protection', '1; mode=block');
-  response.headers.set('X-DNS-Prefetch-Control', 'off');
-  response.headers.set('X-Download-Options', 'noopen');
-  response.headers.set('X-Permitted-Cross-Domain-Policies', 'none');
-  
+
   return response;
 }
 
 export async function proxy(request: NextRequest) {
-  const pathname = request.nextUrl.pathname;
+  const { pathname } = request.nextUrl;
+  const ip = request.headers.get('x-forwarded-for') || 'unknown';
   const isApiRoute = pathname.startsWith('/api');
-  const hasJwtSecret = !!getJwtSecret();
-
-  console.log('[PROXY] Processing request', {
-    pathname, 
-    isApiRoute, 
-    method: request.method,
-    hasJwtSecret 
-  });
-
-  // Security: Prevent redirect loops by checking if we're already on an auth page
-  const isAuthPage = ['/login', '/register', '/forgot-password', '/reset-password', '/system-login', '/verify-email-sent'].includes(pathname);
-  if (isAuthPage) {
-    console.log('[PROXY] Auth page, skipping auth check');
-    const response = NextResponse.next();
-    setCurrencyCookieIfNeeded(request, response);
-    return addSecurityHeaders(response);
-  }
-
-  // Capture IP early for later rate limiting
-  const ip = request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'unknown';
 
   // Skip auth for specific API routes (handled by their own logic)
   if (
