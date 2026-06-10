@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import CategoryProducts from './_components/CategoryProducts';
 import { generateCategoryMetadata } from '@/lib/seo';
+import { AlertTriangle } from 'lucide-react';
 
 // Force dynamic rendering to prevent build-time database queries
 export const dynamic = 'force-dynamic';
@@ -31,9 +32,17 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: CategoryPageProps) {
-    const data = await params;
-    const categoryName = data.categoryName;
-    return generateCategoryMetadata(categoryName);
+    try {
+        const data = await params;
+        const categoryName = data.categoryName;
+        return generateCategoryMetadata(categoryName);
+    } catch (error) {
+        console.error('Error generating category metadata:', error);
+        return {
+            title: 'Categories | Crypto Vault',
+            description: 'Explore our wide range of digital assets and investment opportunities.'
+        };
+    }
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
@@ -99,6 +108,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 }
             });
         } else {
+            // Category not found in either system
             notFound();
         }
 
@@ -119,6 +129,17 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         );
     } catch (error) {
         console.error('Error fetching category products:', error);
-        notFound();
+        // Show graceful error instead of 500
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-background text-foreground">
+                <div className="text-center p-8 max-w-lg mx-auto bg-card border border-destructive/20 rounded-lg">
+                    <AlertTriangle className="mx-auto h-12 w-12 text-destructive mb-4" />
+                    <h1 className="text-2xl font-bold text-foreground mb-2">Error Loading Category</h1>
+                    <p className="text-muted-foreground mb-6">
+                        We encountered an issue while loading the products for this category. Please try again later.
+                    </p>
+                </div>
+            </div>
+        );
     }
-} 
+}

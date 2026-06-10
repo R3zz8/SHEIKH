@@ -57,16 +57,29 @@ export async function GET(request: NextRequest) {
     }
 
     // Fetch products from database
-    const rawProducts = await prisma.product.findMany({
-      where: { status: 'ACTIVE' },
-      include: {
-        images: true,
-        baseUnit: true,
-        units: true,
-        discounts: true,
-      },
-      take: 1000, // Limit for performance
-    });
+    let rawProducts = [];
+    try {
+      rawProducts = await prisma.product.findMany({
+        where: { status: 'ACTIVE' },
+        include: {
+          images: true,
+          baseUnit: true,
+          units: true,
+          discounts: true,
+        },
+        take: 1000, // Limit for performance
+      });
+    } catch (dbError) {
+      console.error('Database error in search:', dbError);
+      return NextResponse.json({
+        query: query.trim(),
+        results: [],
+        suggestions: [],
+        total: 0,
+        limit,
+        offset,
+      });
+    }
 
     const products = rawProducts.map(serializeProductForSearch).filter(Boolean);
 
@@ -142,16 +155,29 @@ export async function POST(request: NextRequest) {
     }
 
     // Fetch products from database
-    const rawProducts = await prisma.product.findMany({
-      where: { status: 'ACTIVE' },
-      include: {
-        images: true,
-        baseUnit: true,
-        units: true,
-        discounts: true,
-      },
-      take: 1000, // Limit for performance
-    });
+    let rawProducts = [];
+    try {
+      rawProducts = await prisma.product.findMany({
+        where: { status: 'ACTIVE' },
+        include: {
+          images: true,
+          baseUnit: true,
+          units: true,
+          discounts: true,
+        },
+        take: 1000, // Limit for performance
+      });
+    } catch (dbError) {
+      console.error('Database error in advanced search:', dbError);
+      return NextResponse.json({
+        query: query.trim(),
+        results: [],
+        suggestions: [],
+        total: 0,
+        limit: limit || 20,
+        offset: offset || 0,
+      });
+    }
 
     const products = rawProducts.map(serializeProductForSearch).filter(Boolean);
 

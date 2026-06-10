@@ -27,12 +27,21 @@ export async function GET(
     }
 
     // Find category by slug
-    const category = await prisma.category.findUnique({
-      where: { 
-        slug,
-        isActive: true 
-      }
-    });
+    let category = null;
+    try {
+      category = await prisma.category.findUnique({
+        where: {
+          slug,
+          isActive: true
+        }
+      });
+    } catch (dbError) {
+      console.error('Database error in category GET:', dbError);
+      return NextResponse.json(
+        { success: false, error: 'Database unavailable' },
+        { status: 503 }
+      );
+    }
 
     if (!category) {
       return NextResponse.json(
@@ -51,46 +60,51 @@ export async function GET(
 
     if (includeProducts) {
       // Get products for this category with pagination
-      const [products, totalProducts] = await Promise.all([
-        prisma.product.findMany({
-          where: {
-            categoryId: category.id,
-            status: 'ACTIVE'
-          },
-          include: {
-            images: true,
-            units: true,
-            discounts: {
-              where: {
-                isActive: true,
-                startDate: { lte: new Date() },
-                endDate: { gte: new Date() }
+      try {
+        const [products, totalProducts] = await Promise.all([
+          prisma.product.findMany({
+            where: {
+              categoryId: category.id,
+              status: 'ACTIVE'
+            },
+            include: {
+              images: true,
+              units: true,
+              discounts: {
+                where: {
+                  isActive: true,
+                  startDate: { lte: new Date() },
+                  endDate: { gte: new Date() }
+                }
               }
+            },
+            orderBy: {
+              createdAt: 'desc'
+            },
+            skip: (page - 1) * limit,
+            take: limit
+          }),
+          prisma.product.count({
+            where: {
+              categoryId: category.id,
+              status: 'ACTIVE'
             }
-          },
-          orderBy: {
-            createdAt: 'desc'
-          },
-          skip: (page - 1) * limit,
-          take: limit
-        }),
-        prisma.product.count({
-          where: {
-            categoryId: category.id,
-            status: 'ACTIVE'
-          }
-        })
-      ]);
+          })
+        ]);
 
-      responseData.products = products;
-      responseData.pagination = {
-        page,
-        limit,
-        total: totalProducts,
-        totalPages: Math.ceil(totalProducts / limit),
-        hasNext: page < Math.ceil(totalProducts / limit),
-        hasPrev: page > 1
-      };
+        responseData.products = products;
+        responseData.pagination = {
+          page,
+          limit,
+          total: totalProducts,
+          totalPages: Math.ceil(totalProducts / limit),
+          hasNext: page < Math.ceil(totalProducts / limit),
+          hasPrev: page > 1
+        };
+      } catch (productsError) {
+        console.error('Error fetching products for category:', productsError);
+        // Return category info with empty products on failure
+      }
     }
 
     return NextResponse.json({
@@ -235,5 +249,3 @@ export async function DELETE(
     );
   }
 }
-
-

@@ -1,4 +1,3 @@
-// src/app/api/mobile-carousel/route.ts
 import { NextResponse } from 'next/server';
 import { prisma } from '@/utils/prisma';
 
@@ -12,7 +11,8 @@ export async function GET() {
 
     return NextResponse.json(carouselSlides);
   } catch (error) {
-    console.error('[MOBILE_CAROUSEL_GET_PUBLIC]', error);
-    return NextResponse.json({ message: 'An error occurred while fetching carousel slides' }, { status: 500 });
+    console.error('[MOBILE_CAROUSEL_GET_PUBLIC] Database error:', error);
+    // Return empty array on failure to prevent UI crash
+    return NextResponse.json([]);
   }
 }
