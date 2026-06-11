@@ -31,7 +31,7 @@ const Scene = () => {
         </group>
 
         {/* Environment for reflections */}
-        <Environment preset="city" />
+        <Environment files="/assets/hdri/potsdamer_platz_1k.hdr" />
       </Suspense>
 
       {/* Post-processing for that premium holographic look */}
