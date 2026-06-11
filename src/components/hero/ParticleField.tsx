@@ -36,29 +36,31 @@ export const ParticleField = ({ count = 1000 }: ParticleFieldProps) => {
 
     const t = state.clock.getElapsedTime();
     const geometry = pointsRef.current.geometry;
+    if (!geometry) return;
+
     const attr = geometry.attributes.position;
+    if (!attr || !attr.array) return;
 
-    if (attr) {
-      const positionsArray = attr.array as Float32Array;
+    const positionsArray = attr.array as Float32Array;
+    if (!positionsArray || positionsArray.length < count * 3) return;
 
-      for (let i = 0; i < count; i++) {
-        const i3 = i * 3;
-        const step = stepArray[i];
-        if (step !== undefined) {
-          const py = positionsArray[i3 + 1];
-          if (py !== undefined) {
-            positionsArray[i3 + 1] = py + Math.sin(t * 0.5 + step) * 0.002;
-          }
-          const px = positionsArray[i3];
-          if (px !== undefined) {
-            positionsArray[i3] = px + Math.cos(t * 0.3 + step) * 0.001;
-          }
+    for (let i = 0; i < count; i++) {
+      const i3 = i * 3;
+      const step = stepArray[i];
+      if (step !== undefined && i3 + 1 < positionsArray.length) {
+        // Safe access and update
+        const py = positionsArray[i3 + 1];
+        const px = positionsArray[i3];
+        if (py !== undefined) {
+          positionsArray[i3 + 1] = py + Math.sin(t * 0.5 + step) * 0.002;
+        }
+        if (px !== undefined) {
+          positionsArray[i3] = px + Math.cos(t * 0.3 + step) * 0.001;
         }
       }
-
-      attr.needsUpdate = true;
     }
 
+    attr.needsUpdate = true;
     pointsRef.current.rotation.y = t * 0.05;
   });
 

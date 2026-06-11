@@ -18,8 +18,14 @@ export const HologramScanner = () => {
 
     // Fade in/out at the ends of the scan
     const opacity = Math.sin((cycle / 2) * Math.PI);
-    if (scannerRef.current.material instanceof THREE.MeshStandardMaterial) {
-      scannerRef.current.material.opacity = opacity * 0.3;
+    const material = scannerRef.current.material;
+
+    if (Array.isArray(material)) {
+      material.forEach(m => {
+        if (m instanceof THREE.MeshStandardMaterial) m.opacity = opacity * 0.3;
+      });
+    } else if (material instanceof THREE.MeshStandardMaterial) {
+      material.opacity = opacity * 0.3;
     }
   });
 
