@@ -136,6 +136,7 @@
     "nice-color-palettes": "^4.0.0",
     "openai": "^5.23.1",
     "pg": "^8.16.3",
+    "postprocessing": "^6.38.2",
     "qrcode": "^1.5.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
