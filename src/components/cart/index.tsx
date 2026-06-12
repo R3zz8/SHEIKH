@@ -7,7 +7,7 @@ import {
 } from '@/components/ui';
 import { useCart } from '@/hooks/useCart';
 import type { CartWithProduct } from '@/types';
-import { ShoppingCart, Trash2, Sparkles, Plus, Minus, Package } from 'lucide-react';
+import { Wallet, Trash2, Sparkles, Plus, Minus, Package } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { formatPrice } from '@/lib/currency';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -33,20 +33,20 @@ export default function CartDropdown() {
           aria-label="Open cart"
           className={cn(
             'relative w-10 h-10 p-0 flex items-center justify-center',
-            'bg-secondary border-border text-muted-foreground hover:text-foreground',
-            'rounded-md transition-colors duration-300',
-            'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+            'bg-[#050505]/60 border-[#ff060a]/20 text-gray-400 hover:text-white',
+            'rounded-sm transition-all duration-300 hover:border-[#ff060a]/50 hover:shadow-[0_0_10px_rgba(255,6,10,0.3)]',
+            'focus-visible:ring-2 focus-visible:ring-[#ff060a] focus-visible:ring-offset-2',
           )}
         >
-          <ShoppingCart className="w-5 h-5" />
+          <Wallet className="w-5 h-5" />
           {cartTotals.itemCount > 0 && (
             <motion.span
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               className={cn(
                 'absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center rounded-full',
-                'bg-primary text-primary-foreground text-xs font-semibold',
-                'border-2 border-background',
+                'bg-[#ff060a] text-white text-[10px] font-black',
+                'border-2 border-[#050505] shadow-[0_0_8px_rgba(255,6,10,0.6)]',
               )}
             >
               {cartTotals.itemCount > 99 ? '99+' : cartTotals.itemCount}
@@ -55,16 +55,16 @@ export default function CartDropdown() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className={cn(
-        'w-96 p-4 bg-card border border-border',
-        'shadow-lg rounded-lg',
+        'w-96 p-4 bg-[#050505]/95 backdrop-blur-2xl border border-[#ff060a]/20',
+        'shadow-[0_10px_40px_rgba(0,0,0,0.5)] rounded-sm',
       )}>
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <ShoppingCart className="w-5 h-5 text-primary" />
-            <h4 className="text-lg font-semibold text-foreground">Shopping Cart</h4>
+            <Wallet className="w-5 h-5 text-[#ff060a] drop-shadow-[0_0_5px_rgba(255,6,10,0.5)]" />
+            <h4 className="text-lg font-bold uppercase tracking-tighter text-white">Your Wallet</h4>
             {cartTotals.uniqueItems > 0 && (
-              <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-primary/20 text-primary">
-                {cartTotals.uniqueItems} items
+              <span className="px-2 py-0.5 rounded-sm text-[10px] font-black uppercase bg-[#ff060a]/20 text-[#ff060a]">
+                {cartTotals.uniqueItems} assets
               </span>
             )}
           </div>
@@ -112,10 +112,10 @@ export default function CartDropdown() {
                     />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-foreground truncate">
+                    <p className="text-sm font-bold text-white truncate uppercase tracking-tighter">
                       {item.product.name}
                     </p>
-                    <p className="text-xs text-primary font-medium">
+                    <p className="text-xs text-[#ff060a] font-black">
                       {formatPrice(item.unitPrice || item.product.basePrice, 'EUR')}
                     </p>
                   </div>
@@ -164,15 +164,15 @@ export default function CartDropdown() {
             className="mt-4 pt-4 border-t border-border"
           >
             <div className="flex items-center justify-between mb-3">
-              <span className="text-sm text-muted-foreground">Subtotal:</span>
-              <span className="text-lg font-semibold text-primary">
+              <span className="text-xs font-bold uppercase tracking-widest text-gray-500">Total Value:</span>
+              <span className="text-xl font-black text-[#ff060a] drop-shadow-[0_0_10px_rgba(255,6,10,0.3)]">
                 {formatPrice(cartTotals.subtotal, 'EUR')}
               </span>
             </div>
-            <Button asChild className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
+            <Button asChild className="w-full bg-[#ff060a] text-white font-bold uppercase tracking-widest hover:bg-[#ff4500] transition-all duration-300 rounded-sm shadow-[0_0_15px_rgba(255,6,10,0.4)]">
               <Link href="/checkout">
                 <Sparkles className="w-4 h-4 mr-2" />
-                Proceed to Checkout
+                Finalize Investment
               </Link>
             </Button>
           </motion.div>

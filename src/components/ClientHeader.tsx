@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import CartDropdown from '@/components/cart';
 import { useUser } from '@/hooks/useUser';
 import { cn } from '@/lib/utils';
@@ -124,12 +125,12 @@ export default function ClientHeader() {
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
+          'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
           hasMounted && isScrolled
-            ? 'bg-background/80 backdrop-blur-lg'
-            : 'bg-transparent',
-          'border-b border-transparent',
-          hasMounted && isScrolled && 'border-border'
+            ? 'bg-black/60 backdrop-blur-xl border-b border-[#ff060a]/20 shadow-[0_4px_30px_rgba(0,0,0,0.1)]'
+            : 'bg-transparent border-b border-transparent',
+          'after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-[#ff060a]/50 after:to-transparent after:opacity-0',
+          hasMounted && isScrolled && 'after:opacity-100'
         )}
       >
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -138,11 +139,11 @@ export default function ClientHeader() {
             <div className="flex items-center gap-3">
               <Link href="/" className="flex items-center gap-3 group">
                 <div className="relative">
-                  <Crown className="w-8 h-8 text-primary transition-colors duration-300 group-hover:text-primary/80" />
-                  <div className="absolute inset-0 blur-lg bg-primary opacity-50 transition-opacity duration-300 group-hover:opacity-70" />
+                  <Crown className="w-8 h-8 text-[#ff060a] transition-all duration-300 group-hover:scale-110 drop-shadow-[0_0_8px_rgba(255,6,10,0.8)]" />
+                  <div className="absolute inset-0 blur-xl bg-[#ff060a] opacity-30 transition-opacity duration-300 group-hover:opacity-60" />
                 </div>
-                <span className="font-bold text-2xl text-foreground transition-colors duration-300 group-hover:text-foreground/80">
-                  Crypto Vault
+                <span className="font-black text-2xl text-white tracking-tighter transition-all duration-300 group-hover:text-[#ff060a] group-hover:drop-shadow-[0_0_10px_rgba(255,6,10,0.5)]">
+                  CRYPTO VAULT
                 </span>
               </Link>
             </div>
@@ -154,34 +155,39 @@ export default function ClientHeader() {
                 const active = isActive(item.href);
 
                 const linkClasses = cn(
-                  'relative group px-4 py-2 rounded-md flex items-center gap-2 text-sm font-medium transition-colors duration-300',
+                  'relative group px-4 py-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest transition-all duration-300',
                   active
-                    ? 'text-primary'
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? 'text-[#ff060a]'
+                    : 'text-gray-400 hover:text-white'
                 );
 
                 if (!item.subItems) {
                   return (
                     <Link key={item.name} href={item.href} className={linkClasses}>
-                      <Icon className="w-4 h-4" />
+                      <Icon className={cn("w-4 h-4 transition-transform duration-300 group-hover:scale-110", active && "drop-shadow-[0_0_5px_rgba(255,6,10,0.8)]")} />
                       <span>{item.name}</span>
-                      {active && <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-primary rounded-full" />}
+                      {active && (
+                        <motion.div
+                          layoutId="nav-underline"
+                          className="absolute bottom-0 left-4 right-4 h-0.5 bg-gradient-to-r from-transparent via-[#ff060a] to-transparent shadow-[0_0_10px_rgba(255,6,10,0.8)]"
+                        />
+                      )}
                     </Link>
                   );
                 }
 
                 const DropdownContent = (
-                  <div className="absolute left-0 mt-2 w-48 bg-card border border-border rounded-md shadow-lg z-50 animate-fadeIn p-2">
+                  <div className="absolute left-0 mt-2 w-52 bg-[#050505]/95 backdrop-blur-2xl border border-[#ff060a]/20 rounded-sm shadow-[0_10px_40px_rgba(0,0,0,0.5)] z-50 animate-fadeIn p-1">
                     {item.subItems.map((subItem) => (
                       <Link
                         key={subItem.name}
                         href={subItem.href}
-                        className="flex items-center gap-3 px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground rounded-md transition-colors duration-200"
+                        className="flex items-center gap-3 px-4 py-3 text-[10px] font-bold uppercase tracking-tighter text-gray-400 hover:bg-[#ff060a]/10 hover:text-[#ff060a] transition-all duration-200 border-b border-white/5 last:border-0"
                       >
                         {item.name === 'About Us' && (
                           subItem.name === 'Privacy Policy' ?
-                          <Lock className="w-4 h-4 text-primary" /> :
-                          <Mail className="w-4 h-4 text-primary" />
+                          <Lock className="w-3 h-3" /> :
+                          <Mail className="w-3 h-3" />
                         )}
                         <span>{subItem.name}</span>
                       </Link>
@@ -206,10 +212,15 @@ export default function ClientHeader() {
                       href={item.href}
                       className={cn(linkClasses, 'cursor-pointer')}
                     >
-                      <Icon className="w-4 h-4" />
+                      <Icon className={cn("w-4 h-4 transition-transform duration-300 group-hover:scale-110", active && "drop-shadow-[0_0_5px_rgba(255,6,10,0.8)]")} />
                       <span>{item.name}</span>
-                      <ChevronDown className={cn('w-4 h-4 transition-transform duration-300', isOpen && 'rotate-180')} />
-                      {(active || isOpen) && <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-primary rounded-full" />}
+                      <ChevronDown className={cn('w-3 h-3 transition-transform duration-300 opacity-50', isOpen && 'rotate-180 opacity-100 text-[#ff060a]')} />
+                      {active && (
+                        <motion.div
+                          layoutId="nav-underline"
+                          className="absolute bottom-0 left-4 right-4 h-0.5 bg-gradient-to-r from-transparent via-[#ff060a] to-transparent shadow-[0_0_10px_rgba(255,6,10,0.8)]"
+                        />
+                      )}
                     </Link>
                     {isOpen && DropdownContent}
                   </div>
@@ -223,11 +234,17 @@ export default function ClientHeader() {
               <CartDropdown />
 
               {!user && (
-                <div className="hidden md:flex items-center gap-3">
-                  <Link href="/login" className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+                <div className="hidden md:flex items-center gap-4">
+                  <Link
+                    href="/login"
+                    className="px-6 py-2 text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-white transition-all duration-300 border border-transparent hover:border-white/10"
+                  >
                     Sign In
                   </Link>
-                  <Link href="/register" className="px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors">
+                  <Link
+                    href="/register"
+                    className="px-6 py-2 text-xs font-bold uppercase tracking-widest bg-[#ff060a] text-white rounded-sm hover:bg-[#ff4500] transition-all duration-300 transform hover:scale-105 shadow-[0_0_15px_rgba(255,6,10,0.4)]"
+                  >
                     Get Started
                   </Link>
                 </div>
