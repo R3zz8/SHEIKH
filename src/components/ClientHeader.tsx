@@ -95,14 +95,8 @@ export default function ClientHeader() {
     { name: 'Home', href: '/', icon: Home },
     {
       name: 'Investments',
-      href: '/invest',
+      href: '/investments',
       icon: ShoppingBag,
-      subItems: [
-        { name: 'TRON', href: '/invest/tron' },
-        { name: 'USDT', href: '/invest/usdt' },
-        { name: 'Dogecoin', href: '/invest/dogecoin' },
-        { name: 'Shiba Inu', href: '/invest/shiba-inu' },
-      ],
     },
     {
       name: 'About Us',
