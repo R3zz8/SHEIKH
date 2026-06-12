@@ -31,11 +31,10 @@ export default function Footer() {
 
   const footerLinks = {
     invest: [
-      { name: 'Invest in TRON', href: '/invest/tron' },
-      { name: 'USDT Wallet', href: '/invest/usdt' },
-      { name: 'Dogecoin Investments', href: '/invest/dogecoin' },
-      { name: 'Shiba Inu Portfolio', href: '/invest/shiba-inu' },
-      { name: 'All Assets', href: '/invest' },
+      { name: 'Mining Reactor', href: '/investments' },
+      { name: 'TRON Ecosystem', href: '/investments' },
+      { name: 'Digital Assets', href: '/investments' },
+      { name: 'Hashrate Stats', href: '/investments' },
     ],
     support: [
       { name: 'Customer Service', href: '#' },
