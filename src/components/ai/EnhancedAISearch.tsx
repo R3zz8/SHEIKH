@@ -4,11 +4,10 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
-import { Search, X, Filter, SortAsc, Sparkles, TrendingUp, Brain, Zap, Target, Lightbulb } from 'lucide-react';
+import { Search, X, Sparkles, TrendingUp, Brain, Zap } from 'lucide-react';
 import type { ProductsWithImages } from '@/types';
 import { formatPrice, convertCurrency } from '@/lib/currency';
 import { useCurrencySafe } from '@/providers/CurrencyProvider';
-import ProductCard from '@/components/product/ProductCard';
 
 interface EnhancedSearchResult {
   product: ProductsWithImages;
@@ -34,37 +33,20 @@ interface EnhancedAISearchProps {
   onResultClick?: (product: ProductsWithImages) => void;
   placeholder?: string;
   className?: string;
-  showAdvancedOptions?: boolean;
-  showVRStoreButton?: boolean;
 }
 
 export default function EnhancedAISearch({ 
   onResultClick, 
   placeholder = "Search with AI intelligence...",
-  className = "",
-  showAdvancedOptions = true,
-  showVRStoreButton = false
+  className = ""
 }: EnhancedAISearchProps) {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<EnhancedSearchResult[]>([]);
   const [suggestions, setSuggestions] = useState<SearchSuggestion[]>([]);
   const [loading, setLoading] = useState(false);
   const [showResults, setShowResults] = useState(false);
-  const [showFilters, setShowFilters] = useState(false);
-  const [showAdvanced, setShowAdvanced] = useState(false);
-  const [filters, setFilters] = useState({
-    category: '',
-    minPrice: '',
-    maxPrice: '',
-    inStock: false,
-    brand: '',
-  });
-  const [sortBy, setSortBy] = useState<'relevance' | 'price' | 'rating' | 'newest' | 'popularity'>('relevance');
   const [total, setTotal] = useState(0);
   const [searchMetadata, setSearchMetadata] = useState<any>(null);
-  const [includeTypos, setIncludeTypos] = useState(true);
-  const [semanticWeight, setSemanticWeight] = useState(0.6);
-  const [keywordWeight, setKeywordWeight] = useState(0.4);
   
   const { currency } = useCurrencySafe();
   const searchRef = useRef<HTMLDivElement>(null);
@@ -85,16 +67,11 @@ export default function EnhancedAISearch({
     try {
       const params = new URLSearchParams({
         q: searchQuery,
-        sortBy,
+        sortBy: 'relevance',
         limit: '20',
-        includeTypos: includeTypos.toString(),
-        semanticWeight: semanticWeight.toString(),
-        keywordWeight: keywordWeight.toString(),
-        ...(filters.category && { category: filters.category }),
-        ...(filters.minPrice && { minPrice: filters.minPrice }),
-        ...(filters.maxPrice && { maxPrice: filters.maxPrice }),
-        ...(filters.inStock && { inStock: 'true' }),
-        ...(filters.brand && { brand: filters.brand }),
+        includeTypos: 'true',
+        semanticWeight: '0.6',
+        keywordWeight: '0.4',
       });
 
       const response = await fetch(`/api/enhanced-search?${params}`);
@@ -110,7 +87,7 @@ export default function EnhancedAISearch({
     } finally {
       setLoading(false);
     }
-  }, [sortBy, filters, includeTypos, semanticWeight, keywordWeight]);
+  }, []);
 
   // Handle input change with debouncing
   const handleInputChange = (value: string) => {
@@ -124,6 +101,9 @@ export default function EnhancedAISearch({
       performSearch(value);
     }, 300);
   };
+
+  // Apply search when query changes via debounce (handled in handleInputChange)
+  // or initial mount if needed.
 
   // Handle suggestion click
   const handleSuggestionClick = (suggestion: SearchSuggestion) => {
@@ -140,17 +120,6 @@ export default function EnhancedAISearch({
     setShowResults(false);
   };
 
-  // Handle filter change
-  const handleFilterChange = (key: string, value: any) => {
-    setFilters(prev => ({ ...prev, [key]: value }));
-  };
-
-  // Apply filters
-  useEffect(() => {
-    if (query.trim()) {
-      performSearch(query);
-    }
-  }, [filters, sortBy, performSearch, query, includeTypos, semanticWeight, keywordWeight]);
 
   // Close results when clicking outside
   useEffect(() => {
@@ -171,23 +140,10 @@ export default function EnhancedAISearch({
     }
   }, []);
 
-  const getSortIcon = () => {
-    switch (sortBy) {
-      case 'price':
-        return <TrendingUp className="w-4 h-4" />;
-      case 'rating':
-        return <Sparkles className="w-4 h-4" />;
-      case 'popularity':
-        return <Target className="w-4 h-4" />;
-      default:
-        return <SortAsc className="w-4 h-4" />;
-    }
-  };
-
   const getMatchTypeIcon = (matchedFields: string[]) => {
-    if (matchedFields.includes('semantic')) return <Brain className="w-3 h-3 text-blue-500" />;
-    if (matchedFields.includes('typo_correction')) return <Zap className="w-3 h-3 text-yellow-500" />;
-    if (matchedFields.includes('synonym')) return <Lightbulb className="w-3 h-3 text-green-500" />;
+    if (matchedFields.includes('semantic')) return <Brain className="w-3 h-3 text-[#ff060a]" />;
+    if (matchedFields.includes('typo_correction')) return <Zap className="w-3 h-3 text-[#ff060a]" />;
+    if (matchedFields.includes('synonym')) return <Sparkles className="w-3 h-3 text-[#ff060a]" />;
     return <Search className="w-3 h-3 text-gray-500" />;
   };
 
@@ -203,7 +159,7 @@ export default function EnhancedAISearch({
       {/* Search Input */}
       <div className="relative">
         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <Brain className="h-5 w-5 text-amber-500" />
+          <Brain className="h-5 w-5 text-[#ff060a]" />
         </div>
         <input
           ref={inputRef}
@@ -212,11 +168,11 @@ export default function EnhancedAISearch({
           onChange={(e) => handleInputChange(e.target.value)}
           onFocus={() => setShowResults(true)}
           placeholder={placeholder}
-          className="block w-full pl-10 pr-20 py-3 border border-gray-300 rounded-lg leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+          className="block w-full pl-10 pr-20 py-3 border border-white/10 rounded-sm leading-5 bg-black/40 backdrop-blur-md text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-[#ff060a]/50 focus:border-[#ff060a]/50 transition-all duration-300 uppercase text-xs font-bold tracking-widest"
         />
         <div className="absolute inset-y-0 right-0 flex items-center pr-2">
           {loading && (
-            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-amber-500"></div>
+            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-[#ff060a]"></div>
           )}
           {query && (
             <button
@@ -235,206 +191,6 @@ export default function EnhancedAISearch({
         </div>
       </div>
 
-      {/* Controls */}
-      <div className="flex flex-wrap items-center gap-2 mt-2">
-        <button
-          onClick={() => setShowFilters(!showFilters)}
-          className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300
-            border border-solid
-            ${ showFilters
-              ? 'bg-gradient-to-br from-amber-400 to-yellow-500 text-white shadow-md border-amber-500 ring-2 ring-amber-300/50'
-              : 'bg-transparent text-amber-200 border-amber-500/50 hover:bg-amber-500/10 hover:border-amber-500/80'
-            }`}
-        >
-          <Filter className="w-4 h-4" />
-          <span>Filters</span>
-        </button>
-        
-        <select
-          value={sortBy}
-          onChange={(e) => setSortBy(e.target.value as any)}
-          className="appearance-none flex items-center gap-1 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300
-            border border-solid border-amber-500/50 bg-transparent text-amber-200
-            hover:bg-amber-500/10 hover:border-amber-500/80
-            focus:outline-none focus:ring-2 focus:ring-amber-300/50"
-          style={{ backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23D4AF37' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`, backgroundPosition: 'right 0.5rem center', backgroundRepeat: 'no-repeat', backgroundSize: '1.5em 1.5em' }}
-          aria-label="Sort by"
-        >
-          <option className="bg-stone-800 text-white" value="relevance">Relevance</option>
-          <option className="bg-stone-800 text-white" value="price">Price</option>
-          <option className="bg-stone-800 text-white" value="rating">Rating</option>
-          <option className="bg-stone-800 text-white" value="newest">Newest</option>
-          <option className="bg-stone-800 text-white" value="popularity">Popularity</option>
-        </select>
-
-        {showVRStoreButton && (
-          <Link
-            href="/vr-store"
-            className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300
-              border border-solid border-amber-500/50 bg-transparent text-amber-200
-              hover:bg-amber-500/10 hover:border-amber-500/80"
-          >
-            <span>VR Store</span>
-          </Link>
-        )}
-
-        {showAdvancedOptions && (
-          <button
-            onClick={() => setShowAdvanced(!showAdvanced)}
-            className={`flex items-center gap-1 px-3 py-1 rounded-full text-sm transition-colors ${
-              showAdvanced 
-                ? 'bg-blue-100 text-blue-800 border border-blue-200' 
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-            }`}
-          >
-            <Brain className="w-4 h-4" />
-            AI Options
-          </button>
-        )}
-      </div>
-
-      {/* Filter Panel */}
-      <AnimatePresence>
-        {showFilters && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="mt-2 p-4 bg-gray-50 rounded-lg border border-gray-200"
-          >
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Category
-                </label>
-                <select
-                  value={filters.category}
-                  onChange={(e) => handleFilterChange('category', e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
-                  aria-label="Filter by category"
-                >
-                  <option value="">All Categories</option>
-                  <option value="ELECTRONICS">Electronics</option>
-                  <option value="CLOTHING">Clothing</option>
-                  <option value="HOME">Home</option>
-                  <option value="BOOKS">Books</option>
-                  <option value="SPORTS">Sports</option>
-                </select>
-              </div>
-              
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Min Price
-                </label>
-                <input
-                  type="number"
-                  value={filters.minPrice}
-                  onChange={(e) => handleFilterChange('minPrice', e.target.value)}
-                  placeholder="0"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
-                />
-              </div>
-              
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Max Price
-                </label>
-                <input
-                  type="number"
-                  value={filters.maxPrice}
-                  onChange={(e) => handleFilterChange('maxPrice', e.target.value)}
-                  placeholder="1000"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Brand
-                </label>
-                <input
-                  type="text"
-                  value={filters.brand}
-                  onChange={(e) => handleFilterChange('brand', e.target.value)}
-                  placeholder="Brand name"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
-                />
-              </div>
-            </div>
-            
-            <div className="mt-3">
-              <label className="flex items-center">
-                <input
-                  type="checkbox"
-                  checked={filters.inStock}
-                  onChange={(e) => handleFilterChange('inStock', e.target.checked)}
-                  className="rounded border-gray-300 text-amber-600 focus:ring-amber-500"
-                />
-                <span className="ml-2 text-sm text-gray-700">In Stock Only</span>
-              </label>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Advanced AI Options */}
-      <AnimatePresence>
-        {showAdvanced && showAdvancedOptions && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="mt-2 p-4 bg-blue-50 rounded-lg border border-blue-200"
-          >
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div>
-                <label className="flex items-center">
-                  <input
-                    type="checkbox"
-                    checked={includeTypos}
-                    onChange={(e) => setIncludeTypos(e.target.checked)}
-                    className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                  />
-                  <span className="ml-2 text-sm text-gray-700">Typo Tolerance</span>
-                </label>
-                <p className="text-xs text-gray-500 mt-1">Find results even with spelling mistakes</p>
-              </div>
-              
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Semantic Weight: {Math.round(semanticWeight * 100)}%
-                </label>
-                <input
-                  type="range"
-                  min="0"
-                  max="1"
-                  step="0.1"
-                  value={semanticWeight}
-                  onChange={(e) => setSemanticWeight(parseFloat(e.target.value))}
-                  className="w-full"
-                />
-                <p className="text-xs text-gray-500">AI understanding vs keyword matching</p>
-              </div>
-              
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Keyword Weight: {Math.round(keywordWeight * 100)}%
-                </label>
-                <input
-                  type="range"
-                  min="0"
-                  max="1"
-                  step="0.1"
-                  value={keywordWeight}
-                  onChange={(e) => setKeywordWeight(parseFloat(e.target.value))}
-                  className="w-full"
-                />
-                <p className="text-xs text-gray-500">Exact keyword matching importance</p>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Search Results */}
       <AnimatePresence>
@@ -443,31 +199,31 @@ export default function EnhancedAISearch({
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg z-50 max-h-96 overflow-y-auto"
+            className="absolute top-full left-0 right-0 mt-2 bg-[#050505]/95 backdrop-blur-2xl border border-[#ff060a]/20 rounded-sm shadow-[0_10px_40px_rgba(0,0,0,0.5)] z-50 max-h-96 overflow-y-auto"
           >
             {/* Search Metadata */}
             {searchMetadata && (
-              <div className="p-3 border-b border-gray-100 bg-gray-50">
-                <div className="flex items-center justify-between text-xs text-gray-600">
-                  <span>AI Search powered by enhanced algorithms</span>
-                  <span>Search time: {new Date(searchMetadata.searchTime).toLocaleTimeString()}</span>
+              <div className="p-3 border-b border-white/5 bg-white/5">
+                <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-gray-500">
+                  <span>AI ENHANCED SCANNER</span>
+                  <span>TIME: {new Date(searchMetadata.searchTime).toLocaleTimeString()}</span>
                 </div>
               </div>
             )}
 
             {/* Suggestions */}
             {suggestions.length > 0 && query && (
-              <div className="p-3 border-b border-gray-100">
-                <h4 className="text-sm font-medium text-gray-700 mb-2">AI Suggestions</h4>
+              <div className="p-3 border-b border-white/5">
+                <h4 className="text-[10px] font-black uppercase tracking-tighter text-[#ff060a] mb-2">AI Suggestions</h4>
                 <div className="space-y-1">
                   {suggestions.map((suggestion, index) => (
                     <button
                       key={index}
                       onClick={() => handleSuggestionClick(suggestion)}
-                      className="w-full text-left px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-md flex items-center gap-2"
+                      className="w-full text-left px-3 py-2 text-xs font-bold uppercase tracking-tighter text-gray-400 hover:bg-[#ff060a]/10 hover:text-white rounded-sm flex items-center gap-2 transition-all"
                     >
                       {suggestion.type === 'typo_correction' ? (
-                        <Zap className="w-4 h-4 text-yellow-500" />
+                        <Zap className="w-4 h-4 text-[#ff060a]" />
                       ) : (
                         <Search className="w-4 h-4 text-gray-400" />
                       )}
@@ -492,12 +248,12 @@ export default function EnhancedAISearch({
             {results.length > 0 && (
               <div className="p-3">
                 <div className="flex items-center justify-between mb-3">
-                  <h4 className="text-sm font-medium text-gray-700">
-                    {total} result{total !== 1 ? 's' : ''} found
+                  <h4 className="text-[10px] font-black uppercase tracking-tighter text-[#ff060a]">
+                    {total} Matches Detected
                   </h4>
-                  <div className="flex items-center gap-1 text-xs text-gray-500">
-                    {getSortIcon()}
-                    <span className="capitalize">{sortBy}</span>
+                  <div className="flex items-center gap-1 text-[10px] font-bold text-gray-500">
+                    <TrendingUp className="w-3 h-3" />
+                    <span className="uppercase">Relevance</span>
                   </div>
                 </div>
                 
@@ -509,10 +265,10 @@ export default function EnhancedAISearch({
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.1 }}
                       onClick={() => handleResultClick(result.product)}
-                      className="cursor-pointer p-3 border border-gray-100 rounded-lg hover:border-amber-200 hover:bg-amber-50 transition-colors"
+                      className="cursor-pointer p-3 border border-white/5 rounded-sm hover:border-[#ff060a]/30 hover:bg-[#ff060a]/5 transition-all duration-300"
                     >
                       <div className="flex items-start gap-3">
-                        <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-gray-100 flex-shrink-0">
+                        <div className="relative w-12 h-12 rounded-sm overflow-hidden bg-white/5 flex-shrink-0">
                           {result.product.images && result.product.images.length > 0 ? (
                             <Image
                               src={result.product.images[0]?.image || '/noImage.jpg'}
@@ -530,19 +286,19 @@ export default function EnhancedAISearch({
                         
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 mb-1">
-                            <h5 className="text-sm font-medium text-gray-900 truncate">
+                            <h5 className="text-xs font-bold text-white uppercase tracking-tighter truncate">
                               {result.product.name}
                             </h5>
                             {getMatchTypeIcon(result.matchedFields)}
-                            <span className="text-xs text-gray-500">
+                            <span className="text-[10px] font-bold text-[#ff060a] uppercase tracking-tighter">
                               {getMatchTypeLabel(result.matchedFields)}
                             </span>
                           </div>
-                          <p className="text-xs text-gray-500 mb-1">
+                          <p className="text-[10px] text-gray-500 font-bold uppercase tracking-tighter mb-1">
                             {result.product.category}
                           </p>
                           <div className="flex items-center gap-2">
-                            <span className="text-sm font-semibold text-amber-600">
+                            <span className="text-xs font-black text-white">
                               {formatPrice(
                                 convertCurrency(result.product.basePrice, 'EUR', currency),
                                 currency
@@ -555,7 +311,7 @@ export default function EnhancedAISearch({
                             )}
                           </div>
                           {result.explanation && (
-                            <p className="text-xs text-blue-600 mt-1">
+                            <p className="text-xs text-[#ff060a]/80 mt-1">
                               {result.explanation}
                             </p>
                           )}
@@ -565,11 +321,11 @@ export default function EnhancedAISearch({
                           <div className="text-xs text-gray-400">
                             {Math.round(result.score * 100)}% match
                           </div>
-                          <div className="text-xs text-blue-500">
+                          <div className="text-xs text-[#ff060a]">
                             AI: {Math.round(result.confidence * 100)}%
                           </div>
                           {result.typoTolerance < 1 && (
-                            <div className="text-xs text-yellow-500">
+                            <div className="text-xs text-[#ff060a]/60">
                               Typo: {Math.round(result.typoTolerance * 100)}%
                             </div>
                           )}
@@ -580,8 +336,8 @@ export default function EnhancedAISearch({
                 </div>
                 
                 {results.length > 5 && (
-                  <div className="mt-3 pt-3 border-t border-gray-100">
-                    <button className="w-full text-center text-sm text-amber-600 hover:text-amber-700">
+                  <div className="mt-3 pt-3 border-t border-white/5">
+                    <button className="w-full text-center text-[10px] font-bold uppercase tracking-widest text-[#ff060a] hover:text-[#ff060a]/80 transition-colors">
                       View all {total} results
                     </button>
                   </div>

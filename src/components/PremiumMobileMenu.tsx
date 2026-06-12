@@ -76,17 +76,17 @@ export default function PremiumMobileMenu({ isOpen, onClose, user, onLogout }: P
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-50 lg:hidden bg-background"
+          className="fixed inset-0 z-50 lg:hidden bg-[#050505]"
           initial={{ x: '-100%' }}
           animate={{ x: 0 }}
           exit={{ x: '-100%' }}
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
         >
           <div className="relative z-10 flex flex-col h-full text-foreground">
-            <div className="flex items-center justify-between p-4 border-b border-border">
+            <div className="flex items-center justify-between p-4 border-b border-[#ff060a]/20">
               <Link href="/" className="flex items-center gap-2">
-                <Crown className="w-8 h-8 text-primary" />
-                <h1 className="text-2xl font-bold">Crypto Vault</h1>
+                <Crown className="w-8 h-8 text-[#ff060a] drop-shadow-[0_0_8px_rgba(255,6,10,0.8)]" />
+                <h1 className="text-2xl font-black uppercase tracking-tighter text-white">CRYPTO VAULT</h1>
               </Link>
               <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close menu">
                 <X className="w-6 h-6" />
@@ -104,11 +104,13 @@ export default function PremiumMobileMenu({ isOpen, onClose, user, onLogout }: P
                     return (
                       <Link key={item.name} href={item.href} onClick={onClose}
                         className={cn(
-                          'flex items-center gap-4 p-4 rounded-md transition-colors',
-                          active ? 'bg-primary text-primary-foreground' : 'hover:bg-secondary'
+                          'flex items-center gap-4 p-4 rounded-sm transition-all duration-300 uppercase tracking-widest text-xs font-bold',
+                          active
+                            ? 'bg-[#ff060a] text-white shadow-[0_0_15px_rgba(255,6,10,0.4)]'
+                            : 'text-gray-400 hover:bg-white/5 hover:text-white'
                         )}>
                         <Icon className="w-5 h-5" />
-                        <span className="font-medium">{item.name}</span>
+                        <span className="font-bold">{item.name}</span>
                       </Link>
                     );
                   }
@@ -118,11 +120,13 @@ export default function PremiumMobileMenu({ isOpen, onClose, user, onLogout }: P
                       <div
                         onClick={() => setExpandedItem(isExpanded ? null : item.name)}
                         className={cn(
-                          'flex items-center gap-4 p-4 rounded-md transition-colors cursor-pointer',
-                          active ? 'bg-primary text-primary-foreground' : 'hover:bg-secondary'
+                          'flex items-center gap-4 p-4 rounded-sm transition-all duration-300 cursor-pointer uppercase tracking-widest text-xs font-bold',
+                          active
+                            ? 'bg-[#ff060a]/20 text-[#ff060a] border border-[#ff060a]/30'
+                            : 'text-gray-400 hover:bg-white/5 hover:text-white'
                         )}>
                         <Icon className="w-5 h-5" />
-                        <span className="font-medium flex-1">{item.name}</span>
+                        <span className="font-bold flex-1">{item.name}</span>
                         <ChevronDown className={cn('w-5 h-5 transition-transform', isExpanded && 'rotate-180')} />
                       </div>
                       <AnimatePresence>
@@ -152,14 +156,18 @@ export default function PremiumMobileMenu({ isOpen, onClose, user, onLogout }: P
               </div>
             </nav>
 
-            <div className="p-4 border-t border-border">
+            <div className="p-4 border-t border-[#ff060a]/20">
               {!user ? (
                 <div className="grid grid-cols-2 gap-4">
-                  <Button asChild variant="outline"><Link href="/login" onClick={onClose}>Login</Link></Button>
-                  <Button asChild><Link href="/register" onClick={onClose}>Register</Link></Button>
+                  <Button asChild variant="outline" className="border-white/10 text-gray-400 hover:text-white rounded-sm uppercase tracking-widest text-[10px] font-bold">
+                    <Link href="/login" onClick={onClose}>Login</Link>
+                  </Button>
+                  <Button asChild className="bg-[#ff060a] text-white rounded-sm uppercase tracking-widest text-[10px] font-bold shadow-[0_0_15px_rgba(255,6,10,0.4)]">
+                    <Link href="/register" onClick={onClose}>Register</Link>
+                  </Button>
                 </div>
               ) : (
-                <Button variant="destructive" className="w-full" onClick={onLogout}>
+                <Button variant="destructive" className="w-full bg-[#ff060a] hover:bg-[#ff4500] rounded-sm uppercase tracking-widest text-[10px] font-bold shadow-[0_0_15px_rgba(255,6,10,0.4)]" onClick={onLogout}>
                   <LogOut className="w-5 h-5 mr-2" /> Sign Out
                 </Button>
               )}
