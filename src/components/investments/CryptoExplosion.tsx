@@ -9,10 +9,11 @@ export const CryptoExplosion = () => {
   const ringRef = useRef<THREE.Mesh>(null);
   const ring2Ref = useRef<THREE.Mesh>(null);
   const particlesRef = useRef<THREE.Points>(null);
+  const sparksRef = useRef<THREE.Group>(null);
 
   const startTime = useRef<number | null>(null);
 
-  const particleCount = 200;
+  const particleCount = 400;
   const { positions, velocities } = useMemo(() => {
     const pos = new Float32Array(particleCount * 3);
     const vel = new Float32Array(particleCount * 3);
@@ -22,8 +23,8 @@ export const CryptoExplosion = () => {
       pos[i * 3 + 2] = 0.4;
 
       const angle = Math.random() * Math.PI * 2;
-      const speed = 0.05 + Math.random() * 0.2;
-      const verticalSpeed = 0.1 + Math.random() * 0.3;
+      const speed = 0.1 + Math.random() * 0.4;
+      const verticalSpeed = 0.2 + Math.random() * 0.6;
 
       vel[i * 3] = Math.cos(angle) * speed;
       vel[i * 3 + 1] = verticalSpeed;
@@ -38,19 +39,27 @@ export const CryptoExplosion = () => {
     }
 
     const s = state.clock.elapsedTime - startTime.current;
+    const fadeOut = Math.max(0, 1 - s * 1.5);
 
     if (ringRef.current) {
-      const scale = Math.min(s * 15, 20);
+      const scale = Math.min(s * 25, 30);
       ringRef.current.scale.set(scale, scale, 1);
       const mat = ringRef.current.material as THREE.MeshStandardMaterial;
-      if (mat) mat.opacity = Math.max(0, 1 - s * 1.5);
+      if (mat) mat.opacity = fadeOut;
     }
 
     if (ring2Ref.current) {
-        const scale = Math.min(s * 25, 30);
+        const scale = Math.min(s * 35, 40);
         ring2Ref.current.scale.set(scale, scale, 1);
         const mat = ring2Ref.current.material as THREE.MeshStandardMaterial;
-        if (mat) mat.opacity = Math.max(0, 0.5 - s * 1.2);
+        if (mat) mat.opacity = Math.max(0, 0.6 - s * 1.2);
+    }
+
+    if (sparksRef.current) {
+        sparksRef.current.children.forEach((spark: any, i) => {
+            spark.scale.x = Math.max(0, 1 - s * (1 + i * 0.05));
+            spark.material.opacity = Math.max(0, 0.4 - s * 1.5);
+        });
     }
 
     const points = particlesRef.current;
@@ -64,26 +73,29 @@ export const CryptoExplosion = () => {
             posArray[idx + 1] += v[idx + 1];
             posArray[idx + 2] += v[idx + 2];
 
-            v[idx + 1] -= 0.01;
-            v[idx] *= 0.98;
-            v[idx + 1] *= 0.98;
-            v[idx + 2] *= 0.98;
+            v[idx + 1] -= 0.02; // Heavier gravity
+            v[idx] *= 0.96;
+            v[idx + 1] *= 0.96;
+            v[idx + 2] *= 0.96;
         }
         positionsAttr.needsUpdate = true;
+        const mat = points.material as THREE.PointsMaterial;
+        mat.opacity = fadeOut;
     }
   });
 
   return (
     <group position={[0, -0.38, 0]}>
       <mesh ref={ringRef} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[0.95, 1, 64]} />
+        <ringGeometry args={[0.96, 1, 64]} />
         <meshStandardMaterial
           color={MINING_COLORS.ACCENT}
           transparent
           opacity={0.8}
           emissive={MINING_COLORS.ACCENT}
-          emissiveIntensity={5}
+          emissiveIntensity={10}
           side={THREE.DoubleSide}
+          toneMapped={false}
         />
       </mesh>
 
@@ -92,10 +104,11 @@ export const CryptoExplosion = () => {
         <meshStandardMaterial
           color={MINING_COLORS.PRIMARY}
           transparent
-          opacity={0.4}
+          opacity={0.5}
           emissive={MINING_COLORS.PRIMARY}
-          emissiveIntensity={2}
+          emissiveIntensity={5}
           side={THREE.DoubleSide}
+          toneMapped={false}
         />
       </mesh>
 
@@ -110,30 +123,36 @@ export const CryptoExplosion = () => {
           />
         </bufferGeometry>
         <pointsMaterial
-          size={0.08}
+          size={0.15}
           color={MINING_COLORS.SECONDARY}
           transparent
-          opacity={0.8}
+          opacity={0.9}
           blending={THREE.AdditiveBlending}
+          sizeAttenuation
+          toneMapped={false}
         />
       </points>
 
-      {Array.from({ length: 12 }).map((_, i) => (
-        <mesh
-          key={i}
-          rotation={[-Math.PI / 2, 0, (i * Math.PI) / 6]}
-          position={[0, 0.01, 0.4]}
-        >
-          <planeGeometry args={[5, 0.03]} />
-          <meshStandardMaterial
-            color={MINING_COLORS.ACCENT}
-            emissive={MINING_COLORS.ACCENT}
-            emissiveIntensity={8}
-            transparent
-            opacity={0.3}
-          />
-        </mesh>
-      ))}
+      {/* Energy Sparks/Beams */}
+      <group ref={sparksRef}>
+        {Array.from({ length: 16 }).map((_, i) => (
+            <mesh
+            key={i}
+            rotation={[-Math.PI / 2, 0, (i * Math.PI) / 8]}
+            position={[0, 0.01, 0.4]}
+            >
+            <planeGeometry args={[10, 0.03]} />
+            <meshStandardMaterial
+                color={MINING_COLORS.ACCENT}
+                emissive={MINING_COLORS.ACCENT}
+                emissiveIntensity={15}
+                transparent
+                opacity={0.4}
+                toneMapped={false}
+            />
+            </mesh>
+        ))}
+      </group>
     </group>
   );
 };

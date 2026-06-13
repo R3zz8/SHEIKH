@@ -1,47 +1,38 @@
 'use client';
 
-import React, { useMemo } from 'react';
-import { MeshDistortMaterial, MeshWobbleMaterial } from '@react-three/drei';
+import React from 'react';
 import * as THREE from 'three';
 
 export const EnvironmentCave = () => {
-  const rockGeom = useMemo(() => new THREE.IcosahedronGeometry(1, 0), []);
-
   return (
     <group>
-      {/* Floor */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.5, 0]} receiveShadow>
-        <planeGeometry args={[100, 100]} />
+      {/* Ground - Rough Obsidian/Volcanic surface */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow position={[0, -0.1, 0]}>
+        <planeGeometry args={[50, 50, 64, 64]} />
         <meshStandardMaterial
           color="#050505"
-          roughness={0.1}
           metalness={0.8}
+          roughness={0.6}
+          roughnessMap={null} // Would use a noise texture if available
         />
       </mesh>
 
-      {/* Abstract Cave Formations */}
-      {Array.from({ length: 20 }).map((_, i) => (
-        <mesh
-          key={i}
-          geometry={rockGeom}
-          position={[
-            Math.sin(i * 0.5) * 8 + (Math.random() - 0.5) * 2,
-            Math.random() * 5,
-            Math.cos(i * 0.5) * 8 + (Math.random() - 0.5) * 2
-          ]}
-          scale={[2 + Math.random() * 3, 5 + Math.random() * 5, 2 + Math.random() * 3]}
-          rotation={[Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI]}
-        >
-          <meshStandardMaterial
-            color="#0a0a0a"
-            roughness={0.2}
-            metalness={0.9}
-          />
-        </mesh>
-      ))}
+      {/* Stylized Rocks/Cave walls */}
+      <mesh position={[-5, 2, -10]} castShadow receiveShadow>
+          <dodecahedronGeometry args={[5, 1]} />
+          <meshStandardMaterial color="#0a0a0a" metalness={0.9} roughness={0.4} />
+      </mesh>
 
-      {/* Volumetric Fog Effect (Simplified for Fiber) */}
-      <fog attach="fog" args={['#050505', 5, 20]} />
+      <mesh position={[8, 3, -8]} castShadow receiveShadow>
+          <icosahedronGeometry args={[4, 1]} />
+          <meshStandardMaterial color="#080808" metalness={0.9} roughness={0.3} />
+      </mesh>
+
+      {/* Distant fog-like planes for depth */}
+      <mesh position={[0, 5, -20]}>
+          <planeGeometry args={[100, 20]} />
+          <meshStandardMaterial color="#000" transparent opacity={0.8} />
+      </mesh>
     </group>
   );
 };

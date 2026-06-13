@@ -3,10 +3,12 @@
 import React, { useEffect, useState, Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { motion } from 'framer-motion';
+import { PerformanceMonitor } from '@react-three/drei';
 import MiningScene from './MiningScene';
 
 export const InvestmentsHero = () => {
   const [isLoaded, setIsLoaded] = useState(false);
+  const [dpr, setDpr] = useState(1.5);
 
   useEffect(() => {
     setIsLoaded(true);
@@ -19,7 +21,7 @@ export const InvestmentsHero = () => {
         {isLoaded && (
           <Canvas
             shadows
-            dpr={[1, 1.5]}
+            dpr={dpr}
             gl={{
               antialias: true,
               powerPreference: "high-performance",
@@ -30,6 +32,7 @@ export const InvestmentsHero = () => {
             camera={{ position: [0, 2, 10], fov: 45 }}
             className="w-full h-full"
           >
+            <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(2)} />
             <Suspense fallback={null}>
               <MiningScene />
             </Suspense>
