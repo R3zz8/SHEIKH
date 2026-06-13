@@ -7,42 +7,49 @@ import * as THREE from 'three';
 export const SceneLighting = () => {
   return (
     <>
-      <ambientLight intensity={0.2} />
+      <ambientLight intensity={0.1} />
 
-      {/* Primary Orange Neon Light */}
+      {/* Primary Orange Neon Light - Key Light */}
       <pointLight
-        position={[2, 2, 2]}
-        intensity={10}
+        position={[5, 4, 3]}
+        intensity={15}
         color="#ff5a1f"
-        distance={10}
-        decay={2}
-      />
-
-      {/* Secondary Red Accent Light */}
-      <pointLight
-        position={[-2, 1, 0]}
-        intensity={5}
-        color="#ff060a"
-        distance={8}
-        decay={2}
-      />
-
-      {/* Rim Light for Character */}
-      <spotLight
-        position={[0, 5, -5]}
-        intensity={20}
-        color="#ffffff"
-        angle={0.3}
-        penumbra={1}
         distance={15}
+        decay={2}
+      />
+
+      {/* Secondary Red Accent Light - Fill Light */}
+      <pointLight
+        position={[-5, 2, 0]}
+        intensity={8}
+        color="#ff060a"
+        distance={12}
+        decay={2}
+      />
+
+      {/* Strong Rim Light for Character and Hammer Silhouette */}
+      <spotLight
+        position={[0, 10, -8]}
+        intensity={40}
+        color="#ff3d00"
+        angle={0.4}
+        penumbra={1}
+        distance={25}
+      />
+
+      {/* Soft Top Down White Rim */}
+      <directionalLight
+        position={[0, 10, 0]}
+        intensity={0.5}
+        color="#ffffff"
       />
 
       {/* Floor Glow from "Cracks" */}
       <rectAreaLight
-        width={5}
-        height={5}
+        width={8}
+        height={8}
         color="#ff3d00"
-        intensity={5}
+        intensity={3}
         position={[0, -0.4, 0]}
         rotation={[-Math.PI / 2, 0, 0]}
       />

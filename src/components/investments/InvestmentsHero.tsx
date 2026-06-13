@@ -1,37 +1,48 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState, Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { motion } from 'framer-motion';
 import MiningScene from './MiningScene';
-import { useReducedMotion } from 'framer-motion';
 
 export const InvestmentsHero = () => {
-  const prefersReducedMotion = useReducedMotion();
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    setIsLoaded(true);
+  }, []);
 
   return (
     <section className="relative w-full h-screen bg-[#050505] overflow-hidden">
       {/* 3D Scene Container */}
       <div className="absolute inset-0 z-0">
-        <Canvas
-          shadows
-          dpr={[1, 2]}
-          gl={{
-            antialias: true,
-            powerPreference: "high-performance",
-            alpha: true,
-          }}
-        >
-          <MiningScene />
-        </Canvas>
+        {isLoaded && (
+          <Canvas
+            shadows
+            dpr={[1, 1.5]}
+            gl={{
+              antialias: true,
+              powerPreference: "high-performance",
+              alpha: false,
+              stencil: false,
+              depth: true,
+            }}
+            camera={{ position: [0, 2, 10], fov: 45 }}
+            className="w-full h-full"
+          >
+            <Suspense fallback={null}>
+              <MiningScene />
+            </Suspense>
+          </Canvas>
+        )}
       </div>
 
       {/* Overlay Content */}
       <div className="relative z-10 w-full h-full flex items-center pointer-events-none">
         <div className="container mx-auto px-4 md:px-8 lg:px-16">
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.5 }}
             className="max-w-2xl text-left"
           >
@@ -47,41 +58,41 @@ export const InvestmentsHero = () => {
               GENERATING <span className="text-white">VALUE.</span>
             </h1>
 
-            <p className="text-gray-400 text-base md:text-lg lg:text-xl max-w-lg mb-10 leading-relaxed font-medium">
+            <p className="text-gray-400 text-sm md:text-lg lg:text-xl max-w-lg mb-10 leading-relaxed font-medium">
               Experience the power of decentralized mining.
               Secure, transparent and built for the next generation of digital wealth.
             </p>
 
-            {/* Stats Grid - Mirroring the Image Concept */}
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-8 mb-12">
+            {/* Stats Grid */}
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-8 mb-12">
               <div>
-                <div className="text-[#ff5a1f] text-xs font-bold uppercase tracking-widest mb-1 flex items-center gap-2">
+                <div className="text-[#ff5a1f] text-[10px] md:text-xs font-bold uppercase tracking-widest mb-1 flex items-center gap-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-[#ff5a1f] animate-pulse" />
                   Total Mined
                 </div>
-                <div className="text-2xl font-black text-white tracking-tight">24,318.77 <span className="text-xs opacity-50">TRX</span></div>
-                <div className="text-[10px] text-gray-500 font-bold">≈ $1,732,532.45</div>
+                <div className="text-xl md:text-2xl font-black text-white tracking-tight">24,318.77 <span className="text-[10px] opacity-50 font-mono">TRX</span></div>
+                <div className="text-[10px] text-gray-500 font-bold">≈ ,732,532.45</div>
               </div>
               <div>
-                <div className="text-[#ff5a1f] text-xs font-bold uppercase tracking-widest mb-1 flex items-center gap-2">
+                <div className="text-[#ff5a1f] text-[10px] md:text-xs font-bold uppercase tracking-widest mb-1 flex items-center gap-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-[#ff5a1f] animate-pulse" />
                   Hashrate
                 </div>
-                <div className="text-2xl font-black text-white tracking-tight">839.25 <span className="text-xs opacity-50">TH/s</span></div>
+                <div className="text-xl md:text-2xl font-black text-white tracking-tight">839.25 <span className="text-[10px] opacity-50 font-mono">TH/s</span></div>
                 <div className="text-[10px] text-green-500 font-bold">+12.45%</div>
               </div>
               <div className="hidden md:block">
-                <div className="text-[#ff5a1f] text-xs font-bold uppercase tracking-widest mb-1 flex items-center gap-2">
+                <div className="text-[#ff5a1f] text-[10px] md:text-xs font-bold uppercase tracking-widest mb-1 flex items-center gap-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-[#ff5a1f] animate-pulse" />
                   Total Users
                 </div>
-                <div className="text-2xl font-black text-white tracking-tight">128,753</div>
-                <div className="text-[10px] text-green-500 font-bold">+8.21%</div>
+                <div className="text-xl md:text-2xl font-black text-white tracking-tight">142.8k+</div>
+                <div className="text-[10px] text-gray-500 font-bold">Active Miners</div>
               </div>
             </div>
 
             <div className="flex flex-wrap gap-4 pointer-events-auto">
-              <button className="group relative px-8 py-4 bg-[#ff060a] text-white font-black text-xs uppercase tracking-[0.2em] rounded-sm overflow-hidden transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(255,6,10,0.4)]">
+              <button className="group relative px-6 md:px-8 py-3 md:py-4 bg-[#ff060a] text-white font-black text-[10px] md:text-xs uppercase tracking-[0.2em] rounded-sm overflow-hidden transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(255,6,10,0.4)]">
                 <div className="absolute inset-0 bg-white/10 translate-y-full transition-transform duration-300 group-hover:translate-y-0" />
                 <span className="relative flex items-center gap-2">
                   Start Mining Now
@@ -98,24 +109,9 @@ export const InvestmentsHero = () => {
         </div>
       </div>
 
-      {/* Cyberpunk UI Accents */}
-      <div className="absolute bottom-12 right-12 z-20 hidden lg:block text-right">
-        <div className="text-[10px] font-mono text-[#ff060a]/60 uppercase tracking-[0.5em] mb-4">
-          Node_Status: Active
-        </div>
-        <div className="flex flex-col gap-1 items-end">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <div
-              key={i}
-              className="h-[1px] bg-gradient-to-l from-[#ff060a]/40 to-transparent"
-              style={{ width: `${100 - i * 20}px` }}
-            />
-          ))}
-        </div>
-      </div>
-
       {/* Luxury Cinematic Vignette */}
-      <div className="absolute inset-0 pointer-events-none shadow-[inset_0_0_200px_rgba(0,0,0,0.8)]" />
+      <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/80 via-transparent to-black/40" />
+      <div className="absolute inset-0 pointer-events-none shadow-[inset_0_0_150px_rgba(0,0,0,0.9)]" />
     </section>
   );
 };
