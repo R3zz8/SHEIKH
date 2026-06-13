@@ -1,24 +1,19 @@
 'use client';
 
 import React from 'react';
-import * as THREE from 'three';
-import { Bloom, EffectComposer, Noise, Vignette, ChromaticAberration } from '@react-three/postprocessing';
+import { Bloom, EffectComposer, Noise, Vignette } from '@react-three/postprocessing';
 
 export const PostProcessing = () => {
   return (
-    // @ts-ignore - disableNormalPass is valid in some versions but missing in types
-    <EffectComposer disableNormalPass>
+    <EffectComposer multisampling={0} enableNormalPass={false}>
       <Bloom
-        luminanceThreshold={0.2}
+        luminanceThreshold={0.5}
         mipmapBlur
-        intensity={1.2}
-        radius={0.4}
+        intensity={0.8}
+        radius={0.5}
       />
-      <Noise opacity={0.05} />
-      <Vignette eskil={false} offset={0.1} darkness={1.1} />
-      <ChromaticAberration
-        offset={new THREE.Vector2(0.001, 0.001)}
-      />
+      <Noise opacity={0.03} />
+      <Vignette eskil={false} offset={0.3} darkness={0.8} />
     </EffectComposer>
   );
 };

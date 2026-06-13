@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense } from 'react';
+import React, { useState, useCallback } from 'react';
 import { Environment } from '@react-three/drei';
 import SceneLighting from './SceneLighting';
 import EnvironmentCave from './EnvironmentCave';
@@ -13,25 +13,31 @@ import CameraRig from './CameraRig';
 import PostProcessing from './PostProcessing';
 
 export const MiningScene = () => {
+  const [impactId, setImpactId] = useState(0);
+
+  const handleImpact = useCallback(() => {
+    setImpactId(prev => prev + 1);
+  }, []);
+
   return (
     <>
       <color attach="background" args={['#050505']} />
 
+      {/* Luxury PBR environment reflections */}
+      <Environment preset="city" />
+
       <CameraRig />
       <SceneLighting />
 
-      <Suspense fallback={null}>
-        <group position={[0, 0, 0]}>
-          <EnvironmentCave />
-          <MinerCharacter />
-          <EnergyHammer />
-          <FloatingCryptoAssets />
-          <CryptoExplosion />
-          <ParticleField count={1500} />
-        </group>
+      <group position={[0, 0, 0]}>
+        <EnvironmentCave />
+        <MinerCharacter />
+        <EnergyHammer onImpact={handleImpact} />
 
-        <Environment files="/assets/hdri/potsdamer_platz_1k.hdr" />
-      </Suspense>
+        <FloatingCryptoAssets />
+        {impactId > 0 && <CryptoExplosion key={impactId} />}
+        <ParticleField count={800} />
+      </group>
 
       <PostProcessing />
     </>
