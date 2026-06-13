@@ -16,33 +16,68 @@ export const MinerCharacter = () => {
 
   return (
     <group ref={group} position={[0, 0, 0]}>
-      {/* Body - stylized cyberpunk silhouette */}
+      {/* Body - stylized cyberpunk silhouette with high segments */}
       <mesh position={[0, 1, 0]} castShadow>
-        <capsuleGeometry args={[0.3, 1, 4, 16]} />
-        <meshStandardMaterial color="#111" metalness={0.9} roughness={0.1} />
+        <capsuleGeometry args={[0.32, 1, 16, 32]} />
+        <meshStandardMaterial
+          color="#111"
+          metalness={0.95}
+          roughness={0.05}
+          envMapIntensity={1.2}
+        />
       </mesh>
 
       {/* Helmet/Head */}
       <mesh position={[0, 1.8, 0.1]} castShadow>
-        <sphereGeometry args={[0.25, 32, 32]} />
-        <meshStandardMaterial color="#050505" metalness={1} roughness={0} />
-      </mesh>
-
-      {/* Visor Glow */}
-      <mesh position={[0, 1.85, 0.32]}>
-        <boxGeometry args={[0.3, 0.1, 0.05]} />
+        <sphereGeometry args={[0.26, 64, 64]} />
         <meshStandardMaterial
-          color="#ff3d00"
-          emissive="#ff3d00"
-          emissiveIntensity={5}
+          color="#050505"
+          metalness={1}
+          roughness={0.02}
+          envMapIntensity={2}
         />
       </mesh>
 
-      {/* Backpack/Battery Pack */}
-      <mesh position={[0, 1.2, -0.3]} castShadow>
-        <boxGeometry args={[0.5, 0.7, 0.3]} />
-        <meshStandardMaterial color="#111" />
+      {/* Visor Glow - cinematic glass effect */}
+      <mesh position={[0, 1.85, 0.32]}>
+        <boxGeometry args={[0.32, 0.1, 0.06]} />
+        <meshStandardMaterial
+          color="#ff3d00"
+          emissive="#ff3d00"
+          emissiveIntensity={12}
+          toneMapped={false}
+        />
       </mesh>
+
+      {/* Backpack/Battery Pack - with glowing vents */}
+      <group position={[0, 1.2, -0.3]}>
+          <mesh castShadow>
+            <boxGeometry args={[0.55, 0.75, 0.35]} />
+            <meshStandardMaterial
+              color="#0a0a0a"
+              metalness={0.9}
+              roughness={0.1}
+            />
+          </mesh>
+          <mesh position={[0, 0, -0.18]}>
+              <boxGeometry args={[0.4, 0.5, 0.02]} />
+              <meshStandardMaterial color="#ff060a" emissive="#ff060a" emissiveIntensity={5} toneMapped={false} />
+          </mesh>
+      </group>
+
+      {/* Detailed Armature components */}
+      {[0.38, -0.38].map((x, i) => (
+          <group key={i} position={[x, 1.4, 0]}>
+              <mesh rotation={[0, 0, Math.PI / 2]}>
+                  <cylinderGeometry args={[0.08, 0.08, 0.25, 32]} />
+                  <meshStandardMaterial color="#222" metalness={1} roughness={0.1} />
+              </mesh>
+              <mesh position={[0, -0.4, 0.1]}>
+                  <boxGeometry args={[0.1, 0.6, 0.1]} />
+                  <meshStandardMaterial color="#111" metalness={0.9} />
+              </mesh>
+          </group>
+      ))}
     </group>
   );
 };

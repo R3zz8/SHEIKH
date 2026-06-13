@@ -11,6 +11,7 @@ import CryptoExplosion from './CryptoExplosion';
 import ParticleField from './ParticleField';
 import CameraRig from './CameraRig';
 import PostProcessing from './PostProcessing';
+import { ASSET_PATHS } from './MiningConstants';
 
 export const MiningScene = () => {
   const [impactId, setImpactId] = useState(0);
@@ -24,9 +25,10 @@ export const MiningScene = () => {
       <color attach="background" args={['#050505']} />
 
       {/* Luxury PBR environment reflections */}
-      <Environment preset="city" />
+      <Environment files={ASSET_PATHS.HDRI} />
 
       <CameraRig />
+
       <SceneLighting />
 
       <group position={[0, 0, 0]}>
@@ -34,9 +36,10 @@ export const MiningScene = () => {
         <MinerCharacter />
         <EnergyHammer onImpact={handleImpact} />
 
+        {/* Restore slowly to monitor stability */}
         <FloatingCryptoAssets />
         {impactId > 0 && <CryptoExplosion key={impactId} />}
-        <ParticleField count={800} />
+        <ParticleField count={1200} />
       </group>
 
       <PostProcessing />
