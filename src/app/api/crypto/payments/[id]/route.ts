@@ -12,9 +12,9 @@ export async function GET(
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
 
-        const paymentId = params.id;
+        const { id } = await params;
         const payment = await prisma.cryptoPayment.findUnique({
-            where: { id: paymentId },
+            where: { id },
             include: {
                 walletAddress: true
             }
@@ -35,7 +35,7 @@ export async function GET(
                 network: payment.network,
                 confirmations: payment.confirmations,
                 txHash: payment.txHash,
-                address: payment.walletAddress.address
+                address: payment.walletAddress?.address || null
             }
         });
     } catch (error) {

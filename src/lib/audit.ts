@@ -13,7 +13,10 @@ export type AuditAction =
   | 'MONITOR_RUN_STARTED'
   | 'MONITOR_RUN_COMPLETED'
   | 'MONITOR_RUN_FAILED'
-  | 'SYSTEM_HEALTH_CHECK';
+  | 'SYSTEM_HEALTH_CHECK'
+  | 'FUNDS_LOCKED'
+  | 'FUNDS_UNLOCKED'
+  | 'WITHDRAW_FINALIZED';
 
 export interface AuditLogOptions {
   userId?: string;

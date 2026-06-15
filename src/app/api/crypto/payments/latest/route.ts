@@ -37,7 +37,7 @@ export async function GET(req: NextRequest) {
             success: true,
             payment: {
                 id: latestPayment.id,
-                address: latestPayment.walletAddress.address,
+                address: latestPayment.walletAddress?.address || null,
                 amountExpected: Number(latestPayment.amountExpected),
                 amountReceived: latestPayment.amountReceived ? Number(latestPayment.amountReceived) : 0,
                 currency: latestPayment.currency,

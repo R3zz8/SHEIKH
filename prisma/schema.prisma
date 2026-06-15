@@ -188,6 +188,8 @@ model User {
   createdAt                     DateTime            @default(now())
   updatedAt                     DateTime            @updatedAt
   balance                       Decimal             @default(0) @db.Decimal(36, 18)
+  availableBalance              Decimal             @default(0) @db.Decimal(36, 18)
+  lockedBalance                 Decimal             @default(0) @db.Decimal(36, 18)
   affiliate                     Affiliate?
   articles                      Article[]
   auditLogs                     AuditLog[]
@@ -198,6 +200,8 @@ model User {
   sessions                      Session[]
   likes                         UserLike[]
   cryptoPayments                CryptoPayment[]
+  paymentSessions               CryptoPaymentSession[]
+  withdrawals                   Withdrawal[]
   transactions                  Transaction[]
   walletAddresses               WalletAddress[]
   balanceLedger                 BalanceLedger[]
@@ -625,12 +629,14 @@ model WalletAddress {
 model CryptoPayment {
   id                String        @id @default(cuid())
   userId            String
-  walletAddressId   String
+  walletAddressId   String?
   txHash            String?       @unique
+  paymentId         String?       @unique // NOWPayments payment ID
+  invoiceId         String?       @unique // NOWPayments invoice ID
   amountExpected    Decimal       @db.Decimal(36, 18)
   amountReceived    Decimal?      @db.Decimal(36, 18)
-  currency          CryptoCurrency
-  network           Network
+  currency          String        @db.VarChar(20)
+  network           String?       @db.VarChar(20)
   status            PaymentStatus @default(PENDING)
   confirmations     Int           @default(0)
   isConfirmed       Boolean       @default(false)
@@ -639,12 +645,98 @@ model CryptoPayment {
   createdAt         DateTime      @default(now())
   updatedAt         DateTime      @updatedAt
   user              User          @relation(fields: [userId], references: [id])
-  walletAddress     WalletAddress @relation(fields: [walletAddressId], references: [id])
+  walletAddress     WalletAddress? @relation(fields: [walletAddressId], references: [id])
 
   @@index([userId])
   @@index([walletAddressId])
   @@index([txHash])
   @@index([status])
+  @@index([paymentId])
+}
+
+model CryptoPaymentSession {
+  id              String        @id @default(cuid())
+  userId          String
+  invoiceId       String        @unique
+  paymentId       String?       @unique
+  address         String?
+  amount          Decimal       @db.Decimal(36, 18)
+  currency        String
+  network         String
+  status          String
+  metadata        Json?
+  expiresAt       DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  user            User          @relation(fields: [userId], references: [id])
+  history         PaymentStatusHistory[]
+
+  @@index([userId])
+  @@index([invoiceId])
+  @@index([status])
+}
+
+model PaymentStatusHistory {
+  id              String               @id @default(cuid())
+  sessionId       String
+  status          String
+  rawPayload      Json?
+  createdAt       DateTime             @default(now())
+  session         CryptoPaymentSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+}
+
+model WebhookEvent {
+  id              String   @id @default(cuid())
+  provider        String   @default("NOWPAYMENTS")
+  externalId      String   @unique // e.g. NOWPayments payment_id or event_id
+  payload         Json
+  status          String   @default("RECEIVED") // RECEIVED, PROCESSED, FAILED
+  processedAt     DateTime?
+  errorMessage    String?
+  createdAt       DateTime @default(now())
+
+  @@index([externalId])
+  @@index([status])
+}
+
+model Withdrawal {
+  id                String           @id @default(cuid())
+  userId            String
+  amount            Decimal          @db.Decimal(36, 18)
+  currency          String           @default("USDT")
+  network           String           @default("TRC20")
+  address           String
+  status            WithdrawalStatus @default(PENDING)
+  txId              String?          @unique
+  adminNotes        String?
+  userNotes         String?
+  riskScore         Float?
+  ipAddress         String?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+  user              User             @relation(fields: [userId], references: [id])
+  auditLogs         WithdrawalAuditLog[]
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model WithdrawalAuditLog {
+  id              String     @id @default(cuid())
+  withdrawalId    String
+  adminId         String
+  action          String
+  previousStatus  String?
+  newStatus       String?
+  notes           String?
+  createdAt       DateTime   @default(now())
+  withdrawal      Withdrawal @relation(fields: [withdrawalId], references: [id], onDelete: Cascade)
+
+  @@index([withdrawalId])
+  @@index([adminId])
 }
 
 model BalanceLedger {
@@ -654,6 +746,7 @@ model BalanceLedger {
   type        LedgerEntryType
   description String
   referenceId String
+  metadata    Json?
   createdAt   DateTime       @default(now())
   user        User           @relation(fields: [userId], references: [id])
 
@@ -677,16 +770,37 @@ enum PaymentStatus {
   PENDING
   DETECTED
   CONFIRMED
+  PARTIALLY_PAID
   FAILED
+  EXPIRED
+  CANCELLED
   UNDERPAID
+  REFUNDED
+}
+
+enum WithdrawalStatus {
+  PENDING
+  PROCESSING
+  APPROVED
+  COMPLETED
+  REJECTED
+  CANCELLED
 }
 
 enum LedgerEntryType {
-  DEPOSIT
-  WITHDRAWAL
+  DEPOSIT_PENDING
+  DEPOSIT_CONFIRMED
+  WITHDRAW_REQUESTED
+  WITHDRAW_APPROVED
+  WITHDRAW_REJECTED
+  WITHDRAW_COMPLETED
   PURCHASE
   REFUND
   COMMISSION
+  AFFILIATE_COMMISSION
+  ADMIN_ADJUSTMENT
+  DEPOSIT
+  WITHDRAWAL
 }
 model Wallet {
   id        String   @id @default(cuid())
