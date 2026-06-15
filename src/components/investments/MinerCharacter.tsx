@@ -31,10 +31,10 @@ export const MinerCharacter = () => {
       <mesh position={[0, 1.8, 0.1]} castShadow>
         <sphereGeometry args={[0.26, 64, 64]} />
         <meshStandardMaterial
-          color="#050505"
+          color="#020202"
           metalness={1}
-          roughness={0.02}
-          envMapIntensity={2}
+          roughness={0.05}
+          envMapIntensity={5}
         />
       </mesh>
 
@@ -44,7 +44,18 @@ export const MinerCharacter = () => {
         <meshStandardMaterial
           color="#ff3d00"
           emissive="#ff3d00"
-          emissiveIntensity={12}
+          emissiveIntensity={20}
+          toneMapped={false}
+        />
+      </mesh>
+
+      {/* Character Heart/Power Core */}
+      <mesh position={[0, 1.3, 0.25]}>
+        <sphereGeometry args={[0.05, 32, 32]} />
+        <meshStandardMaterial
+          color="#ff060a"
+          emissive="#ff060a"
+          emissiveIntensity={10}
           toneMapped={false}
         />
       </mesh>

@@ -35,8 +35,16 @@ export default function BMWCarousel() {
   }
 
   return (
-    <div className="hidden lg:flex min-h-screen items-center justify-center p-4 bg-background">
+    <div className="hidden lg:flex py-24 items-center justify-center p-4 bg-[#050505]">
       <div className="w-full max-w-7xl">
+        <div className="max-w-4xl mx-auto text-center mb-20 relative z-10">
+          <h2 className="text-4xl md:text-6xl font-black text-white tracking-tighter mb-6 uppercase">
+            Strategic <span className="text-[#ff060a]">Assets</span>
+          </h2>
+          <p className="text-gray-400 text-lg md:text-xl font-medium">
+            Curated high-performance portfolios within the TRON ecosystem.
+          </p>
+        </div>
         <Swiper
           effect="coverflow"
           grabCursor={true}
@@ -60,23 +68,23 @@ export default function BMWCarousel() {
             <SwiperSlide key={slide.id}>
               {({ isActive }) => (
                 <div
-                  className="relative h-[500px] rounded-lg overflow-hidden bg-cover bg-center transition-all duration-500"
+                  className="relative h-[500px] rounded-2xl overflow-hidden bg-cover bg-center transition-all duration-500 border border-white/5"
                   style={{ backgroundImage: `url('${slide.image}')` }}
                 >
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
                   <div
-                    className={`absolute bottom-0 left-0 right-0 text-center p-8 transition-opacity duration-500 ${
-                      isActive ? 'opacity-100' : 'opacity-0'
+                    className={`absolute bottom-0 left-0 right-0 text-center p-8 transition-all duration-500 ${
+                      isActive ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                     }`}
                   >
-                    <h2 className="text-foreground text-2xl font-semibold uppercase tracking-wider mb-4">
+                    <h2 className="text-white text-3xl font-black uppercase tracking-tighter mb-6">
                       {slide.title}
                     </h2>
                     <a
-                      href="#"
-                      className="inline-block px-8 py-3 bg-primary text-primary-foreground font-medium text-sm uppercase rounded-md hover:bg-primary/90 transition-colors"
+                      href="/investments"
+                      className="inline-block px-10 py-4 bg-[#ff060a] text-white font-bold text-xs uppercase rounded-sm hover:bg-[#ff4500] transition-all shadow-[0_0_20px_rgba(255,6,10,0.4)]"
                     >
-                      Explore
+                      Analyze Asset
                     </a>
                   </div>
                 </div>
@@ -84,14 +92,14 @@ export default function BMWCarousel() {
             </SwiperSlide>
           ))}
         </Swiper>
-        <div className="custom-pagination flex justify-center gap-2 mt-4"></div>
+        <div className="custom-pagination flex justify-center gap-3 mt-4"></div>
       </div>
       <style jsx global>{`
         .custom-pagination .swiper-pagination-bullet {
-          width: 10px; height: 10px; background-color: #2A2A2A; opacity: 1;
+          width: 8px; height: 8px; background-color: #2A2A2A; opacity: 1; border-radius: 2px; transition: all 0.3s;
         }
         .custom-pagination .swiper-pagination-bullet-active {
-          background-color: #D4AF37;
+          background-color: #ff060a; width: 24px; box-shadow: 0 0 10px #ff060a;
         }
       `}</style>
     </div>

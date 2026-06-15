@@ -5,7 +5,7 @@ import { Search, X, Loader2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useDebounce } from '@/hooks/useDebounce';
 import { cn } from '@/lib/utils';
-import { getOrGenerateExcerpt, stripHtmlTags } from '@/lib/seo/sanitize';
+import { stripHtmlTags } from '@/lib/seo/sanitize';
 
 interface SearchResult {
   id: string;
@@ -23,7 +23,7 @@ interface GlobalSearchProps {
 
 export default function GlobalSearch({ 
   className = '', 
-  placeholder = 'Search products, articles...' 
+  placeholder = 'Search Assets, Markets, Analytics...'
 }: GlobalSearchProps) {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchResult[]>([]);
@@ -95,7 +95,6 @@ export default function GlobalSearch({
         if (selectedIndex >= 0 && selectedIndex < results.length && results[selectedIndex]) {
           handleResultClick(results[selectedIndex]);
         } else if (query.trim()) {
-          // Navigate to search results page
           router.push(`/search?q=${encodeURIComponent(query)}`);
           setIsOpen(false);
         }
@@ -108,7 +107,6 @@ export default function GlobalSearch({
     }
   };
 
-  // Handle result click
   const handleResultClick = (result: SearchResult) => {
     router.push(result.url);
     setIsOpen(false);
@@ -116,7 +114,6 @@ export default function GlobalSearch({
     setSelectedIndex(-1);
   };
 
-  // Handle clear
   const handleClear = () => {
     setQuery('');
     setResults([]);
@@ -125,7 +122,6 @@ export default function GlobalSearch({
     inputRef.current?.focus();
   };
 
-  // Close on outside click
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (resultsRef.current && !resultsRef.current.contains(event.target as Node)) {
@@ -138,11 +134,10 @@ export default function GlobalSearch({
   }, []);
 
   return (
-    <div className={cn('relative w-full max-w-md', className)} ref={resultsRef}>
-      {/* Search Input */}
+    <div className={cn('relative w-full max-w-2xl mx-auto px-4 md:px-0', className)} ref={resultsRef}>
       <div className="relative">
-        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <Search className="h-4 w-4 text-gray-400" />
+        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+          <Search className="h-5 w-5 text-[#ff060a]/50" />
         </div>
         <input
           ref={inputRef}
@@ -152,26 +147,28 @@ export default function GlobalSearch({
           onKeyDown={handleKeyDown}
           onFocus={() => query.length > 0 && setIsOpen(true)}
           placeholder={placeholder}
-          className="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent bg-white/90 backdrop-blur-sm"
+          className="w-full pl-12 pr-12 py-4 bg-black/60 backdrop-blur-2xl border border-white/10 rounded-2xl focus:ring-1 focus:ring-[#ff060a]/50 focus:border-[#ff060a]/50 text-white text-sm font-bold uppercase tracking-widest placeholder:text-gray-500 transition-all shadow-[0_10px_30px_rgba(0,0,0,0.3)]"
           autoComplete="off"
         />
         {query && (
           <button
             onClick={handleClear}
-            className="absolute inset-y-0 right-0 pr-3 flex items-center"
+            className="absolute inset-y-0 right-0 pr-4 flex items-center"
           >
             {isLoading ? (
-              <Loader2 className="h-4 w-4 text-gray-400 animate-spin" />
+              <Loader2 className="h-5 w-5 text-[#ff060a] animate-spin" />
             ) : (
-              <X className="h-4 w-4 text-gray-400 hover:text-gray-600" />
+              <X className="h-5 w-5 text-gray-500 hover:text-white transition-colors" />
             )}
           </button>
         )}
+        {/* Cinematic glow underneath input */}
+        <div className="absolute -bottom-1 left-4 right-4 h-[1px] bg-gradient-to-r from-transparent via-[#ff060a]/30 to-transparent opacity-50" />
       </div>
 
-      {/* Search Results Dropdown */}
+      {/* Results Dropdown */}
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-50 max-h-96 overflow-y-auto">
+        <div className="absolute top-full left-4 right-4 mt-2 bg-[#0a0a0a]/95 backdrop-blur-3xl border border-white/10 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-[60] max-h-96 overflow-y-auto">
           {results.length > 0 ? (
             <div className="py-2">
               {results.map((result, index) => (
@@ -179,67 +176,48 @@ export default function GlobalSearch({
                   key={`${result.type}-${result.id}`}
                   onClick={() => handleResultClick(result)}
                   className={cn(
-                    'w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-150 flex items-center space-x-3',
-                    selectedIndex === index && 'bg-amber-50 border-r-2 border-amber-500'
+                    'w-full px-4 py-4 text-left hover:bg-white/5 transition-all flex items-center space-x-4 border-b border-white/5 last:border-0',
+                    selectedIndex === index && 'bg-[#ff060a]/10 border-r-2 border-[#ff060a]'
                   )}
                 >
                   {result.image && (
                     <img
                       src={result.image}
                       alt={result.title}
-                      className="w-8 h-8 rounded object-cover flex-shrink-0"
+                      className="w-10 h-10 rounded-lg object-cover flex-shrink-0 border border-white/10"
                     />
                   )}
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center space-x-2">
-                      <span className="text-sm font-medium text-gray-900 truncate">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-sm font-black text-white uppercase tracking-tighter truncate">
                         {result.title}
                       </span>
-                      <span className={cn(
-                        'text-xs px-2 py-1 rounded-full',
-                        result.type === 'product' && 'bg-blue-100 text-blue-800',
-                        result.type === 'article' && 'bg-green-100 text-green-800',
-                        result.type === 'category' && 'bg-purple-100 text-purple-800'
-                      )}>
+                      <span className="text-[8px] font-black uppercase tracking-[0.2em] px-2 py-0.5 rounded border border-[#ff060a]/30 text-[#ff060a] bg-[#ff060a]/5">
                         {result.type}
                       </span>
                     </div>
-                    {(() => {
-                      if (!result.description) return null;
-                      // Sanitize description for search results (listing-like display)
-                      const cleanText = stripHtmlTags(result.description)
-                        .replace(/\s+/g, ' ')
-                        .trim();
-                      return cleanText ? (
-                        <p className="text-xs text-gray-500 mt-1 line-clamp-2">
-                          {cleanText}
-                        </p>
-                      ) : null;
-                    })()}
+                    {result.description && (
+                      <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest line-clamp-1">
+                        {stripHtmlTags(result.description)}
+                      </p>
+                    )}
                   </div>
                 </button>
               ))}
-              
-              {/* View all results */}
-              <div className="border-t border-gray-100 px-4 py-2">
-                <button
-                  onClick={() => {
-                    router.push(`/search?q=${encodeURIComponent(query)}`);
-                    setIsOpen(false);
-                  }}
-                  className="w-full text-center text-sm text-amber-600 hover:text-amber-700 font-medium"
-                >
-                  View all results for "{query}"
-                </button>
-              </div>
+              <button
+                onClick={() => {
+                  router.push(`/search?q=${encodeURIComponent(query)}`);
+                  setIsOpen(false);
+                }}
+                className="w-full py-4 text-center text-[10px] text-[#ff060a] font-black uppercase tracking-[0.3em] hover:bg-white/5 transition-colors"
+              >
+                Execute Global Search for "{query}"
+              </button>
             </div>
           ) : query && !isLoading ? (
-            <div className="px-4 py-8 text-center text-gray-500">
-              <Search className="h-8 w-8 mx-auto mb-2 text-gray-300" />
-              <p className="text-sm">No results found for "{query}"</p>
-              <p className="text-xs text-gray-400 mt-1">
-                Try different keywords or check spelling
-              </p>
+            <div className="px-4 py-12 text-center">
+              <Search className="h-10 w-10 mx-auto mb-4 text-gray-700" />
+              <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">No Assets Found for "{query}"</p>
             </div>
           ) : null}
         </div>

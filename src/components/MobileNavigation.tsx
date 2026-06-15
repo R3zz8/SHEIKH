@@ -6,13 +6,13 @@ import { motion } from 'framer-motion';
 import {
   Home,
   Grid,
-  ShoppingBag,
   Heart,
   User,
   MessageCircle,
   CircleDollarSign,
+  Zap,
 } from 'lucide-react';
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo } from 'react';
 
 type NavItem = {
   href: string;
@@ -21,34 +21,18 @@ type NavItem = {
   key: string;
 };
 
-const NAV_ITEMS: NavItem[] = [
-  { href: '/', label: 'Home', icon: Home, key: 'home' },
-  { href: '/categories', label: 'Categories', icon: Grid, key: 'categories' },
-  // Center (Products) rendered specially
-  { href: '/wishlist', label: 'Favorites', icon: Heart, key: 'favorites' },
-  { href: '/register', label: 'Profile', icon: User, key: 'profile' },
-];
-
 function cx(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(' ');
 }
 
 export default function MobileNavigation() {
   const pathname = usePathname();
-  const [isHeartbeatActive, setIsHeartbeatActive] = useState(true);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIsHeartbeatActive(prev => !prev);
-    }, 1500); // Toggle every 1.5 seconds to create a heartbeat effect
-    return () => clearInterval(interval);
-  }, []);
 
   const activeKey = useMemo(() => {
     if (!pathname) return '';
     if (pathname === '/') return 'home';
     if (pathname.startsWith('/categories')) return 'categories';
-    if (pathname.startsWith('/products')) return 'investing';
+    if (pathname.startsWith('/investments')) return 'investing';
     if (pathname.startsWith('/wishlist')) return 'favorites';
     if (pathname.startsWith('/register') || pathname.startsWith('/user')) return 'profile';
     return '';
@@ -57,146 +41,79 @@ export default function MobileNavigation() {
   const isActive = (key: string) => activeKey === key;
 
   return (
-    <div className="md:hidden fixed inset-x-0 bottom-3 z-50 px-4">
+    <div className="md:hidden fixed inset-x-0 bottom-6 z-50 px-6 safe-area-bottom">
       <div className="relative max-w-md mx-auto">
-        {/* Frosted floating bar with soft brand styling */}
+        {/* Luxury Glassmorphism Container */}
         <div
           className={
-            'relative w-full rounded-2xl bg-white/70 backdrop-blur-xl border border-white/30 shadow-[0_8px_24px_rgba(0,0,0,0.18)]'
+            'relative w-full rounded-2xl bg-black/60 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden'
           }
           aria-label="Primary navigation"
           role="navigation"
         >
-          {/* Concave dip visual using an overlay circle and inner shadow */}
-          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-transparent pointer-events-none">
-            {/* Simulate concave cut with inner shadow highlight */}
-            <div className="absolute inset-0 rounded-full shadow-[inset_0_10px_14px_rgba(0,0,0,0.08)]" />
-          </div>
+          {/* Subtle top glow */}
+          <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#ff060a]/50 to-transparent" />
 
-          {/* Grid for six items with the center reserved for Products button */}
-          <div className="grid grid-cols-6 items-end px-4 py-3">
+          {/* Grid for items */}
+          <div className="grid grid-cols-5 items-center px-2 py-3">
             {/* Home */}
             <NavLink href="/" label="Home" active={isActive('home')}>
               <Home className={iconClass(isActive('home'))} />
             </NavLink>
 
-            {/* Investing Item */}
-            <div className="relative flex flex-col items-center justify-center h-12">
-              <motion.div
-                className="absolute -top-1"
-                animate={{ scale: isHeartbeatActive ? [1, 1.2, 1] : 1 }}
-                transition={{
-                  duration: 1.5,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
-              >
-                <Heart
-                  className="w-4 h-4"
-                  style={{ color: '#39FF14', fill: 'currentColor' }}
-                />
-              </motion.div>
-              <Link
-                href="/products"
-                aria-label="Investing"
-                className={cx(
-                  'relative flex flex-col items-center justify-center w-full h-full rounded-xl transition-colors',
-                  'pt-2' // Padding to make space for the heart
-                )}
-              >
-                {isActive('investing') && (
-                  <span
-                    className="absolute inset-0 rounded-xl bg-amber-300/10 border border-amber-300/30"
-                    aria-hidden
-                  />
-                )}
-                <CircleDollarSign className={iconClass(isActive('investing'))} />
-                <span
-                  className={cx(
-                    'text-xs font-medium -mt-0.5',
-                    isActive('investing')
-                      ? 'text-[--brand-gold]'
-                      : 'text-[--brand-brown] opacity-90'
-                  )}
-                >
-                  Investing
-                </span>
-              </Link>
-            </div>
-
             {/* Categories */}
-            <NavLink href="/categories" label="Categories" active={isActive('categories')}>
+            <NavLink href="/categories" label="Market" active={isActive('categories')}>
               <Grid className={iconClass(isActive('categories'))} />
             </NavLink>
 
-            {/* Spacer for center button (Products) */}
-            <div className="flex items-center justify-center" aria-hidden />
+            {/* Center Action: Investing */}
+            <div className="flex flex-col items-center justify-center -mt-8">
+              <Link href="/investments" aria-label="Investing" className="group">
+                <motion.div
+                  whileTap={{ scale: 0.9 }}
+                  className={cx(
+                    'w-16 h-16 rounded-2xl flex items-center justify-center transition-all duration-300',
+                    'bg-[#ff060a] shadow-[0_0_30px_rgba(255,6,10,0.4)] border border-white/20'
+                  )}
+                >
+                  <CircleDollarSign className="w-8 h-8 text-white" />
+                </motion.div>
+              </Link>
+            </div>
 
             {/* Favorites */}
-            <NavLink href="/wishlist" label="Favorites" active={isActive('favorites')}>
+            <NavLink href="/wishlist" label="Watchlist" active={isActive('favorites')}>
               <Heart className={iconClass(isActive('favorites'))} />
             </NavLink>
 
             {/* Profile */}
-            <NavLink href="/register" label="Profile" active={isActive('profile')}>
+            <NavLink href="/register" label="Vault" active={isActive('profile')}>
               <User className={iconClass(isActive('profile'))} />
             </NavLink>
           </div>
+        </div>
 
-          {/* Center primary Products action inside concave dip */}
-          <div className="absolute -top-7 left-1/2 -translate-x-1/2">
-            <Link href="/products" aria-label="Products" className="group">
-              <motion.div
-                whileTap={{ scale: 0.96 }}
-                className={cx(
-                  'w-16 h-16 rounded-full flex items-center justify-center',
-                  'shadow-[0_10px_24px_rgba(0,0,0,0.22)] border',
-                  'border-amber-300/50 bg-white/90 backdrop-blur-xl'
-                )}
-                style={{
-                  boxShadow:
-                    '0 4px 16px rgba(58,43,34,0.18), 0 0 0 6px rgba(194,143,58,0.12)',
-                }}
-              >
-                <ShoppingBag
-                  className={cx(
-                    'w-7 h-7',
-                    'text-[--brand-brown]'
-                  )}
-                />
-              </motion.div>
-            </Link>
-          </div>
-
-          {/* Floating chatbot button above Profile area */}
-          <div className="absolute -top-12 right-6">
-            <Link href="/chatbot" aria-label="Chatbot">
-              <motion.div
-                initial={{ scale: 1, opacity: 0.95 }}
-                animate={{ scale: [1, 1.06, 1], opacity: [0.95, 1, 0.95] }}
-                transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }}
-                className={cx(
-                  'w-11 h-11 rounded-full flex items-center justify-center',
-                  'bg-white shadow-[0_8px_22px_rgba(0,0,0,0.18)] border border-amber-300/50'
-                )}
-                style={{
-                  boxShadow:
-                    '0 6px 18px rgba(58,43,34,0.22), 0 0 0 4px rgba(194,143,58,0.10)',
-                }}
-              >
-                <MessageCircle className="w-5 h-5 text-[--brand-brown]" />
-              </motion.div>
-            </Link>
-          </div>
+        {/* Floating AI Agent button */}
+        <div className="absolute -top-16 right-0">
+          <Link href="/chatbot" aria-label="AI Assistant">
+            <motion.div
+              initial={{ scale: 1 }}
+              animate={{ y: [0, -5, 0] }}
+              transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
+              className={cx(
+                'w-12 h-12 rounded-2xl flex items-center justify-center',
+                'bg-black/60 backdrop-blur-xl border border-[#ff060a]/30 shadow-lg'
+              )}
+            >
+              <Zap className="w-5 h-5 text-[#ff060a] fill-[#ff060a]/20" />
+            </motion.div>
+          </Link>
         </div>
       </div>
 
-      {/* Brand CSS variables for consistent theming */}
       <style jsx global>{`
-        :root {
-          --brand-brown: #3A2B22;
-          --brand-gold: #C28F3A;
-          --brand-bg: #F7F3EF;
+        .safe-area-bottom {
+          padding-bottom: env(safe-area-inset-bottom, 24px);
         }
       `}</style>
     </div>
@@ -219,27 +136,35 @@ function NavLink({
       href={href}
       aria-label={label}
       className={cx(
-        'relative flex items-center justify-center h-12',
-        'rounded-xl transition-colors'
+        'relative flex flex-col items-center justify-center h-12',
+        'transition-all duration-300'
       )}
     >
+      <div className={cx(
+        'transition-all duration-300',
+        active ? 'transform -translate-y-1' : ''
+      )}>
+        {children}
+      </div>
       {active && (
-        <span
-          className="absolute inset-0 rounded-xl bg-amber-300/10 border border-amber-300/30"
-          aria-hidden
+        <motion.div
+          layoutId="activeNav"
+          className="absolute -bottom-1 w-1 h-1 rounded-full bg-[#ff060a] shadow-[0_0_10px_#ff060a]"
         />
       )}
-      {children}
+      <span className={cx(
+        'text-[10px] font-bold tracking-widest uppercase mt-1 transition-colors duration-300',
+        active ? 'text-[#ff060a]' : 'text-gray-500'
+      )}>
+        {label}
+      </span>
     </Link>
   );
 }
 
 function iconClass(active?: boolean) {
   return cx(
-    'w-6 h-6',
-    active ? 'text-[--brand-gold] drop-shadow-[0_0_8px_rgba(194,143,58,0.45)]' : 'text-[--brand-brown] opacity-90'
+    'w-5 h-5 transition-all duration-300',
+    active ? 'text-[#ff060a] drop-shadow-[0_0_8px_rgba(255,6,10,0.5)]' : 'text-gray-400'
   );
 }
-
-
-

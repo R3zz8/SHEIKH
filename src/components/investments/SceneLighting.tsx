@@ -23,12 +23,12 @@ export const SceneLighting = () => {
         position={[-10, 5, -5]}
         angle={0.3}
         penumbra={1}
-        intensity={15}
+        intensity={25}
         color="#ff3d00"
       />
 
       {/* Fill Light - Subtle ambient color */}
-      <pointLight position={[0, -2, 5]} intensity={2} color="#111" />
+      <pointLight position={[0, -2, 5]} intensity={5} color="#111" />
 
       {/* Top Down Dramatic Light */}
       <rectAreaLight
