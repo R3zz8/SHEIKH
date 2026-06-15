@@ -11,8 +11,8 @@ export const HologramScanner = () => {
     if (!scannerRef.current) return;
 
     const t = state.clock.getElapsedTime();
-    const cycle = (t * 0.5) % 2; // 2 seconds cycle
-    const yPos = 1.5 - cycle * 1.5; // Move from 1.5 to -1.5
+    const cycle = (t * 0.8) % 2; // Faster, more cinematic cycle
+    const yPos = 2.5 - cycle * 2.5; // Wider scan range
 
     scannerRef.current.position.y = yPos;
 

@@ -13,6 +13,7 @@ import { OrganizationJsonLd, WebsiteJsonLd } from '@/components/seo/JsonLd';
 import { generatePageSEO } from '@/lib/seo/core';
 import AccessibilityEnhancements from '@/components/accessibility/AccessibilityEnhancements';
 import { ShoppingChatbot, EnhancedAISearch, SheikhScene } from '@/components/DynamicClientComponents';
+import PWAInstall from '@/components/PWAInstall';
 import AMPHead from '@/components/seo/AMPHead';
 import Script from 'next/script';
 import Link from 'next/link';
@@ -93,22 +94,15 @@ export default function RootLayout({
               <CurrencyProvider>
                 <div className="flex flex-col min-h-screen bg-background text-foreground">
                   <ClientHeader />
-                  <div className="sticky top-20 z-30 w-full bg-black/40 backdrop-blur-xl border-b border-white/5">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-                      <EnhancedAISearch />
-                    </div>
-                  </div>
                   <main id="main-content" className="flex-1">
                     {children}
                   </main>
-                  <div className="sheikh-scan-container">
-                    <SheikhScene />
-                  </div>
                   <Footer />
                   <MobileFooter />
                 </div>
                 <Toaster />
                 <ShoppingChatbot />
+                <PWAInstall />
               </CurrencyProvider>
             </AuthProvider>
           </ReactQueryProvider>

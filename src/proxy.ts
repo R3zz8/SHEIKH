@@ -110,6 +110,7 @@ export async function proxy(request: NextRequest) {
     '/privacy',
     '/article',
     '/checkout', // Allow checkout for guest users
+    '/investments',
   ].some(route => pathname.startsWith(route) || pathname.startsWith(`/ar${route === '/' ? '' : route}`));
 
   // Allow public access to store pages

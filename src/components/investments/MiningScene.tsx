@@ -23,6 +23,7 @@ export const MiningScene = () => {
   return (
     <>
       <color attach="background" args={['#050505']} />
+      <fog attach="fog" args={['#050505', 5, 25]} />
 
       {/* Luxury PBR environment reflections */}
       <Environment files={ASSET_PATHS.HDRI} />

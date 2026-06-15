@@ -72,40 +72,43 @@ export const TronLogo = () => {
   return (
     <Float
       speed={1.5}
-      rotationIntensity={0.2}
-      floatIntensity={0.3}
+      rotationIntensity={0.4}
+      floatIntensity={0.4}
     >
       <group ref={meshRef}>
         {segments.map((shape, index) => (
-          <mesh key={index} position={[0, 0, -0.075]}>
+          <mesh key={index} position={[0, 0, -0.075]} castShadow receiveShadow>
             <extrudeGeometry args={[shape, extrudeSettings]} />
             <MeshTransmissionMaterial
               backside
-              samples={4}
-              thickness={0.2}
-              chromaticAberration={0.05}
-              anisotropy={0.1}
-              distortion={0.1}
-              distortionScale={0.1}
+              samples={8}
+              resolution={512}
+              thickness={0.5}
+              roughness={0.1}
+              chromaticAberration={0.1}
+              anisotropy={0.5}
+              distortion={0.3}
+              distortionScale={0.5}
               temporalDistortion={0.1}
               transmission={1}
               color="#FF060A"
               attenuationDistance={0.5}
               attenuationColor="#FF060A"
+              ior={1.2}
             />
           </mesh>
         ))}
 
         {/* Glowing Emissive Core Layer */}
         {segments.map((shape, index) => (
-          <mesh key={`core-${index}`} position={[0, 0, -0.075]} scale={0.95}>
+          <mesh key={`core-${index}`} position={[0, 0, -0.075]} scale={0.98}>
             <extrudeGeometry args={[shape, extrudeSettings]} />
             <meshStandardMaterial
               color="#FF060A"
               emissive="#FF060A"
-              emissiveIntensity={2}
+              emissiveIntensity={4}
               transparent
-              opacity={0.3}
+              opacity={0.4}
               blending={THREE.AdditiveBlending}
             />
           </mesh>

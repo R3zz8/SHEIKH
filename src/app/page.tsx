@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
+import { ShieldCheck, Zap, Gem } from 'lucide-react';
 import Categories from '@/components/Categories';
 import FAQSchema from '@/components/seo/FAQSchema';
 import type { Metadata } from 'next';
@@ -10,8 +10,10 @@ import {
   CarouselMobile,
 } from '@/components/DynamicClientComponents';
 import BMWCarousel from '@/components/BMWCarousel';
-import { ShieldCheck, Zap, Gem } from 'lucide-react';
 import TronHeroClient from '@/components/hero/TronHeroClient';
+import GlobalSearch from '@/components/search/GlobalSearch';
+import ShortcutGrid from '@/components/ShortcutGrid';
+import { cn } from '@/lib/utils';
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = process.env.NODE_ENV === 'production' 
@@ -22,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const canonicalUrl = `${baseUrl}${canonicalPath}`;
   
   return {
-    title: 'Crypto Vault | Invest in TRON, USDT, Dogecoin & Shiba Inu',
+    title: 'Crypto Vault | Luxury Cinematic Crypto Ecosystem',
     description: 'Crypto Vault provides secure investment opportunities in TRON, USDT, Dogecoin, and Shiba Inu. Join the future of digital finance.',
     keywords: ['crypto', 'cryptocurrency', 'investment', 'TRON', 'USDT', 'Dogecoin', 'Shiba Inu', 'blockchain'],
     alternates: {
@@ -45,59 +47,123 @@ export async function generateMetadata(): Promise<Metadata> {
         },
       ],
     },
-    twitter: {
-      card: 'summary_large_image',
-      title: 'Crypto Vault | Invest in TRON, USDT, Dogecoin & Shiba Inu',
-      description: 'Crypto Vault provides secure investment opportunities in TRON, USDT, Dogecoin, and Shiba Inu. Join the future of digital finance.',
-      images: [`${baseUrl}/og-image-crypto.jpg`],
-    },
   };
 }
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-[#050505] text-foreground">
       
       <div className="relative z-10">
-        {/* Hero Section */}
+        {/* 1. Header (Already in Layout) */}
+
+        {/* 2. Search Section */}
+        <div className="pt-32 pb-8">
+            <GlobalSearch />
+        </div>
+
+        {/* 3. Mobile Shortcut Grid (Visible only on mobile) */}
+        <div className="lg:hidden">
+            <ShortcutGrid />
+        </div>
+
+        {/* 4. Main Hero Section (Mining Reactor Visuals) */}
         <TronHeroClient />
 
-        {/* Categories Section */}
+        {/* 5. Desktop Shortcut Grid (Visible only on desktop, below Hero) */}
+        <div className="hidden lg:block -mt-32">
+            <ShortcutGrid />
+        </div>
+
+        {/* Live Terminal Integration directly on Home */}
+        <section className="container mx-auto px-6 py-20 relative z-20 -mt-24">
+          <div className="p-10 rounded-2xl bg-[#0a0a0a]/60 backdrop-blur-3xl border border-white/5 hover:border-[#ff060a]/20 shadow-[0_0_50px_rgba(0,0,0,0.5)] transition-all duration-700 overflow-hidden relative group">
+            <div className="absolute inset-0 bg-gradient-to-br from-[#ff060a]/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+            <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#ff060a]/50 to-transparent animate-scan" />
+
+            <div className="flex items-center justify-between mb-8 relative z-10">
+              <div className="flex items-center gap-3">
+                <div className="w-1.5 h-1.5 rounded-full bg-[#ff060a] shadow-[0_0_8px_#ff060a] animate-pulse" />
+                <h3 className="text-xs font-black text-white uppercase tracking-[0.3em]">Reactor Terminal Logs</h3>
+              </div>
+              <div className="text-[10px] text-[#ff060a] font-black uppercase tracking-widest flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full border border-[#ff060a] animate-ping" />
+                OS STATUS: OPTIMAL
+              </div>
+            </div>
+
+            <div className="space-y-2 relative z-10 font-mono">
+              {[
+                { id: "TX_A1", amount: "125.50 TRX", time: "0.02s", status: "STABLE", hash: "0x7f3...a8B2" },
+                { id: "TX_B2", amount: "320.25 TRX", time: "0.45s", status: "STABLE", hash: "0x3c2...d9E1" },
+                { id: "TX_C3", amount: "85.75 TRX", time: "1.12s", status: "SYNCING", hash: "0x9a1...F7B8" }
+              ].map((activity, i) => (
+                <div key={i} className="flex flex-wrap items-center justify-between py-3 px-4 border border-white/5 bg-white/[0.01] rounded-xl hover:bg-[#ff060a]/5 hover:border-[#ff060a]/20 transition-all group/row">
+                  <div className="flex items-center gap-6">
+                    <span className="text-[10px] text-[#ff060a] font-bold">{activity.id}</span>
+                    <span className="hidden md:inline text-[10px] text-gray-600">[{activity.hash}]</span>
+                  </div>
+                  <div className="flex items-center gap-8">
+                    <div className="text-[10px] font-bold text-white group-hover/row:text-[#ff060a] transition-colors">
+                      + {activity.amount}
+                    </div>
+                    <div className={cn(
+                      "text-[9px] px-2 py-0.5 rounded border font-black tracking-widest",
+                      activity.status === 'STABLE' ? "text-green-500 border-green-500/20 bg-green-500/5" : "text-[#ff060a] border-[#ff060a]/20 bg-[#ff060a]/5 animate-pulse"
+                    )}>
+                      {activity.status}
+                    </div>
+                    <div className="text-[9px] text-gray-600 w-12 text-right">{activity.time}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 5. Market Assets Section */}
         <Categories />
 
         {/* Features Section */}
-        <section className="container mx-auto px-4 py-16 md:py-24 bg-secondary/50 rounded-lg my-16">
-          <div className="max-w-4xl mx-auto text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold">Why Crypto Vault?</h2>
-            <p className="text-muted-foreground mt-4">
-              We provide institutional-grade security and a seamless user experience for managing your digital assets.
+        <section className="container mx-auto px-6 py-24 md:py-32 relative">
+          <div className="absolute inset-0 bg-[#ff060a]/5 blur-[120px] rounded-full pointer-events-none translate-y-1/4" />
+
+          <div className="max-w-4xl mx-auto text-center mb-20 relative z-10">
+            <h2 className="text-4xl md:text-6xl font-black text-white tracking-tighter mb-6 uppercase">
+              The <span className="text-[#ff060a]">Standard</span> of Security
+            </h2>
+            <p className="text-gray-400 text-lg md:text-xl font-medium">
+              Institutional-grade infrastructure meets cinematic design for the modern investor.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-card p-8 rounded-lg text-center border border-border">
-              <div className="mx-auto mb-4 flex items-center justify-center rounded-full bg-primary/10 w-16 h-16">
-                <ShieldCheck className="w-8 h-8 text-primary" />
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+            <div className="group bg-[#0a0a0a]/60 backdrop-blur-xl p-10 rounded-2xl border border-white/5 hover:border-[#ff060a]/30 transition-all duration-500">
+              <div className="mb-8 flex items-center justify-center rounded-2xl bg-[#ff060a]/10 w-16 h-16 group-hover:scale-110 transition-transform duration-500">
+                <ShieldCheck className="w-8 h-8 text-[#ff060a]" />
               </div>
-              <h3 className="text-xl font-semibold text-foreground mb-2">Unmatched Security</h3>
-              <p className="text-muted-foreground text-sm">
+              <h3 className="text-xl font-black text-white tracking-widest uppercase mb-4">Unmatched Security</h3>
+              <p className="text-gray-500 text-sm leading-relaxed">
                 State-of-the-art encryption and cold storage solutions to protect your assets.
               </p>
             </div>
-            <div className="bg-card p-8 rounded-lg text-center border border-border">
-              <div className="mx-auto mb-4 flex items-center justify-center rounded-full bg-primary/10 w-16 h-16">
-                <Zap className="w-8 h-8 text-primary" />
+
+            <div className="group bg-[#0a0a0a]/60 backdrop-blur-xl p-10 rounded-2xl border border-white/5 hover:border-[#ff060a]/30 transition-all duration-500">
+              <div className="mb-8 flex items-center justify-center rounded-2xl bg-[#ff060a]/10 w-16 h-16 group-hover:scale-110 transition-transform duration-500">
+                <Zap className="w-8 h-8 text-[#ff060a]" />
               </div>
-              <h3 className="text-xl font-semibold text-foreground mb-2">Effortless Transactions</h3>
-              <p className="text-muted-foreground text-sm">
+              <h3 className="text-xl font-black text-white tracking-widest uppercase mb-4">Hyper Speed</h3>
+              <p className="text-gray-500 text-sm leading-relaxed">
                 Instant deposits and withdrawals with our streamlined and intuitive platform.
               </p>
             </div>
-            <div className="bg-card p-8 rounded-lg text-center border border-border">
-              <div className="mx-auto mb-4 flex items-center justify-center rounded-full bg-primary/10 w-16 h-16">
-                <Gem className="w-8 h-8 text-primary" />
+
+            <div className="group bg-[#0a0a0a]/60 backdrop-blur-xl p-10 rounded-2xl border border-white/5 hover:border-[#ff060a]/30 transition-all duration-500">
+              <div className="mb-8 flex items-center justify-center rounded-2xl bg-[#ff060a]/10 w-16 h-16 group-hover:scale-110 transition-transform duration-500">
+                <Gem className="w-8 h-8 text-[#ff060a]" />
               </div>
-              <h3 className="text-xl font-semibold text-foreground mb-2">Exclusive Access</h3>
-              <p className="text-muted-foreground text-sm">
+              <h3 className="text-xl font-black text-white tracking-widest uppercase mb-4">Exclusive Vault</h3>
+              <p className="text-gray-500 text-sm leading-relaxed">
                 Gain access to premium investment opportunities and market insights.
               </p>
             </div>

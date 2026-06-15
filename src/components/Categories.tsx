@@ -32,44 +32,75 @@ const categories: Category[] = [
     }
 ];
 
+import { motion } from 'framer-motion';
+
 export default function Categories() {
     return (
-        <section className="container mx-auto px-4 py-16 md:py-24">
-            <div className="max-w-4xl mx-auto text-center mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground">
-                    Major Digital Assets
-                </h2>
-                <p className="text-muted-foreground mt-4">
-                    Explore our supported assets and start managing your portfolio.
-                </p>
+        <section className="container mx-auto px-6 py-20 md:py-32 relative overflow-hidden">
+            {/* Subtle background glow */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[#ff060a]/5 blur-[120px] rounded-full pointer-events-none" />
+
+            <div className="max-w-4xl mx-auto text-center mb-20 relative z-10">
+                <motion.h2
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="text-4xl md:text-6xl font-black text-white tracking-tighter mb-6 uppercase"
+                >
+                    Market <span className="text-[#ff060a]">Assets</span>
+                </motion.h2>
+                <motion.p
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.2 }}
+                    className="text-gray-400 text-lg md:text-xl font-medium"
+                >
+                    Institutional-grade assets powered by TRON holographic technology.
+                </motion.p>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-                {categories.map((category) => (
-                    <Link
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
+                {categories.map((category, index) => (
+                    <motion.div
                         key={category.slug}
-                        href={`/categories/${category.slug}`}
-                        className="group flex flex-col items-center space-y-4 p-4 bg-card border border-border rounded-lg transition-all duration-300 hover:shadow-lg hover:border-primary/50 hover:-translate-y-1"
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: index * 0.1 }}
                     >
-                        <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden">
-                            <Image
-                                src={category.image}
-                                alt={category.name}
-                                fill
-                                className="object-cover transition-transform duration-300 group-hover:scale-110"
-                                sizes="(max-width: 768px) 96px, 128px"
-                                priority
-                                quality={85}
-                                placeholder="blur"
-                                blurDataURL="data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA=="
-                            />
-                        </div>
-                        <div className="text-center">
-                            <h3 className="text-lg md:text-xl font-semibold text-foreground transition-colors duration-300 group-hover:text-primary">
-                                {category.name}
-                            </h3>
-                        </div>
-                    </Link>
+                        <Link
+                            href={`/categories/${category.slug}`}
+                            className="group relative flex flex-col items-center p-8 bg-[#0a0a0a] border border-white/5 rounded-2xl overflow-hidden transition-all duration-500 hover:border-[#ff060a]/50 hover:shadow-[0_0_40px_rgba(255,6,10,0.15)]"
+                        >
+                            {/* Animated background on hover */}
+                            <div className="absolute inset-0 bg-gradient-to-b from-[#ff060a]/0 to-[#ff060a]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+                            <div className="relative w-32 h-32 mb-8 transform transition-transform duration-700 group-hover:scale-110 group-hover:rotate-3">
+                                {/* Coin Glow Effect */}
+                                <div className="absolute inset-0 bg-[#ff060a]/20 blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                                <Image
+                                    src={category.image}
+                                    alt={category.name}
+                                    fill
+                                    className="object-contain relative z-10 drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]"
+                                    sizes="(max-width: 768px) 128px, 128px"
+                                    priority
+                                    quality={95}
+                                />
+                            </div>
+
+                            <div className="text-center relative z-10">
+                                <h3 className="text-xl font-black text-white tracking-widest uppercase mb-2 group-hover:text-[#ff060a] transition-colors">
+                                    {category.name}
+                                </h3>
+                                <div className="h-[2px] w-0 bg-[#ff060a] mx-auto group-hover:w-full transition-all duration-500" />
+                                <p className="mt-4 text-[10px] text-gray-500 font-bold tracking-[0.2em] uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                                    View Analytics
+                                </p>
+                            </div>
+                        </Link>
+                    </motion.div>
                 ))}
             </div>
         </section>
