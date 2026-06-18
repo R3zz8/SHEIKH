@@ -10,6 +10,39 @@ export async function GET(req: NextRequest) {
         }
 
         const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000);
+
+        // 1. Check for latest NOWPayments session
+        const latestSession = await prisma.cryptoPaymentSession.findFirst({
+            where: {
+                userId,
+                OR: [
+                    { status: { in: ['PENDING', 'waiting', 'confirming', 'confirmed', 'partially_paid'] } },
+                    {
+                        status: { in: ['finished', 'failed', 'expired', 'COMPLETED'] },
+                        createdAt: { gte: oneHourAgo }
+                    }
+                ]
+            },
+            orderBy: { createdAt: 'desc' }
+        });
+
+        if (latestSession) {
+            return NextResponse.json({
+                success: true,
+                payment: {
+                    id: latestSession.id,
+                    address: latestSession.address || null,
+                    amountExpected: Number(latestSession.amount),
+                    amountReceived: 0, // In NOWPayments flow, we rely on status updates
+                    currency: latestSession.currency,
+                    network: latestSession.network,
+                    status: latestSession.status,
+                    confirmations: 0,
+                }
+            });
+        }
+
+        // 2. Fallback to legacy CryptoPayment
         const latestPayment = await prisma.cryptoPayment.findFirst({
             where: {
                 userId,

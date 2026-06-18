@@ -9,6 +9,8 @@ const envSchema = z.object({
   NOWPAYMENTS_API_KEY: z.string().optional(),
   NOWPAYMENTS_IPN_SECRET: z.string().optional(),
   NOWPAYMENTS_MODE: z.enum(['sandbox', 'production']).default('sandbox'),
+  NOWPAYMENTS_IPN_CALLBACK_URL: z.string().url().optional(),
+  NEXT_PUBLIC_APP_URL: z.string().url().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

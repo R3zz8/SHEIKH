@@ -97,10 +97,17 @@ export default function DepositPage() {
       const data = await res.json();
       if (data.success && data.payment) {
         setPayment(data.payment);
-        await generateQRCode(data.payment.address);
-        if (data.payment.status === 'PENDING' || data.payment.status === 'DETECTED') {
-          setPolling(true);
-          pollingRef.current = true;
+        if (data.payment.address) {
+          await generateQRCode(data.payment.address);
+        }
+
+        const activeStatuses = ['PENDING', 'DETECTED', 'PARTIALLY_PAID', 'UNDERPAID', 'waiting', 'confirming', 'confirmed'];
+        if (activeStatuses.includes(data.payment.status) || data.payment.status.toLowerCase() === 'finished') {
+           // If it's finished but we just fetched it, it might need one last poll to trigger UI refresh or show success
+           if (data.payment.status !== 'CONFIRMED' && data.payment.status !== 'FAILED' && data.payment.status !== 'FINISHED') {
+             setPolling(true);
+             pollingRef.current = true;
+           }
         }
       }
     } catch (err) {
@@ -123,34 +130,25 @@ export default function DepositPage() {
 
     setLoading(true);
     try {
-      const res = await fetch('/api/crypto/create-payment', {
+      const res = await fetch('/api/deposit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ amount: Number(amount), currency, network }),
       });
 
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Failed to create payment');
+      if (!res.ok) throw new Error(data.error || 'Failed to initialize deposit');
 
-      const newPayment = {
-        id: data.paymentId,
-        address: data.address,
-        amountExpected: data.amount,
-        amountReceived: 0,
-        currency: data.currency,
-        network: data.network,
-        status: data.status as PaymentStatus,
-        confirmations: 0,
-      };
-
-      setPayment(newPayment);
-      await generateQRCode(data.address);
-      setPolling(true);
-      pollingRef.current = true;
-      toast.success('Deposit address generated!');
+      if (data.invoiceUrl) {
+        toast.success('Redirecting to secure payment page...');
+        setTimeout(() => {
+          window.location.href = data.invoiceUrl;
+        }, 1500);
+      } else {
+        throw new Error('Payment URL not received');
+      }
     } catch (err: any) {
       toast.error(err.message);
-    } finally {
       setLoading(false);
     }
   };
@@ -199,15 +197,16 @@ export default function DepositPage() {
           };
         });
 
-        if (updatedPayment.status === 'CONFIRMED') {
+        const s = updatedPayment.status.toUpperCase();
+        if (s === 'CONFIRMED' || s === 'FINISHED' || s === 'COMPLETED') {
           setPolling(false);
           pollingRef.current = false;
           toast.success('Deposit confirmed and credited to your balance!');
           if (refreshProfile) refreshProfile();
-        } else if (updatedPayment.status === 'FAILED') {
+        } else if (s === 'FAILED' || s === 'EXPIRED') {
           setPolling(false);
           pollingRef.current = false;
-          toast.error('Payment failed.');
+          toast.error(`Payment ${s.toLowerCase()}.`);
         }
       }
     } catch (err) {
@@ -228,26 +227,25 @@ export default function DepositPage() {
     toast.success('Copied to clipboard!');
   };
 
-  const getStatusIcon = (status: PaymentStatus) => {
-    switch (status) {
-      case 'PENDING': return <Clock className="w-5 h-5 text-amber-500 animate-pulse" />;
-      case 'DETECTED': return <Zap className="w-5 h-5 text-blue-500 animate-bounce" />;
-      case 'CONFIRMED': return <CheckCircle2 className="w-5 h-5 text-green-500" />;
-      case 'FAILED': return <AlertCircle className="w-5 h-5 text-red-500" />;
-      case 'UNDERPAID': return <AlertCircle className="w-5 h-5 text-orange-500" />;
-      default: return null;
-    }
+  const getStatusIcon = (status: string) => {
+    const s = status.toUpperCase();
+    if (s === 'PENDING' || s === 'WAITING') return <Clock className="w-5 h-5 text-amber-500 animate-pulse" />;
+    if (s === 'DETECTED' || s === 'CONFIRMING') return <Zap className="w-5 h-5 text-blue-500 animate-bounce" />;
+    if (s === 'CONFIRMED' || s === 'FINISHED' || s === 'COMPLETED') return <CheckCircle2 className="w-5 h-5 text-green-500" />;
+    if (s === 'FAILED' || s === 'EXPIRED') return <AlertCircle className="w-5 h-5 text-red-500" />;
+    if (s === 'UNDERPAID' || s === 'PARTIALLY_PAID') return <AlertCircle className="w-5 h-5 text-orange-500" />;
+    return <Clock className="w-5 h-5 text-amber-500" />;
   };
 
-  const getStatusText = (status: PaymentStatus) => {
-    switch (status) {
-      case 'PENDING': return 'Waiting for Deposit';
-      case 'DETECTED': return 'Transaction Detected';
-      case 'CONFIRMED': return 'Deposit Confirmed';
-      case 'FAILED': return 'Deposit Failed';
-      case 'UNDERPAID': return 'Underpaid';
-      default: return status;
-    }
+  const getStatusText = (status: string) => {
+    const s = status.toUpperCase();
+    if (s === 'PENDING' || s === 'WAITING') return 'Waiting for Deposit';
+    if (s === 'DETECTED' || s === 'CONFIRMING') return 'Confirming';
+    if (s === 'CONFIRMED' || s === 'FINISHED' || s === 'COMPLETED') return 'Deposit Confirmed';
+    if (s === 'FAILED') return 'Deposit Failed';
+    if (s === 'EXPIRED') return 'Expired';
+    if (s === 'UNDERPAID' || s === 'PARTIALLY_PAID') return 'Underpaid';
+    return status;
   };
 
   const resetPayment = () => {
@@ -380,7 +378,7 @@ export default function DepositPage() {
               </CardHeader>
               <CardContent className="text-sm text-muted-foreground space-y-3">
                 <p>• Unique deposit address for every transaction.</p>
-                <p>• Funds are automatically credited after 20 confirmations.</p>
+                <p>• Funds are automatically credited after network confirmation.</p>
                 <p>• Real-time tracking of your transaction status.</p>
               </CardContent>
             </Card>
@@ -412,18 +410,20 @@ export default function DepositPage() {
           <CardHeader className="text-center pb-2">
             <div className="flex justify-center mb-4">
               <div className={`p-4 rounded-full transition-colors duration-500 ${
-                payment.status === 'CONFIRMED' ? 'bg-green-100' :
-                payment.status === 'DETECTED' ? 'bg-blue-100' : 'bg-amber-100'
+                ['CONFIRMED', 'FINISHED', 'COMPLETED'].includes(payment.status.toUpperCase()) ? 'bg-green-100' :
+                ['DETECTED', 'CONFIRMING'].includes(payment.status.toUpperCase()) ? 'bg-blue-100' :
+                ['FAILED', 'EXPIRED'].includes(payment.status.toUpperCase()) ? 'bg-red-100' : 'bg-amber-100'
               }`}>
                 {getStatusIcon(payment.status)}
               </div>
             </div>
             <CardTitle className="text-2xl">{getStatusText(payment.status)}</CardTitle>
             <CardDescription>
-              {payment.status === 'PENDING' ? 'Please send the exact amount to the address below' :
-               payment.status === 'DETECTED' ? 'Your transaction is being confirmed by the network' :
-               payment.status === 'UNDERPAID' ? 'The amount received is less than the expected amount.' :
-               'Transaction complete'}
+              {['PENDING', 'WAITING'].includes(payment.status.toUpperCase()) ? 'Please send the exact amount to the address below' :
+               ['DETECTED', 'CONFIRMING'].includes(payment.status.toUpperCase()) ? 'Your transaction is being confirmed by the network' :
+               ['UNDERPAID', 'PARTIALLY_PAID'].includes(payment.status.toUpperCase()) ? 'The amount received is less than the expected amount.' :
+               ['CONFIRMED', 'FINISHED', 'COMPLETED'].includes(payment.status.toUpperCase()) ? 'Transaction complete' :
+               'Transaction status updated'}
             </CardDescription>
           </CardHeader>
 
@@ -467,14 +467,14 @@ export default function DepositPage() {
             </div>
 
             {/* Confirmation Progress */}
-            {(payment.status === 'DETECTED' || payment.status === 'UNDERPAID' || (payment.status === 'PENDING' && payment.confirmations > 0)) && (
+            {(['DETECTED', 'CONFIRMING', 'UNDERPAID', 'PARTIALLY_PAID'].includes(payment.status.toUpperCase()) || (['PENDING', 'WAITING'].includes(payment.status.toUpperCase()) && (payment.confirmations || 0) > 0)) && (
               <div className="space-y-3 px-6 animate-in fade-in slide-in-from-bottom-2">
                 <div className="flex justify-between text-sm font-medium">
                   <span>Network Confirmations</span>
-                  <span>{payment.confirmations} / 20</span>
+                  <span>{payment.confirmations || 0} / 2</span>
                 </div>
-                <Progress value={(payment.confirmations / 20) * 100} className="h-2" />
-                {payment.status === 'UNDERPAID' ? (
+                <Progress value={((payment.confirmations || 0) / 2) * 100} className="h-2" />
+                {['UNDERPAID', 'PARTIALLY_PAID'].includes(payment.status.toUpperCase()) ? (
                   <div className="bg-orange-50 p-3 rounded-lg flex gap-2 items-start">
                     <AlertCircle className="w-5 h-5 text-orange-500 shrink-0 mt-0.5" />
                     <p className="text-xs text-orange-800">
