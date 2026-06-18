@@ -133,6 +133,44 @@ export async function POST(req: NextRequest) {
                     data: { status: 'COMPLETED' }
                 });
 
+                // 7. Handle Affiliate Commission (10%)
+                const user = await tx.user.findUnique({
+                    where: { id: session.userId },
+                    select: { referredById: true }
+                });
+
+                if (user?.referredById) {
+                    const commission = receivedAmount * 0.1;
+                    const commissionRef = `comm_np_${payment_id}`;
+
+                    await tx.affiliateCommission.create({
+                        data: {
+                            affiliateId: user.referredById,
+                            referredUserId: session.userId,
+                            amount: commission,
+                        },
+                    });
+
+                    // Update legacy affiliateEarning field
+                    await tx.user.update({
+                        where: { id: user.referredById },
+                        data: {
+                            affiliateEarning: { increment: commission },
+                        },
+                    });
+
+                    // Credit authoritative balance for affiliate
+                    await BalanceService.credit(
+                        user.referredById,
+                        commission,
+                        'COMMISSION',
+                        commissionRef,
+                        `Affiliate commission from user deposit: ${session.userId} (Payment: ${payment_id})`,
+                        body,
+                        tx
+                    );
+                }
+
                 // Finalize Webhook status
                 await tx.webhookEvent.update({
                     where: { externalId: payment_id.toString() },

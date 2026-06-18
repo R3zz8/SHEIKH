@@ -13,6 +13,33 @@ export async function GET(
         }
 
         const { id } = await params;
+
+        // 1. Try to find NOWPayments session
+        const session = await prisma.cryptoPaymentSession.findUnique({
+            where: { id }
+        });
+
+        if (session) {
+            if (session.userId !== userId) {
+                return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+            }
+
+            return NextResponse.json({
+                success: true,
+                payment: {
+                    id: session.id,
+                    status: session.status,
+                    amountExpected: Number(session.amount),
+                    amountReceived: 0,
+                    currency: session.currency,
+                    network: session.network,
+                    confirmations: session.status === 'confirming' ? 1 : (['finished', 'confirmed', 'COMPLETED'].includes(session.status) ? 2 : 0),
+                    address: session.address || null
+                }
+            });
+        }
+
+        // 2. Fallback to legacy CryptoPayment
         const payment = await prisma.cryptoPayment.findUnique({
             where: { id },
             include: {
