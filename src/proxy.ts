@@ -77,6 +77,20 @@ function addSecurityHeaders(response: NextResponse): NextResponse {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // FAST PATH: Skip middleware for static assets and _next internals
+  if (
+    pathname.startsWith('/_next') ||
+    pathname.startsWith('/assets/') ||
+    pathname.startsWith('/icons/') ||
+    pathname.startsWith('/images/') ||
+    pathname.startsWith('/favicon.ico') ||
+    pathname.startsWith('/site.webmanifest') ||
+    pathname.includes('.')
+  ) {
+    return NextResponse.next();
+  }
+
   const ip = request.headers.get('x-forwarded-for') || 'unknown';
   const isApiRoute = pathname.startsWith('/api');
 
@@ -353,6 +367,7 @@ export const config = {
     '/privacy',
     '/article/:path*',
     '/checkout',
+    '/investments',
     '/ar/:path*',
   ],
 };
