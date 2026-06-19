@@ -55,8 +55,9 @@ test('Engineering Validation: Mobile Hero', async ({ page }) => {
       return new Promise(resolve => {
         const observer = new PerformanceObserver((list) => {
           for (const entry of list.getEntries()) {
-            if (!entry.hadRecentInput) {
-              score += entry.value;
+            const layoutShiftEntry = entry as any;
+            if (!layoutShiftEntry.hadRecentInput) {
+              score += layoutShiftEntry.value;
             }
           }
         });

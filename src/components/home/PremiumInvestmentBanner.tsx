@@ -111,11 +111,11 @@ const PremiumInvestmentBanner = () => {
             viewport={{ once: true }}
             className="flex-1 group"
           >
-            <TiltCard className="h-full p-3 md:p-8 rounded-[24px] md:rounded-[32px] bg-[#090909] border border-white/10 backdrop-blur-[24px] flex flex-col justify-between overflow-hidden relative">
+            <TiltCard className="h-full p-4 min-[375px]:p-5 md:p-8 rounded-[24px] md:rounded-[32px] bg-[#090909] border border-white/10 backdrop-blur-[24px] flex flex-col justify-between overflow-hidden relative">
               <div className="absolute -top-12 -right-12 w-32 h-32 bg-[#FF7A00]/10 blur-3xl rounded-full" />
 
               <div className="relative z-10">
-                <div className="w-8 h-8 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-3 md:mb-6 group-hover:scale-110 transition-transform duration-500">
+                <div className="w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 md:w-12 md:h-12 rounded-lg min-[375px]:rounded-xl md:rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-3 md:mb-6 group-hover:scale-110 transition-transform duration-500">
                   <Cpu className="w-4 h-4 md:w-6 md:h-6 text-[#FF7A00]" />
                   <div className="absolute inset-0 bg-[#FF7A00]/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
@@ -139,11 +139,11 @@ const PremiumInvestmentBanner = () => {
             transition={{ delay: 0.1 }}
             className="flex-1 group"
           >
-            <TiltCard className="h-full p-3 md:p-8 rounded-[24px] md:rounded-[32px] bg-[#090909] border border-white/10 backdrop-blur-[24px] flex flex-col justify-between overflow-hidden relative">
+            <TiltCard className="h-full p-4 min-[375px]:p-5 md:p-8 rounded-[24px] md:rounded-[32px] bg-[#090909] border border-white/10 backdrop-blur-[24px] flex flex-col justify-between overflow-hidden relative">
               <div className="absolute -bottom-12 -right-12 w-32 h-32 bg-[#22C55E]/5 blur-3xl rounded-full" />
 
               <div className="relative z-10">
-                <div className="w-8 h-8 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-3 md:mb-6 group-hover:scale-110 transition-transform duration-500">
+                <div className="w-8 h-8 min-[375px]:w-9 min-[375px]:h-9 md:w-12 md:h-12 rounded-lg min-[375px]:rounded-xl md:rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-3 md:mb-6 group-hover:scale-110 transition-transform duration-500">
                   <ShieldCheck className="w-4 h-4 md:w-6 md:h-6 text-[#22C55E]" />
                   <div className="absolute inset-0 bg-[#22C55E]/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>

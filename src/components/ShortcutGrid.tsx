@@ -45,10 +45,10 @@ export default function ShortcutGrid() {
               {/* Subtle Internal Glow */}
               <div className="absolute inset-0 bg-[#ff060a]/0 group-hover:bg-[#ff060a]/5 transition-colors duration-700" />
 
-              <div className="relative z-10 mb-4 p-3 rounded-2xl bg-white/[0.03] border border-white/[0.05] group-hover:border-[#ff060a]/20 group-hover:scale-110 transition-all duration-500">
-                <item.icon className="w-6 h-6 text-gray-500 group-hover:text-[#ff060a] transition-colors duration-500 drop-shadow-[0_0_10px_rgba(255,6,10,0)] group-hover:drop-shadow-[0_0_12px_rgba(255,6,10,0.4)]" />
+              <div className="relative z-10 mb-3 md:mb-4 p-2.5 md:p-3 rounded-2xl bg-white/[0.03] border border-white/[0.05] group-hover:border-[#ff060a]/20 group-hover:scale-110 transition-all duration-500">
+                <item.icon className="w-5 h-5 md:w-6 md:h-6 text-gray-500 group-hover:text-[#ff060a] transition-colors duration-500 drop-shadow-[0_0_10px_rgba(255,6,10,0)] group-hover:drop-shadow-[0_0_12px_rgba(255,6,10,0.4)]" />
               </div>
-              <span className="relative z-10 text-[9px] font-black uppercase tracking-[0.3em] text-gray-500 group-hover:text-white transition-all duration-500 text-center">
+              <span className="relative z-10 text-[8px] min-[375px]:text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] text-gray-500 group-hover:text-white transition-all duration-500 text-center">
                 {item.label}
               </span>
 
