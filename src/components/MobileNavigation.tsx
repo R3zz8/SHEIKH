@@ -46,49 +46,83 @@ export default function MobileNavigation() {
         {/* Luxury Glassmorphism Container */}
         <div
           className={
-            'relative w-full rounded-2xl bg-black/60 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden'
+            'relative w-full rounded-[32px] nav-glass-container overflow-hidden gpu-accelerated'
           }
           aria-label="Primary navigation"
           role="navigation"
         >
           {/* Subtle top glow */}
-          <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#ff060a]/50 to-transparent" />
+          <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#FF9D00]/30 to-transparent" />
 
           {/* Grid for items */}
           <div className="grid grid-cols-5 items-center px-2 py-3">
             {/* Home */}
             <NavLink href="/" label="Home" active={isActive('home')}>
-              <Home className={iconClass(isActive('home'))} />
+              <Home className={iconClass(isActive('home'))} strokeWidth={1.8} />
             </NavLink>
 
             {/* Categories */}
             <NavLink href="/categories" label="Market" active={isActive('categories')}>
-              <Grid className={iconClass(isActive('categories'))} />
+              <Grid className={iconClass(isActive('categories'))} strokeWidth={1.8} />
             </NavLink>
 
             {/* Center Action: Investing */}
-            <div className="flex flex-col items-center justify-center -mt-8">
-              <Link href="/investments" aria-label="Investing" className="group">
-                <motion.div
-                  whileTap={{ scale: 0.9 }}
-                  className={cx(
-                    'w-16 h-16 rounded-2xl flex items-center justify-center transition-all duration-300',
-                    'bg-[#ff060a] shadow-[0_0_30px_rgba(255,6,10,0.4)] border border-white/20'
-                  )}
-                >
-                  <CircleDollarSign className="w-8 h-8 text-white" />
-                </motion.div>
+            <div className="flex flex-col items-center justify-center -mt-10 relative">
+              <Link href="/investments" aria-label="Investing" className="group relative z-10">
+                <div className="animate-vault-float gpu-accelerated">
+                  <div className="animate-vault-heartbeat">
+                    <motion.div
+                      whileTap={{ scale: 0.95 }}
+                      className="relative w-16 h-16 flex items-center justify-center"
+                    >
+                      {/* Layer 1: Outer Glow */}
+                      <div className="absolute inset-0 rounded-full bg-[#FF9D00]/20 blur-xl animate-vault-glow-pulse" />
+
+                      {/* Layer 2: Metallic Coin */}
+                      <div className="absolute inset-0 rounded-full vault-metallic-gradient overflow-hidden">
+                        {/* Dynamic Specular Highlight */}
+                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent w-[200%] -left-1/2 animate-specular pointer-events-none" />
+
+                        {/* Realistic Lighting Reflections */}
+                        <div className="absolute top-0 left-0 right-0 h-1/2 bg-white/30 blur-md rounded-full -translate-y-1/2" />
+                        <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-black/30 blur-md rounded-full translate-y-1/2" />
+                      </div>
+
+                      {/* Layer 3: Premium Glass Surface */}
+                      <div className="absolute inset-0 rounded-full vault-glass-surface flex items-center justify-center">
+                        {/* Layer 4: Dollar Symbol */}
+                        <div className="relative z-10 flex items-center justify-center">
+                          <span className="text-2xl font-bold text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.9)] [text-shadow:0_1px_3px_rgba(0,0,0,0.6)]">$</span>
+                        </div>
+                      </div>
+
+                  {/* Top Status Orb */}
+                  <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_10px_#34D399] animate-orb-breath z-20" />
+
+                      {/* Tap Interaction: Light Ring Ripple */}
+                      <motion.div
+                        initial={{ scale: 0, opacity: 0 }}
+                        whileTap={{
+                          scale: [1, 2],
+                          opacity: [0.5, 0],
+                          transition: { duration: 0.6, ease: "easeOut" }
+                        }}
+                        className="absolute inset-0 rounded-full border-2 border-[#FF9D00]/50 z-0"
+                      />
+                    </motion.div>
+                  </div>
+                </div>
               </Link>
             </div>
 
             {/* Favorites */}
             <NavLink href="/wishlist" label="Watchlist" active={isActive('favorites')}>
-              <Heart className={iconClass(isActive('favorites'))} />
+              <Heart className={iconClass(isActive('favorites'))} strokeWidth={1.8} />
             </NavLink>
 
             {/* Profile */}
             <NavLink href="/register" label="Vault" active={isActive('profile')}>
-              <User className={iconClass(isActive('profile'))} />
+              <User className={iconClass(isActive('profile'))} strokeWidth={1.8} />
             </NavLink>
           </div>
         </div>
@@ -102,20 +136,14 @@ export default function MobileNavigation() {
               transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
               className={cx(
                 'w-12 h-12 rounded-2xl flex items-center justify-center',
-                'bg-black/60 backdrop-blur-xl border border-[#ff060a]/30 shadow-lg'
+                'bg-black/40 backdrop-blur-xl border border-[#FF7A00]/30 shadow-lg'
               )}
             >
-              <Zap className="w-5 h-5 text-[#ff060a] fill-[#ff060a]/20" />
+              <Zap className="w-5 h-5 text-[#FF7A00] fill-[#FF7A00]/20" />
             </motion.div>
           </Link>
         </div>
       </div>
-
-      <style jsx global>{`
-        .safe-area-bottom {
-          padding-bottom: env(safe-area-inset-bottom, 24px);
-        }
-      `}</style>
     </div>
   );
 }
@@ -136,25 +164,34 @@ function NavLink({
       href={href}
       aria-label={label}
       className={cx(
-        'relative flex flex-col items-center justify-center h-12',
-        'transition-all duration-300'
+        'relative flex flex-col items-center justify-center h-14 pt-1',
+        'transition-all duration-500 cubic-bezier(0.4, 0, 0.2, 1)'
       )}
     >
       <div className={cx(
-        'transition-all duration-300',
-        active ? 'transform -translate-y-1' : ''
+        'transition-all duration-500 cubic-bezier(0.4, 0, 0.2, 1)',
+        active ? 'transform -translate-y-1.5 scale-110' : 'opacity-70'
       )}>
         {children}
       </div>
       {active && (
-        <motion.div
-          layoutId="activeNav"
-          className="absolute -bottom-1 w-1 h-1 rounded-full bg-[#ff060a] shadow-[0_0_10px_#ff060a]"
-        />
+        <div className="absolute bottom-1 inset-x-0 flex flex-col items-center">
+          {/* Animated Beam */}
+          <div className="relative w-8 h-[1.5px] overflow-hidden rounded-full bg-white/10">
+            <motion.div
+              className="absolute inset-0 bg-gradient-to-r from-transparent via-[#FF9D00] to-transparent animate-beam-sweep"
+            />
+          </div>
+          {/* Soft Glow */}
+          <motion.div
+            layoutId="activeNav"
+            className="w-1 h-1 rounded-full bg-[#FF7A00] shadow-[0_0_15px_#FF7A00] mt-0.5"
+          />
+        </div>
       )}
       <span className={cx(
-        'text-[10px] font-bold tracking-widest uppercase mt-1 transition-colors duration-300',
-        active ? 'text-[#ff060a]' : 'text-gray-500'
+        'text-[9px] font-bold tracking-[0.15em] uppercase mt-1.5 transition-all duration-500',
+        active ? 'text-[#FF7A00] brightness-125 translate-y-0.5' : 'text-gray-500/60'
       )}>
         {label}
       </span>
@@ -164,7 +201,7 @@ function NavLink({
 
 function iconClass(active?: boolean) {
   return cx(
-    'w-5 h-5 transition-all duration-300',
-    active ? 'text-[#ff060a] drop-shadow-[0_0_8px_rgba(255,6,10,0.5)]' : 'text-gray-400'
+    'w-[22px] h-[22px] transition-all duration-500 cubic-bezier(0.4, 0, 0.2, 1)',
+    active ? 'text-[#FF7A00] drop-shadow-[0_0_12px_rgba(255,122,0,0.4)] brightness-125' : 'text-gray-400'
   );
 }

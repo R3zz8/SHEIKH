@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import ClientHeader from '@/components/ClientHeader';
 import Footer from '@/components/footer/footer';
-import MobileFooter from '@/components/MobileFooter';
+import MobileNavigation from '@/components/MobileNavigation';
 import { Toaster } from '@/components/ui';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import ReactQueryProvider from '@/providers/ReactQuery';
@@ -98,7 +98,7 @@ export default function RootLayout({
                     {children}
                   </main>
                   <Footer />
-                  <MobileFooter />
+                  <MobileNavigation />
                 </div>
                 <Toaster />
                 <ShoppingChatbot />
