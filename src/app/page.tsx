@@ -10,6 +10,7 @@ import {
   CarouselMobile,
 } from '@/components/DynamicClientComponents';
 import BMWCarousel from '@/components/BMWCarousel';
+import PremiumInvestmentBanner from '@/components/home/PremiumInvestmentBanner';
 import TronHeroClient from '@/components/hero/TronHeroClient';
 import GlobalSearch from '@/components/search/GlobalSearch';
 import ShortcutGrid from '@/components/ShortcutGrid';
@@ -123,6 +124,9 @@ export default function Home() {
 
         {/* 5. Market Assets Section */}
         <Categories />
+
+        {/* 6. Premium Investment Banner */}
+        <PremiumInvestmentBanner />
 
         {/* Features Section */}
         <section className="container mx-auto px-6 py-24 md:py-32 relative">
