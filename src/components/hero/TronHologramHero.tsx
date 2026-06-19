@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense, memo, useMemo } from 'react';
+import React, { Suspense, memo } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, PerspectiveCamera, Environment } from '@react-three/drei';
@@ -14,15 +14,33 @@ import SceneLights from './SceneLights';
 
 const Scene = () => {
   const prefersReducedMotion = useReducedMotion();
+  const isMobileRef = React.useRef(false);
+
+  React.useEffect(() => {
+    const checkMobile = () => {
+      isMobileRef.current = window.innerWidth < 768;
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  const vec = React.useMemo(() => new THREE.Vector3(), []);
 
   useFrame((state) => {
     if (prefersReducedMotion) return;
     const t = state.clock.getElapsedTime();
+
+    // Check for mobile to adjust camera distance (scaling effect)
+    // Desktop: 8, Mobile: 12 (~33% reduction in perceived size for better whitespace)
+    const targetZ = isMobileRef.current ? 12 : 8;
+
     // Ultra-smooth cinematic drift
     const targetX = Math.sin(t * 0.15) * 0.8;
     const targetY = 1 + Math.cos(t * 0.1) * 0.4;
 
-    state.camera.position.lerp(new THREE.Vector3(targetX, targetY, 8), 0.02);
+    vec.set(targetX, targetY, targetZ);
+    state.camera.position.lerp(vec, 0.02);
     state.camera.lookAt(0, 0, 0);
   });
 
@@ -80,39 +98,39 @@ export const TronHologramHero = memo(() => {
       </div>
 
       {/* Main Content Overlay */}
-      <div className="container mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-12 items-center pointer-events-none py-12 md:py-0">
+      <div className="container mx-auto px-4 md:px-6 relative z-10 grid max-md:grid-cols-[1fr_100px] lg:grid-cols-2 gap-4 md:gap-12 items-center pointer-events-none py-12 md:py-0">
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, delay: 0.2 }}
-          className="text-left order-2 lg:order-1"
+          className="text-left order-2 lg:order-1 max-md:order-1"
         >
-          <div className="inline-block px-3 py-1 rounded-full border border-[#ff4500]/30 bg-[#ff4500]/10 text-[#ff4500] text-xs font-bold tracking-widest uppercase mb-6">
+          <div className="inline-block px-3 py-1 rounded-full border border-[#ff4500]/30 bg-[#ff4500]/10 text-[#ff4500] text-[10px] md:text-xs font-bold tracking-widest uppercase mb-4 md:mb-6">
             TRON Ecosystem
           </div>
-          <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black text-white leading-[0.9] mb-6">
+          <h1 className="text-[16px] min-[375px]:text-[19px] min-[430px]:text-[24px] sm:text-5xl md:text-7xl lg:text-8xl font-black text-white leading-[1.1] md:leading-[0.9] mb-4 md:mb-6 max-md:tracking-tight">
             FUTURE OF <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff060a] to-[#ff6a00]">
               DECENTRALIZED
-            </span> <br />
+            </span>{' '}
             FINANCE
           </h1>
-          <p className="text-gray-400 text-base md:text-lg lg:text-xl max-w-xl mb-10 leading-relaxed">
+          <p className="text-gray-400 text-base md:text-lg lg:text-xl max-w-xl mb-6 md:mb-10 leading-relaxed max-md:hidden">
             Experience the next generation of Web3 technology with the TRON (TRX)
             holographic platform. Secure, scalable, and built for the future.
           </p>
-          <div className="flex flex-wrap gap-4 pointer-events-auto">
-            <button className="group relative px-6 md:px-8 py-3 md:py-4 bg-[#ff060a] text-white font-bold rounded-sm overflow-hidden transition-all duration-300 transform hover:scale-105 shadow-[0_0_30px_rgba(255,6,10,0.6)]">
+          <div className="flex flex-wrap gap-3 md:gap-4 pointer-events-auto">
+            <button className="group relative px-4 md:px-8 py-2 md:py-4 bg-[#ff060a] text-white text-xs md:text-base font-bold rounded-sm overflow-hidden transition-all duration-300 transform hover:scale-105 shadow-[0_0_30px_rgba(255,6,10,0.6)]">
               <div className="absolute inset-0 bg-white/20 translate-y-full transition-transform duration-300 group-hover:translate-y-0" />
               <span className="relative">GET STARTED</span>
             </button>
-            <button className="px-6 md:px-8 py-3 md:py-4 border border-white/10 text-white font-bold rounded-sm hover:bg-white/5 hover:border-white/30 transition-all duration-300">
+            <button className="px-4 md:px-8 py-2 md:py-4 border border-white/10 text-white text-xs md:text-base font-bold rounded-sm hover:bg-white/5 hover:border-white/30 transition-all duration-300">
               LEARN MORE
             </button>
           </div>
         </motion.div>
 
-      <div className="relative h-[450px] sm:h-[500px] md:h-[600px] w-full pointer-events-auto order-1 lg:order-2 -mt-12 lg:mt-0">
+        <div className="relative h-[250px] sm:h-[500px] md:h-[600px] w-full max-md:w-[100px] pointer-events-auto order-1 lg:order-2 max-md:order-2 -mt-2 md:-mt-12 lg:mt-0">
           <Canvas
             shadows
             dpr={[1, 2]}
@@ -122,7 +140,7 @@ export const TronHologramHero = memo(() => {
               alpha: true,
             }}
           >
-          <PerspectiveCamera makeDefault position={[0, 0, 8]} fov={45} />
+            <PerspectiveCamera makeDefault position={[0, 0, 8]} fov={45} />
             <Scene />
           </Canvas>
         </div>
