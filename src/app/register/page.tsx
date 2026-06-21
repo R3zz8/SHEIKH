@@ -10,6 +10,7 @@ import PasswordField from '@/components/auth/PasswordField';
 import PasswordStrength from '@/components/auth/PasswordStrength';
 import SocialAuthButtons from '@/components/auth/SocialAuthButtons';
 import AnimatedBackground from '@/components/auth/AnimatedBackground';
+import BackToHome from '@/components/auth/BackToHome';
 import { toast } from 'sonner';
 
 function validateEmail(email: string) {
@@ -92,11 +93,12 @@ export default function RegisterPage() {
 
   return (
     <AnimatedBackground>
+      <BackToHome />
       <AuthCard
         title="Create Your Crypto Vault"
         subtitle="Secure your future with institutional-grade protection."
         footer={(
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="text-center text-sm">
               <span className="text-white/40">Already have an account? </span>
               <Link href="/login" className="font-semibold text-[#ff060a] transition-colors hover:text-[#ff060a]/80">
@@ -113,7 +115,7 @@ export default function RegisterPage() {
           </div>
         )}
       >
-        <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-6" aria-label="Register form">
+        <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4" aria-label="Register form">
           <InputField
             label="Full Name"
             type="text"
@@ -135,7 +137,7 @@ export default function RegisterPage() {
             required
           />
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <PasswordField
               label="Password"
               placeholder="••••••••"

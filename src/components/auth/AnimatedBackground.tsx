@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import React, { useMemo } from "react";
 
 interface AnimatedBackgroundProps {
@@ -8,138 +8,144 @@ interface AnimatedBackgroundProps {
 }
 
 export default function AnimatedBackground({ children }: AnimatedBackgroundProps) {
-  // Memoize random positions for nodes to prevent re-renders
-  const nodes = useMemo(() => {
-    return Array.from({ length: 20 }).map((_, i) => ({
+  const shouldReduceMotion = useReducedMotion();
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Create atoms/particles with depth levels
+  const atoms = useMemo(() => {
+    return Array.from({ length: 40 }).map((_, i) => ({
       id: i,
       x: Math.random() * 100,
       y: Math.random() * 100,
-      size: Math.random() * 2 + 1,
-      duration: Math.random() * 20 + 20,
+      size: Math.random() * 3 + 1,
+      duration: Math.random() * 30 + 30,
+      delay: Math.random() * -60,
+      opacity: Math.random() * 0.5 + 0.2,
+      depth: Math.floor(Math.random() * 3), // 0: back, 1: mid, 2: front
     }));
   }, []);
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#050505]">
-      {/* Layer 1: Ultra-dark luxury gradient */}
+      {/* Base Layer: Premium Graphite Background with Radial Gradient */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,#0f0f0f_0%,#050505_100%)]" />
 
-      {/* Layer 2: Very soft red mesh lighting */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      {/* Layer 1: Subtle Mesh Lighting (Red/Orange) */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-40">
         <motion.div
-          animate={{
-            opacity: [0.1, 0.15, 0.1],
-            scale: [1, 1.1, 1],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute -top-[20%] -left-[10%] h-[70%] w-[70%] rounded-full bg-[#ff060a]/10 blur-[120px]"
-        />
-        <motion.div
-          animate={{
-            opacity: [0.05, 0.1, 0.05],
+          animate={shouldReduceMotion ? {} : {
+            opacity: [0.1, 0.2, 0.1],
             scale: [1, 1.2, 1],
           }}
           transition={{
             duration: 15,
             repeat: Infinity,
             ease: "easeInOut",
-            delay: 2,
           }}
-          className="absolute -bottom-[10%] -right-[5%] h-[60%] w-[60%] rounded-full bg-[#ff060a]/5 blur-[100px]"
+          className="absolute -top-[10%] -left-[10%] h-[80%] w-[80%] rounded-full bg-[#ff060a]/10 blur-[120px]"
+        />
+        <motion.div
+          animate={shouldReduceMotion ? {} : {
+            opacity: [0.05, 0.15, 0.05],
+            scale: [1, 1.3, 1],
+          }}
+          transition={{
+            duration: 20,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 5,
+          }}
+          className="absolute -bottom-[20%] -right-[10%] h-[70%] w-[70%] rounded-full bg-[#ff7a00]/5 blur-[100px]"
         />
       </div>
 
-      {/* Layer 3: Subtle blockchain-inspired node network */}
-      <svg className="absolute inset-0 h-full w-full opacity-[0.15] pointer-events-none" aria-hidden="true">
-        {nodes.map((node) => (
-          <motion.circle
-            key={node.id}
-            cx={`${node.x}%`}
-            cy={`${node.y}%`}
-            r={node.size}
-            fill="#ff060a"
-            animate={{
-              opacity: [0.2, 0.5, 0.2],
-              y: [0, -20, 0],
+      {/* Layer 2: TRON Energy Field (Grid Lines) */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.03]">
+        <div className="absolute inset-0" style={{
+          backgroundImage: `linear-gradient(to right, #ff060a 1px, transparent 1px), linear-gradient(to bottom, #ff060a 1px, transparent 1px)`,
+          backgroundSize: '80px 80px'
+        }} />
+      </div>
+
+      {/* Layer 3: Floating Energy Atoms / Particles */}
+      <div className="absolute inset-0 pointer-events-none">
+        {mounted && atoms.map((atom) => (
+          <motion.div
+            key={atom.id}
+            initial={{ x: `${atom.x}%`, y: `${atom.y}%`, opacity: 0 }}
+            animate={shouldReduceMotion ? { opacity: atom.opacity } : {
+              opacity: [0, atom.opacity, 0],
+              y: [`${atom.y}%`, `${atom.y - 15}%`],
             }}
             transition={{
-              duration: node.duration,
+              duration: atom.duration,
               repeat: Infinity,
               ease: "linear",
+              delay: atom.delay,
+            }}
+            style={{
+              position: 'absolute',
+              width: atom.size,
+              height: atom.size,
+              borderRadius: '50%',
+              backgroundColor: atom.depth === 2 ? '#ff7a00' : '#ff060a',
+              boxShadow: `0 0 ${atom.size * 4}px ${atom.depth === 2 ? '#ff7a00' : '#ff060a'}`,
+              filter: `blur(${atom.depth * 0.5}px)`,
+              zIndex: atom.depth,
             }}
           />
         ))}
-        {nodes.slice(0, 10).map((node, i) => {
-          const nextNode = nodes[(i + 1) % nodes.length];
+      </div>
+
+      {/* Layer 4: Particle Connections (Blockchain Nodes) */}
+      <svg className="absolute inset-0 h-full w-full opacity-[0.1] pointer-events-none" aria-hidden="true">
+        {mounted && atoms.slice(0, 15).map((atom, i) => {
+          const nextAtom = atoms[(i + 1) % atoms.length];
+          if (!nextAtom) return null;
           return (
             <motion.line
-              key={`line-${node.id}`}
-              x1={`${node.x}%`}
-              y1={`${node.y}%`}
-              x2={`${nextNode.x}%`}
-              y2={`${nextNode.y}%`}
+              key={`line-${atom.id}`}
+              x1={`${atom.x}%`}
+              y1={`${atom.y}%`}
+              x2={`${nextAtom.x}%`}
+              y2={`${nextAtom.y}%`}
               stroke="#ff060a"
               strokeWidth="0.5"
-              animate={{
-                opacity: [0.05, 0.15, 0.05],
+              animate={shouldReduceMotion ? { opacity: 0.2 } : {
+                opacity: [0.05, 0.2, 0.05],
+                pathLength: [0, 1, 0],
               }}
               transition={{
-                duration: 8,
+                duration: 10,
                 repeat: Infinity,
                 ease: "easeInOut",
-                delay: i * 0.5,
+                delay: i * 0.8,
               }}
             />
           );
         })}
       </svg>
 
-      {/* Layer 4: Blurred TRON-inspired reactor halo */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <motion.div
-          animate={{
-            opacity: [0.3, 0.5, 0.3],
-            scale: [1, 1.05, 1],
-            rotate: [0, 360],
-          }}
-          transition={{
-            opacity: { duration: 5, repeat: Infinity, ease: "easeInOut" },
-            scale: { duration: 8, repeat: Infinity, ease: "easeInOut" },
-            rotate: { duration: 60, repeat: Infinity, ease: "linear" },
-          }}
-          className="h-[500px] w-[500px] rounded-full bg-[conic-gradient(from_0deg,#ff060a_0%,transparent_25%,transparent_50%,#ff060a_75%,transparent_100%)] opacity-30 blur-[80px]"
-        />
+      {/* Layer 5: Volumetric Glow / Soft Bloom */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505] opacity-60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#050505] via-transparent to-[#050505] opacity-60" />
       </div>
 
-      {/* Layer 5: Subtle moving light sweep */}
-      <motion.div
-        animate={{
-          x: ["-100%", "200%"],
-        }}
-        transition={{
-          duration: 10,
-          repeat: Infinity,
-          ease: "linear",
-          repeatDelay: 2,
-        }}
-        className="absolute inset-0 z-0 bg-gradient-to-r from-transparent via-[#ff060a]/5 to-transparent skew-x-12 opacity-30 pointer-events-none"
-      />
-
-      {/* Layer 6: Very light premium noise texture */}
-      <div
-        className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-        }}
-      />
-
-      {/* Content container */}
+      {/* Content Container */}
       <div className="relative z-10 flex min-h-screen items-center justify-center p-4">
-        {children}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+          className="w-full flex justify-center pt-24 pb-12 lg:py-0"
+        >
+          {children}
+        </motion.div>
       </div>
     </div>
   );

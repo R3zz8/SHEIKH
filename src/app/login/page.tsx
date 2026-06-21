@@ -9,6 +9,7 @@ import InputField from '@/components/auth/InputField';
 import PasswordField from '@/components/auth/PasswordField';
 import SocialAuthButtons from '@/components/auth/SocialAuthButtons';
 import AnimatedBackground from '@/components/auth/AnimatedBackground';
+import BackToHome from '@/components/auth/BackToHome';
 import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -79,12 +80,13 @@ export default function LoginPage() {
 
   return (
     <AnimatedBackground>
+      <BackToHome />
       <AuthCard
         title="Welcome Back"
         subtitle="Secure Access to Your Digital Vault"
         footer={(
-          <div className="space-y-6">
-            <div className="flex flex-col gap-4 text-center text-sm">
+          <div className="space-y-4">
+            <div className="flex flex-col gap-3 text-center text-sm">
               <div className="text-white/40">
                 Don't have an account?{' '}
                 <Link href="/register" className="font-semibold text-[#ff060a] transition-colors hover:text-[#ff060a]/80">
@@ -105,7 +107,7 @@ export default function LoginPage() {
           </div>
         )}
       >
-        <form onSubmit={handleSubmit} className="space-y-6" aria-label="Login form">
+        <form onSubmit={handleSubmit} className="space-y-4" aria-label="Login form">
           <InputField
             label="Email Address"
             type="email"
