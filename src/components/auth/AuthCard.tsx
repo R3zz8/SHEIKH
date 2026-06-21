@@ -45,13 +45,13 @@ export default function AuthCard({
       </div>
 
       {/* Main Glassmorphism Panel */}
-      <div className="relative overflow-hidden rounded-[32px] border border-white/10 bg-[#0A0A0A]/80 p-8 shadow-2xl backdrop-blur-2xl sm:p-10">
+      <div className="relative overflow-hidden rounded-[32px] border border-white/10 bg-[#0A0A0A]/80 p-6 shadow-2xl backdrop-blur-2xl sm:p-8">
         {/* Subtle inner highlight */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.05] to-transparent" />
 
         {/* Brand Logo/Title */}
         {showBrand && (
-          <div className="mb-8 flex flex-col items-center justify-center gap-3">
+          <div className="mb-6 flex flex-col items-center justify-center gap-3">
             <motion.div
               initial={{ opacity: 0, scale: 0.8, filter: "blur(10px)" }}
               animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
@@ -87,7 +87,7 @@ export default function AuthCard({
         )}
 
         {/* Title and Subtitle */}
-        <div className="mb-8 text-center">
+        <div className="mb-6 text-center">
           <motion.h1
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -123,7 +123,7 @@ export default function AuthCard({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.7 }}
-            className="mt-8"
+            className="mt-6"
           >
             {footer}
           </motion.div>

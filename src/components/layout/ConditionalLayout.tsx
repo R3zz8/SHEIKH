@@ -19,7 +19,12 @@ export default function ConditionalLayout({ children }: ConditionalLayoutProps) 
   if (isAuthPage) {
     return (
       <div className="flex flex-col min-h-screen bg-background text-foreground">
-        <main id="main-content" className="flex-1">
+        {/* Desktop ONLY Header */}
+        <div className="hidden lg:block">
+          <ClientHeader />
+        </div>
+
+        <main id="main-content" className="flex-1 flex flex-col">
           {children}
         </main>
       </div>
