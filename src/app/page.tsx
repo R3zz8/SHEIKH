@@ -129,10 +129,10 @@ export default function Home() {
         <PremiumInvestmentBanner />
 
         {/* Features Section */}
-        <section className="container mx-auto px-6 py-12 md:py-32 relative">
+        <section className="container mx-auto px-6 py-8 md:py-32 relative">
           <div className="absolute inset-0 bg-[#ff060a]/5 blur-[120px] rounded-full pointer-events-none translate-y-1/4" />
 
-          <div className="max-w-4xl mx-auto text-center mb-12 md:mb-20 relative z-10">
+          <div className="max-w-4xl mx-auto text-center mb-8 md:mb-20 relative z-10">
             <h2 className="text-4xl md:text-6xl font-black text-white tracking-tighter mb-4 md:mb-6 uppercase">
               The <span className="text-[#ff060a]">Standard</span> of Security
             </h2>
@@ -141,34 +141,34 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 relative z-10">
-            <div className="group bg-[#0a0a0a]/60 backdrop-blur-xl p-6 md:p-10 rounded-2xl border border-white/5 hover:border-[#ff060a]/30 transition-all duration-500">
-              <div className="mb-6 md:mb-8 flex items-center justify-center rounded-2xl bg-[#ff060a]/10 w-14 h-14 md:w-16 md:h-16 group-hover:scale-110 transition-transform duration-500">
-                <ShieldCheck className="w-7 h-7 md:w-8 h-8 text-[#ff060a]" />
+          <div className="grid grid-cols-3 gap-2 md:gap-8 relative z-10">
+            <div className="group bg-[#0a0a0a]/60 backdrop-blur-xl p-2 md:p-10 rounded-2xl border border-white/5 hover:border-[#ff060a]/30 transition-all duration-500 flex flex-col items-center text-center md:items-start md:text-left h-full">
+              <div className="mb-3 md:mb-8 flex items-center justify-center rounded-2xl bg-[#ff060a]/10 w-9 h-9 md:w-16 md:h-16 group-hover:scale-110 transition-transform duration-500">
+                <ShieldCheck className="w-4 h-4 md:w-8 h-8 text-[#ff060a]" />
               </div>
-              <h3 className="text-lg md:text-xl font-black text-white tracking-widest uppercase mb-3 md:mb-4">Unmatched Security</h3>
-              <p className="text-gray-500 text-xs md:text-sm leading-relaxed">
+              <h3 className="text-[clamp(10px,2.5vw,18px)] md:text-xl font-black text-white tracking-tighter md:tracking-widest uppercase mb-1.5 md:mb-4 leading-[1.1] md:leading-tight">Unmatched Security</h3>
+              <p className="text-gray-500 text-[clamp(9px,2.2vw,13px)] md:text-sm leading-[1.2] md:leading-relaxed">
                 State-of-the-art encryption and cold storage solutions to protect your assets.
               </p>
             </div>
 
-            <div className="group bg-[#0a0a0a]/60 backdrop-blur-xl p-6 md:p-10 rounded-2xl border border-white/5 hover:border-[#ff060a]/30 transition-all duration-500">
-              <div className="mb-6 md:mb-8 flex items-center justify-center rounded-2xl bg-[#ff060a]/10 w-14 h-14 md:w-16 md:h-16 group-hover:scale-110 transition-transform duration-500">
-                <Zap className="w-7 h-7 md:w-8 h-8 text-[#ff060a]" />
+            <div className="group bg-[#0a0a0a]/60 backdrop-blur-xl p-2 md:p-10 rounded-2xl border border-white/5 hover:border-[#ff060a]/30 transition-all duration-500 flex flex-col items-center text-center md:items-start md:text-left h-full">
+              <div className="mb-3 md:mb-8 flex items-center justify-center rounded-2xl bg-[#ff060a]/10 w-9 h-9 md:w-16 md:h-16 group-hover:scale-110 transition-transform duration-500">
+                <Zap className="w-4 h-4 md:w-8 h-8 text-[#ff060a]" />
               </div>
-              <h3 className="text-lg md:text-xl font-black text-white tracking-widest uppercase mb-3 md:mb-4">Hyper Speed</h3>
-              <p className="text-gray-500 text-xs md:text-sm leading-relaxed">
+              <h3 className="text-[clamp(10px,2.5vw,18px)] md:text-xl font-black text-white tracking-tighter md:tracking-widest uppercase mb-1.5 md:mb-4 leading-[1.1] md:leading-tight">Hyper Speed</h3>
+              <p className="text-gray-500 text-[clamp(9px,2.2vw,13px)] md:text-sm leading-[1.2] md:leading-relaxed">
                 Instant deposits and withdrawals with our streamlined and intuitive platform.
               </p>
             </div>
 
-            <div className="group bg-[#0a0a0a]/60 backdrop-blur-xl p-6 md:p-10 rounded-2xl border border-white/5 hover:border-[#ff060a]/30 transition-all duration-500">
-              <div className="mb-6 md:mb-8 flex items-center justify-center rounded-2xl bg-[#ff060a]/10 w-14 h-14 md:w-16 md:h-16 group-hover:scale-110 transition-transform duration-500">
-                <Gem className="w-7 h-7 md:w-8 h-8 text-[#ff060a]" />
+            <div className="group bg-[#0a0a0a]/60 backdrop-blur-xl p-2 md:p-10 rounded-2xl border border-white/5 hover:border-[#ff060a]/30 transition-all duration-500 flex flex-col items-center text-center md:items-start md:text-left h-full">
+              <div className="mb-3 md:mb-8 flex items-center justify-center rounded-2xl bg-[#ff060a]/10 w-9 h-9 md:w-16 md:h-16 group-hover:scale-110 transition-transform duration-500">
+                <Gem className="w-4 h-4 md:w-8 h-8 text-[#ff060a]" />
               </div>
-              <h3 className="text-lg md:text-xl font-black text-white tracking-widest uppercase mb-3 md:mb-4">Exclusive Vault</h3>
-              <p className="text-gray-500 text-xs md:text-sm leading-relaxed">
-                Gain access to premium investment opportunities and market insights.
+              <h3 className="text-[clamp(10px,2.5vw,18px)] md:text-xl font-black text-white tracking-tighter md:tracking-widest uppercase mb-1.5 md:mb-4 leading-[1.1] md:leading-tight">Exclusive Vault</h3>
+              <p className="text-gray-500 text-[clamp(9px,2.2vw,13px)] md:text-sm leading-[1.2] md:leading-relaxed">
+                Gain access to premium investment opportunities.
               </p>
             </div>
           </div>
