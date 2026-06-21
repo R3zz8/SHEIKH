@@ -1,5 +1,7 @@
 "use client";
 
+import { motion } from "framer-motion";
+
 interface PasswordStrengthProps {
     password: string;
 }
@@ -25,26 +27,54 @@ function score(password: string) {
 export default function PasswordStrength({ password }: PasswordStrengthProps) {
     if (!password) return null;
     const s = score(password);
-    const colors = ['bg-red-500', 'bg-yellow-500', 'bg-yellow-500', 'bg-green-500', 'bg-green-600'];
-    const labels = ['Very weak', 'Weak', 'Fair', 'Strong', 'Very strong'];
-    const color = colors[Math.max(0, s - 1)];
-    const label = labels[Math.max(0, s - 1)];
+    const colors = [
+        'bg-red-500',
+        'bg-orange-500',
+        'bg-yellow-500',
+        'bg-emerald-500',
+        'bg-emerald-600'
+    ];
+    const labels = ['Weak', 'Fair', 'Strong', 'Excellent'];
+    const labelIndex = s === 0 ? 0 : s <= 2 ? 0 : s <= 3 ? 1 : s <= 4 ? 2 : 3;
+    const color = colors[s === 0 ? 0 : s <= 2 ? 0 : s <= 3 ? 1 : s <= 4 ? 3 : 4];
+    const label = labels[labelIndex];
 
     return (
-        <div className="mt-1">
-            <div className="h-1.5 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-                <div className={`h-full ${color} transition-all`} style={{ width: `${(s / 5) * 100}%` }} />
+        <div className="mt-2 space-y-3 px-1">
+            <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-white/40">Security Level</span>
+                <motion.span
+                    key={label}
+                    initial={{ opacity: 0, y: -5 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className={`text-[10px] font-bold uppercase tracking-[0.1em] ${s >= 5 ? 'text-emerald-500' : s >= 3 ? 'text-yellow-500' : 'text-red-500'}`}
+                >
+                    {label}
+                </motion.span>
             </div>
-            <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">Strength: {label}</p>
-            <ul className="mt-1 grid grid-cols-2 gap-x-4 text-xs text-slate-600 dark:text-slate-300">
-                <li className={checks(password).length ? 'text-green-600' : ''}>≥ 12 characters</li>
-                <li className={checks(password).upper ? 'text-green-600' : ''}>Uppercase letter</li>
-                <li className={checks(password).lower ? 'text-green-600' : ''}>Lowercase letter</li>
-                <li className={checks(password).number ? 'text-green-600' : ''}>Number</li>
-                <li className={checks(password).special ? 'text-green-600' : ''}>Special character</li>
+
+            <div className="relative h-1 w-full overflow-hidden rounded-full bg-white/5">
+                <motion.div
+                    className={`h-full w-full ${color} origin-left shadow-[0_0_10px_rgba(0,0,0,0.5)]`}
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: s / 5 }}
+                    transition={{ duration: 0.5, ease: "easeOut" }}
+                />
+            </div>
+
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-1.5 pt-1">
+                {Object.entries(checks(password)).map(([key, valid]) => (
+                    <li key={key} className="flex items-center gap-2">
+                        <div className={`size-1 rounded-full transition-colors duration-300 ${valid ? 'bg-emerald-500 shadow-[0_0_5px_rgba(16,185,129,0.5)]' : 'bg-white/10'}`} />
+                        <span className={`text-[10px] font-medium transition-colors duration-300 ${valid ? 'text-white/70' : 'text-white/20'}`}>
+                            {key === 'length' ? '12+ characters' :
+                             key === 'upper' ? 'Uppercase' :
+                             key === 'lower' ? 'Lowercase' :
+                             key === 'number' ? 'Number' : 'Special'}
+                        </span>
+                    </li>
+                ))}
             </ul>
         </div>
     );
 }
-
-
