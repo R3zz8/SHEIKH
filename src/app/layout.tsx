@@ -12,9 +12,10 @@ import { CurrencyProvider } from '@/providers/CurrencyProvider';
 import { OrganizationJsonLd, WebsiteJsonLd } from '@/components/seo/JsonLd';
 import { generatePageSEO } from '@/lib/seo/core';
 import AccessibilityEnhancements from '@/components/accessibility/AccessibilityEnhancements';
-import { ShoppingChatbot, EnhancedAISearch, SheikhScene } from '@/components/DynamicClientComponents';
+import { EnhancedAISearch, SheikhScene } from '@/components/DynamicClientComponents';
 import PWAInstall from '@/components/PWAInstall';
 import AMPHead from '@/components/seo/AMPHead';
+import ConditionalLayout from '@/components/layout/ConditionalLayout';
 import Script from 'next/script';
 import Link from 'next/link';
 import { inter, tajawal, poppins, jetbrainsMono } from '@/lib/fonts';
@@ -92,16 +93,10 @@ export default function RootLayout({
           <ReactQueryProvider>
             <AuthProvider>
               <CurrencyProvider>
-                <div className="flex flex-col min-h-screen bg-background text-foreground">
-                  <ClientHeader />
-                  <main id="main-content" className="flex-1">
-                    {children}
-                  </main>
-                  <Footer />
-                  <MobileNavigation />
-                </div>
+                <ConditionalLayout>
+                  {children}
+                </ConditionalLayout>
                 <Toaster />
-                <ShoppingChatbot />
                 <PWAInstall />
               </CurrencyProvider>
             </AuthProvider>

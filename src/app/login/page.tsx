@@ -43,7 +43,6 @@ export default function LoginPage() {
         const data = await res.json().catch(() => ({}));
 
         if (res.ok && data?.success) {
-          // Optimistically set user cache for instant UI update
           queryClient.setQueryData(['user'], data.user ?? null);
           toast.success('Welcome back!');
           router.push('/');
@@ -62,7 +61,6 @@ export default function LoginPage() {
         if (res.status === 403) {
           if (data?.requiresEmailVerification) {
             setMessage(data?.message || 'Please verify your email before logging in');
-            // Store email for verification page
             if (data?.email) {
               localStorage.setItem('pendingVerificationEmail', data.email);
             }
@@ -82,85 +80,99 @@ export default function LoginPage() {
   return (
     <AnimatedBackground>
       <AuthCard
-        title="Welcome back"
-        subtitle="Sign in to continue"
+        title="Welcome Back"
+        subtitle="Secure Access to Your Digital Vault"
         footer={(
-          <div className="space-y-4">
-            {/* Main footer links */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-sm">
-              <Link href="/forgot-password" className="text-gray-400 hover:text-gold-500 transition-colors text-center sm:text-left">
+          <div className="space-y-6">
+            <div className="flex flex-col gap-4 text-center text-sm">
+              <div className="text-white/40">
+                Don't have an account?{' '}
+                <Link href="/register" className="font-semibold text-[#ff060a] transition-colors hover:text-[#ff060a]/80">
+                  Register here
+                </Link>
+              </div>
+              <Link href="/forgot-password" title="Forgot Password" className="text-white/40 transition-colors hover:text-white">
                 Forgot password?
               </Link>
-              <div className="text-gray-400 text-center sm:text-right">
-                Don't have an account?{' '}
-                <Link href="/register" className="text-gray-300 hover:text-gold-500 transition-colors font-medium">Register here</Link>
-              </div>
             </div>
             
-            {/* Terms and Privacy links */}
-            <div className="text-center text-xs text-gray-500">
+            <div className="text-center text-[11px] leading-relaxed text-white/20">
               By signing in, you agree to our{' '}
-              <Link href="/terms" className="hover:text-gold-500 transition-colors">Terms of Service</Link>
+              <Link href="/terms" className="text-white/40 hover:text-white">Terms of Service</Link>
               {' '}and{' '}
-              <Link href="/privacy" className="hover:text-gold-500 transition-colors">Privacy Policy</Link>
+              <Link href="/privacy" className="text-white/40 hover:text-white">Privacy Policy</Link>
             </div>
           </div>
         )}
       >
-        <form onSubmit={handleSubmit} className="space-y-4" aria-label="Login form">
+        <form onSubmit={handleSubmit} className="space-y-6" aria-label="Login form">
           <InputField
-            label="Email"
+            label="Email Address"
             type="email"
-            placeholder="you@example.com"
+            placeholder="name@company.com"
             value={email}
             onChange={e => setEmail(e.target.value)}
-            icon={<Mail className="size-4 text-gray-500" aria-hidden />}
-            error={email && !isEmailValid ? 'Invalid email address' : undefined}
+            icon={<Mail className="size-4" aria-hidden />}
+            error={email && !isEmailValid ? 'Please enter a valid email address' : undefined}
             required
           />
 
           <PasswordField
             label="Password"
-            placeholder="Your secure password"
+            placeholder="••••••••"
             value={password}
             onChange={e => setPassword(e.target.value)}
             error={password === '' ? undefined : !isPasswordValid ? 'Password is required' : undefined}
             required
           />
 
-          <div className="flex items-center justify-between">
-            <label className="inline-flex items-center gap-2 text-sm text-gray-300">
-              <input
-                type="checkbox"
-                className="h-4 w-4 rounded border-gray-600 bg-gray-700 text-gold-500 focus:ring-gold-500 focus:ring-offset-gray-800"
-                checked={remember}
-                onChange={e => setRemember(e.target.checked)}
-              />
-              Remember me
+          <div className="flex items-center px-1">
+            <label className="flex cursor-pointer items-center gap-3 group">
+              <div className="relative flex items-center justify-center">
+                <input
+                  type="checkbox"
+                  className="peer size-5 cursor-pointer appearance-none rounded-lg border border-white/10 bg-white/[0.03] transition-all checked:border-[#ff060a] checked:bg-[#ff060a]"
+                  checked={remember}
+                  onChange={e => setRemember(e.target.checked)}
+                />
+                <svg
+                  className="pointer-events-none absolute size-3 text-white opacity-0 transition-opacity peer-checked:opacity-100"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                >
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <span className="text-sm text-white/40 transition-colors group-hover:text-white/60">Remember this device</span>
             </label>
           </div>
 
           <button
             type="submit"
             disabled={!isFormValid || isPending}
-            className="group relative inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white font-medium px-4 py-2.5 shadow-lg shadow-gold-500/10 hover:shadow-xl hover:shadow-gold-500/20 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-gold-400 focus:ring-offset-2 focus:ring-offset-gray-900"
+            className="group relative flex h-14 w-full items-center justify-center overflow-hidden rounded-2xl bg-[#ff060a] text-sm font-bold uppercase tracking-widest text-white transition-all hover:bg-[#ff060a]/90 disabled:opacity-50 disabled:cursor-not-allowed"
             aria-busy={isPending}
           >
-            <span className="mr-2">{isPending ? 'Signing in...' : 'Sign in'}</span>
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-shimmer" />
+            <span className="relative flex items-center gap-2">
+              {isPending ? 'Authenticating...' : 'Secure Access'}
+              {!isPending && <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />}
+            </span>
           </button>
 
           {message && (
-            <p className="text-center text-sm text-red-500" role="alert">{message}</p>
+            <p className="text-center text-xs font-medium text-red-500 animate-fade-in" role="alert">{message}</p>
           )}
 
-          <div className="relative my-2">
-            <div className="absolute inset-0 flex items-center"><span className="w-full border-t border-gray-700" /></div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-[#1B1B1B] px-2 text-gray-500">Or continue with</span>
-            </div>
+          <div className="relative flex items-center gap-4 py-2">
+            <div className="h-[1px] flex-1 bg-white/5" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/20">Institutional Access</span>
+            <div className="h-[1px] flex-1 bg-white/5" />
           </div>
-          <SocialAuthButtons showGoogle={false} showGithub={false} />
+
+          <SocialAuthButtons showGoogle={true} showGithub={false} />
         </form>
       </AuthCard>
     </AnimatedBackground>
