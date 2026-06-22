@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Download, X, Crown, Sparkles } from 'lucide-react';
+import { Download, X, Sparkles, Shield } from 'lucide-react';
+import CryptoVaultLogo from '@/components/brand/CryptoVaultLogo';
 
 export default function PWAInstall() {
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
@@ -70,8 +71,8 @@ export default function PWAInstall() {
             <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#ff060a]/20 blur-3xl rounded-full" />
 
             <div className="relative z-10 flex items-start gap-4">
-              <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-[#ff060a] to-[#ff4500] flex items-center justify-center shadow-[0_0_20px_rgba(255,6,10,0.4)]">
-                <Crown className="w-6 h-6 text-white" />
+              <div className="flex-shrink-0">
+                <CryptoVaultLogo size={48} />
               </div>
 
               <div className="flex-1 min-w-0">

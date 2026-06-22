@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Trophy, 
   Medal, 
-  Crown, 
   Award, 
   TrendingUp,
   Users,
@@ -70,7 +69,7 @@ export default function Leaderboard({ className = '' }: LeaderboardProps) {
   const getRankIcon = (rank: number) => {
     switch (rank) {
       case 1:
-        return <Crown className="w-6 h-6 text-yellow-500" />;
+        return <Trophy className="w-6 h-6 text-yellow-500 shadow-[0_0_10px_rgba(234,179,8,0.5)]" />;
       case 2:
         return <Medal className="w-6 h-6 text-gray-400" />;
       case 3:

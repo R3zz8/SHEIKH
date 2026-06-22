@@ -1,6 +1,5 @@
 'use client';
 import {
-  Crown,
   Home,
   ShoppingBag,
   Users,
@@ -21,6 +20,7 @@ import { cn } from '@/lib/utils';
 import UserBadge from '@/components/UserBadge';
 import PremiumMobileMenu from '@/components/PremiumMobileMenu';
 import { usePathname } from 'next/navigation';
+import BrandIdentity from '@/components/brand/BrandIdentity';
 
 export default function ClientHeader() {
   const { data: user, refetch } = useUser() as { data: any; refetch: () => void };
@@ -130,16 +130,15 @@ export default function ClientHeader() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="flex items-center justify-between h-20">
             {/* LOGO */}
-            <div className="flex items-center gap-3">
-              <Link href="/" className="flex items-center gap-3 group">
-                <div className="relative">
-                  <Crown className="w-8 h-8 text-[#ff060a] transition-all duration-300 group-hover:scale-110 drop-shadow-[0_0_8px_rgba(255,6,10,0.8)]" />
-                  <div className="absolute inset-0 blur-xl bg-[#ff060a] opacity-30 transition-opacity duration-300 group-hover:opacity-60" />
-                </div>
-                <span className="font-black text-2xl text-white tracking-tighter transition-all duration-300 group-hover:text-[#ff060a] group-hover:drop-shadow-[0_0_10px_rgba(255,6,10,0.5)]">
-                  CRYPTO VAULT
-                </span>
-              </Link>
+            <div className="flex items-center">
+              <BrandIdentity
+                logoSize={44}
+                className="max-md:hidden"
+              />
+              <BrandIdentity
+                logoSize={32}
+                className="md:hidden"
+              />
             </div>
 
             {/* Desktop Navigation */}
