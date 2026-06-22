@@ -1,207 +1,276 @@
 'use client';
 
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
   Home,
   Grid,
   Heart,
   User,
-  MessageCircle,
-  CircleDollarSign,
   Zap,
 } from 'lucide-react';
-import { useMemo } from 'react';
+import { cn } from '@/lib/utils';
+import CryptoVaultLogo from './brand/CryptoVaultLogo';
 
-type NavItem = {
-  href: string;
-  label: string;
-  icon: React.ComponentType<{ className?: string }>;
-  key: string;
+/**
+ * Premium Mobile Navigation System
+ * Architecture:
+ * - DockBackground: Multi-layer glassmorphism
+ * - NavigationItem: Spring-based interactions
+ * - EnergyCore: Active state indicator
+ * - CVLogoWrapper: Floating brand identity
+ */
+
+// --- Constants & Types ---
+
+const NAV_ITEMS = [
+  { href: '/', label: 'Home', icon: Home, key: 'home' },
+  { href: '/categories', label: 'Market', icon: Grid, key: 'market' },
+  { href: '/investments', label: 'Invest', icon: null, key: 'invest' }, // Center logo
+  { href: '/wishlist', label: 'Watchlist', icon: Heart, key: 'watchlist' },
+  { href: '/register', label: 'Vault', icon: User, key: 'vault' },
+];
+
+const SPRING_CONFIG = {
+  type: "spring",
+  stiffness: 400,
+  damping: 12, // Lower damping for the requested 108% overshoot "pop"
+  mass: 1
+} as const;
+
+// --- Sub-components ---
+
+/**
+ * Multi-layer Glassmorphism Background
+ */
+const DockBackground = ({ isScrolling }: { isScrolling: boolean }) => {
+  return (
+    <div className="absolute inset-0 rounded-[32px] overflow-hidden pointer-events-none">
+      {/* Layer 1: Dark Graphite Base */}
+      <div className="absolute inset-0 bg-[#0A0A0A]/85 backdrop-blur-2xl" />
+
+      {/* Layer 2: Subtle Luxury Noise */}
+      <div
+        className="absolute inset-0 opacity-[0.03] mix-blend-overlay"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+        }}
+      />
+
+      {/* Layer 3: Soft Red Ambient Reflection */}
+      <div className="absolute inset-0 bg-gradient-to-tr from-[#ff060a]/10 via-transparent to-white/5 opacity-50" />
+
+      {/* Layer 4: Premium Border highlight */}
+      <div className="absolute inset-0 rounded-[32px] border border-white/10" />
+
+      {/* Dynamic Blur Increase during scroll */}
+      <motion.div
+        animate={{ opacity: isScrolling ? 0.4 : 0 }}
+        className="absolute inset-0 bg-white/5 backdrop-blur-3xl transition-opacity duration-300"
+      />
+    </div>
+  );
 };
 
-function cx(...classes: Array<string | false | null | undefined>) {
-  return classes.filter(Boolean).join(' ');
-}
+/**
+ * Energy Core Active State Indicator
+ */
+const EnergyCore = ({ active }: { active: boolean }) => {
+  return (
+    <AnimatePresence>
+      {active && (
+        <motion.div
+          layoutId="energy-core"
+          className="absolute -bottom-1 flex flex-col items-center justify-center pointer-events-none"
+          initial={{ opacity: 0, scale: 0.5 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.5 }}
+          transition={SPRING_CONFIG}
+        >
+          {/* Main Core Glow */}
+          <div className="w-8 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#ff060a] to-transparent shadow-[0_0_8px_rgba(255,6,10,0.8)]" />
+
+          {/* Animated Highlight */}
+          <motion.div
+            animate={{
+              x: [-10, 10, -10],
+              opacity: [0, 1, 0]
+            }}
+            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute top-0 w-4 h-[1px] bg-white/40 blur-[1px]"
+          />
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};
+
+/**
+ * Navigation Item Component
+ */
+const NavigationItem = ({
+  item,
+  isActive,
+  isCenter = false
+}: {
+  item: typeof NAV_ITEMS[0],
+  isActive: boolean,
+  isCenter?: boolean
+}) => {
+  const Icon = item.icon;
+
+  if (isCenter) {
+    return (
+      <div className="flex flex-col items-center justify-center -mt-8 relative h-16">
+        <Link
+          href={item.href}
+          aria-label={item.label}
+          className="group relative z-10 outline-none focus-visible:ring-2 focus-visible:ring-[#ff060a]/40 rounded-full transition-shadow"
+        >
+          <motion.div
+            whileTap={{ scale: 0.95 }}
+            transition={SPRING_CONFIG}
+            className="relative"
+          >
+            {/* Center Logo Glow */}
+            <div className="absolute inset-0 rounded-full bg-[#ff060a]/20 blur-xl animate-pulse" />
+
+            <div className="relative z-10 bg-[#0A0A0A] rounded-full p-1 border border-white/10 shadow-2xl">
+              <CryptoVaultLogo size={56} />
+            </div>
+
+            {/* Tap Ripple */}
+            <motion.div
+              initial={{ scale: 0, opacity: 0 }}
+              whileTap={{
+                scale: [1, 1.8],
+                opacity: [0.3, 0],
+                transition: { duration: 0.4 }
+              }}
+              className="absolute inset-0 rounded-full border border-[#ff060a]/50"
+            />
+          </motion.div>
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <Link
+      href={item.href}
+      aria-label={item.label}
+      className="relative flex flex-col items-center justify-center h-14 min-w-[44px] touch-manipulation group outline-none focus-visible:ring-1 focus-visible:ring-[#ff060a]/40 rounded-xl transition-shadow"
+    >
+      <motion.div
+        whileTap={{ scale: 0.95 }}
+        transition={SPRING_CONFIG}
+        className={cn(
+          "relative flex flex-col items-center transition-colors duration-300",
+          isActive ? "text-[#ff060a]" : "text-gray-400 group-hover:text-white"
+        )}
+      >
+        {Icon && <Icon size={22} strokeWidth={1.8} className="relative z-10" />}
+
+        {/* Label */}
+        <span className={cn(
+          "text-[10px] font-medium tracking-wide mt-1 transition-all duration-300",
+          isActive ? "opacity-100 transform translate-y-0" : "opacity-60"
+        )}>
+          {item.label}
+        </span>
+
+        {/* Energy Core Active Indicator */}
+        <EnergyCore active={isActive} />
+      </motion.div>
+    </Link>
+  );
+};
+
+// --- Main Component ---
 
 export default function MobileNavigation() {
   const pathname = usePathname();
+  const { scrollY } = useScroll();
+  const [isScrolling, setIsScrolling] = useState(false);
+  const scrollTimeout = useRef<NodeJS.Timeout | null>(null);
+
+  // Scroll Reactivity logic
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolling(true);
+      if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
+      scrollTimeout.current = setTimeout(() => setIsScrolling(false), 200);
+    };
+
+    const unsubscribe = scrollY.on("change", (v) => {
+      if (Math.abs(scrollY.getVelocity()) > 10) {
+        handleScroll();
+      }
+    });
+
+    return () => {
+      unsubscribe();
+      if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
+    };
+  }, [scrollY]);
+
+  // Derived scale based on scroll state
+  const scale = useSpring(isScrolling ? 0.95 : 1, {
+    stiffness: 200,
+    damping: 25
+  });
 
   const activeKey = useMemo(() => {
-    if (!pathname) return '';
+    if (!pathname) return 'home';
     if (pathname === '/') return 'home';
-    if (pathname.startsWith('/categories')) return 'categories';
-    if (pathname.startsWith('/investments')) return 'investing';
-    if (pathname.startsWith('/wishlist')) return 'favorites';
-    if (pathname.startsWith('/register') || pathname.startsWith('/user')) return 'profile';
+    if (pathname.startsWith('/categories')) return 'market';
+    if (pathname.startsWith('/investments')) return 'invest';
+    if (pathname.startsWith('/wishlist')) return 'watchlist';
+    if (pathname.startsWith('/register') || pathname.startsWith('/user') || pathname.startsWith('/login')) return 'vault';
     return '';
   }, [pathname]);
 
-  const isActive = (key: string) => activeKey === key;
-
   return (
-    <div className="md:hidden fixed inset-x-0 bottom-6 z-50 px-6 safe-area-bottom">
-      <div className="relative max-w-md mx-auto">
-        {/* Luxury Glassmorphism Container */}
-        <div
-          className={
-            'relative w-full rounded-[32px] nav-glass-container overflow-hidden gpu-accelerated'
-          }
-          aria-label="Primary navigation"
-          role="navigation"
+    <nav
+      className="md:hidden fixed inset-x-0 bottom-0 z-50 px-4 pb-4 safe-area-bottom pointer-events-none"
+      aria-label="Mobile Navigation"
+    >
+      <div className="relative max-w-lg mx-auto h-[72px] flex items-center justify-center">
+        <motion.div
+          style={{ scale }}
+          className="relative w-full h-full flex items-center justify-between px-2 pointer-events-auto"
         >
-          {/* Subtle top glow */}
-          <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#FF9D00]/30 to-transparent" />
+          {/* Premium Dock Background */}
+          <DockBackground isScrolling={isScrolling} />
 
-          {/* Grid for items */}
-          <div className="grid grid-cols-5 items-center px-2 py-3">
-            {/* Home */}
-            <NavLink href="/" label="Home" active={isActive('home')}>
-              <Home className={iconClass(isActive('home'))} strokeWidth={1.8} />
-            </NavLink>
-
-            {/* Categories */}
-            <NavLink href="/categories" label="Market" active={isActive('categories')}>
-              <Grid className={iconClass(isActive('categories'))} strokeWidth={1.8} />
-            </NavLink>
-
-            {/* Center Action: Investing */}
-            <div className="flex flex-col items-center justify-center -mt-10 relative">
-              <Link href="/investments" aria-label="Investing" className="group relative z-10">
-                <div className="animate-vault-float gpu-accelerated">
-                  <div className="animate-vault-heartbeat">
-                    <motion.div
-                      whileTap={{ scale: 0.95 }}
-                      className="relative w-16 h-16 flex items-center justify-center"
-                    >
-                      {/* Layer 1: Outer Glow */}
-                      <div className="absolute inset-0 rounded-full bg-[#FF9D00]/20 blur-xl animate-vault-glow-pulse" />
-
-                      {/* Layer 2: Metallic Coin */}
-                      <div className="absolute inset-0 rounded-full vault-metallic-gradient overflow-hidden">
-                        {/* Dynamic Specular Highlight */}
-                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent w-[200%] -left-1/2 animate-specular pointer-events-none" />
-
-                        {/* Realistic Lighting Reflections */}
-                        <div className="absolute top-0 left-0 right-0 h-1/2 bg-white/30 blur-md rounded-full -translate-y-1/2" />
-                        <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-black/30 blur-md rounded-full translate-y-1/2" />
-                      </div>
-
-                      {/* Layer 3: Premium Glass Surface */}
-                      <div className="absolute inset-0 rounded-full vault-glass-surface flex items-center justify-center">
-                        {/* Layer 4: Dollar Symbol */}
-                        <div className="relative z-10 flex items-center justify-center">
-                          <span className="text-2xl font-bold text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.9)] [text-shadow:0_1px_3px_rgba(0,0,0,0.6)]">$</span>
-                        </div>
-                      </div>
-
-                  {/* Top Status Orb */}
-                  <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_10px_#34D399] animate-orb-breath z-20" />
-
-                      {/* Tap Interaction: Light Ring Ripple */}
-                      <motion.div
-                        initial={{ scale: 0, opacity: 0 }}
-                        whileTap={{
-                          scale: [1, 2],
-                          opacity: [0.5, 0],
-                          transition: { duration: 0.6, ease: "easeOut" }
-                        }}
-                        className="absolute inset-0 rounded-full border-2 border-[#FF9D00]/50 z-0"
-                      />
-                    </motion.div>
-                  </div>
-                </div>
-              </Link>
-            </div>
-
-            {/* Favorites */}
-            <NavLink href="/wishlist" label="Watchlist" active={isActive('favorites')}>
-              <Heart className={iconClass(isActive('favorites'))} strokeWidth={1.8} />
-            </NavLink>
-
-            {/* Profile */}
-            <NavLink href="/register" label="Vault" active={isActive('profile')}>
-              <User className={iconClass(isActive('profile'))} strokeWidth={1.8} />
-            </NavLink>
+          {/* Grid Layout for Items */}
+          <div className="relative z-10 w-full grid grid-cols-5 items-center justify-items-center">
+            {NAV_ITEMS.map((item, index) => (
+              <NavigationItem
+                key={item.key}
+                item={item}
+                isActive={activeKey === item.key}
+                isCenter={index === 2}
+              />
+            ))}
           </div>
-        </div>
+        </motion.div>
 
-        {/* Floating AI Agent button */}
-        <div className="absolute -top-16 right-0">
+        {/* Floating AI Assistant (Optional/Legacy Integration) */}
+        <div className="absolute -top-14 right-2 pointer-events-auto">
           <Link href="/chatbot" aria-label="AI Assistant">
             <motion.div
-              initial={{ scale: 1 }}
-              animate={{ y: [0, -5, 0] }}
+              animate={{ y: [0, -4, 0] }}
               transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
-              className={cx(
-                'w-12 h-12 rounded-2xl flex items-center justify-center',
-                'bg-black/40 backdrop-blur-xl border border-[#FF7A00]/30 shadow-lg'
-              )}
+              className="w-10 h-10 rounded-2xl flex items-center justify-center bg-[#0A0A0A]/40 backdrop-blur-xl border border-white/10 shadow-lg"
             >
-              <Zap className="w-5 h-5 text-[#FF7A00] fill-[#FF7A00]/20" />
+              <Zap size={18} className="text-[#ff060a] fill-[#ff060a]/20" />
             </motion.div>
           </Link>
         </div>
       </div>
-    </div>
-  );
-}
-
-function NavLink({
-  href,
-  label,
-  active,
-  children,
-}: {
-  href: string;
-  label: string;
-  active?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <Link
-      href={href}
-      aria-label={label}
-      className={cx(
-        'relative flex flex-col items-center justify-center h-14 pt-1',
-        'transition-all duration-500 cubic-bezier(0.4, 0, 0.2, 1)'
-      )}
-    >
-      <div className={cx(
-        'transition-all duration-500 cubic-bezier(0.4, 0, 0.2, 1)',
-        active ? 'transform -translate-y-1.5 scale-110' : 'opacity-70'
-      )}>
-        {children}
-      </div>
-      {active && (
-        <div className="absolute bottom-1 inset-x-0 flex flex-col items-center">
-          {/* Animated Beam */}
-          <div className="relative w-8 h-[1.5px] overflow-hidden rounded-full bg-white/10">
-            <motion.div
-              className="absolute inset-0 bg-gradient-to-r from-transparent via-[#FF9D00] to-transparent animate-beam-sweep"
-            />
-          </div>
-          {/* Soft Glow */}
-          <motion.div
-            layoutId="activeNav"
-            className="w-1 h-1 rounded-full bg-[#FF7A00] shadow-[0_0_15px_#FF7A00] mt-0.5"
-          />
-        </div>
-      )}
-      <span className={cx(
-        'text-[9px] font-bold tracking-[0.15em] uppercase mt-1.5 transition-all duration-500',
-        active ? 'text-[#FF7A00] brightness-125 translate-y-0.5' : 'text-gray-500/60'
-      )}>
-        {label}
-      </span>
-    </Link>
-  );
-}
-
-function iconClass(active?: boolean) {
-  return cx(
-    'w-[22px] h-[22px] transition-all duration-500 cubic-bezier(0.4, 0, 0.2, 1)',
-    active ? 'text-[#FF7A00] drop-shadow-[0_0_12px_rgba(255,122,0,0.4)] brightness-125' : 'text-gray-400'
+    </nav>
   );
 }
