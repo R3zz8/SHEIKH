@@ -24,7 +24,7 @@ export default function CryptoVaultLogo({ className, size = 44 }: CryptoVaultLog
 
   // Animation constants
   const STARTUP_DURATION = 1.2;
-  const ROTATION_DURATION = 22; // Seconds per rotation
+  const ROTATION_DURATION = 20; // Seconds per rotation
 
   return (
     <div
