@@ -9,7 +9,6 @@ import {
   Target, 
   TrendingUp, 
   Award,
-  Crown,
   Zap,
   Flame,
   Diamond
@@ -50,7 +49,7 @@ export default function UserProfile({ userId, className = '' }: UserProfileProps
   };
 
   const getLevelIcon = (level: number) => {
-    if (level >= 50) return <Crown className="w-6 h-6 text-yellow-500" />;
+    if (level >= 50) return <Zap className="w-6 h-6 text-yellow-500 shadow-[0_0_10px_rgba(234,179,8,0.5)]" />;
     if (level >= 25) return <Diamond className="w-6 h-6 text-blue-500" />;
     if (level >= 10) return <Trophy className="w-6 h-6 text-amber-500" />;
     return <Star className="w-6 h-6 text-gray-500" />;

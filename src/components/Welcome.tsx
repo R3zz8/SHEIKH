@@ -1,20 +1,20 @@
-import { Crown, Sparkles } from 'lucide-react';
+import { Sparkles, Shield, Zap } from 'lucide-react';
 import React from 'react';
 import { Button } from './ui';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import CryptoVaultLogo from '@/components/brand/CryptoVaultLogo';
 
 function Welcome() {
   return (
     <div className="flex flex-col items-center justify-center space-y-8">
       {/* Welcome Header */}
-      <div className="text-center space-y-4">
-        <div className="flex items-center justify-center gap-3 mb-6">
-          <Crown className="w-8 h-8 text-amber-300" />
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-amber-100 via-yellow-100 to-orange-100 bg-clip-text text-transparent">
-            Welcome to Sheikh Shop
+      <div className="text-center space-y-6">
+        <div className="flex flex-col items-center justify-center gap-6 mb-8">
+          <CryptoVaultLogo size={80} />
+          <h1 className="text-3xl md:text-4xl lg:text-6xl font-black text-white uppercase tracking-tighter">
+            Welcome to Crypto Vault
           </h1>
-          <Crown className="w-8 h-8 text-amber-300" />
         </div>
         <p className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
           Experience luxury redefined with our curated collection of premium products.
@@ -26,19 +26,19 @@ function Welcome() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl mx-auto mt-12">
         {[
           {
-            icon: Crown,
-            title: 'Premium Quality',
-            description: 'Curated selection of the finest products with exceptional craftsmanship',
+            icon: Zap,
+            title: 'Institutional Grade',
+            description: 'High-performance infrastructure for professional crypto investments.',
           },
           {
             icon: Sparkles,
-            title: 'Exclusive Collection',
-            description: 'Unique items that reflect sophistication and luxury lifestyle',
+            title: 'Luxury Identity',
+            description: 'A premium ecosystem designed for the modern digital elite.',
           },
           {
-            icon: Crown,
-            title: 'Trusted Service',
-            description: 'Dedicated support ensuring your shopping experience is seamless',
+            icon: Shield,
+            title: 'Maximum Security',
+            description: 'Military-grade encryption protecting your digital legacy.',
           },
         ].map((feature, index) => (
           <div
@@ -75,14 +75,13 @@ function Welcome() {
         <Button
           asChild
           className={cn(
-            'bg-gradient-to-r from-amber-600 via-yellow-600 to-orange-600',
-            'hover:from-amber-700 hover:via-yellow-700 hover:to-orange-700',
-            'text-white font-semibold px-8 py-3 rounded-xl border border-amber-500/30',
-            'shadow-lg hover:shadow-xl hover:shadow-amber-900/30 transition-all duration-300',
-            'transform hover:-translate-y-0.5 backdrop-blur-sm',
+            'bg-[#ff060a] hover:bg-[#ff4500]',
+            'text-white font-bold uppercase tracking-widest px-10 py-4 rounded-sm',
+            'shadow-[0_0_20px_rgba(255,6,10,0.4)] hover:shadow-[0_0_30px_rgba(255,6,10,0.6)] transition-all duration-300',
+            'transform hover:-translate-y-0.5',
           )}
         >
-          <Link href="/products">Explore Products</Link>
+          <Link href="/investments">Launch Vault</Link>
         </Button>
         <Button
           asChild

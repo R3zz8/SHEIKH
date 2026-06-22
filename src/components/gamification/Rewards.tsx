@@ -11,7 +11,7 @@ import {
   Tag,
   Truck,
   Zap,
-  Crown,
+  Award,
   AlertCircle
 } from 'lucide-react';
 import { createGamificationEngine, type Reward } from '@/lib/gamification/gamification-engine';
@@ -63,7 +63,7 @@ export default function Rewards({ userId, className = '' }: RewardsProps) {
       case 'POINTS_BONUS':
         return <Zap className="w-5 h-5 text-yellow-500" />;
       case 'EXCLUSIVE_ACCESS':
-        return <Crown className="w-5 h-5 text-purple-500" />;
+        return <Award className="w-5 h-5 text-purple-500 shadow-[0_0_8px_rgba(168,85,247,0.4)]" />;
       case 'BADGE':
         return <Star className="w-5 h-5 text-amber-500" />;
       case 'ACHIEVEMENT':

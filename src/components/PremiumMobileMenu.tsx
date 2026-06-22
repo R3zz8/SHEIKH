@@ -7,11 +7,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Home, ShoppingBag, Users, FileText, 
   HelpCircle, Handshake, Shield, 
-  Crown, X, LogOut, ChevronDown,
+  X, LogOut, ChevronDown,
   Beef, Cpu
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui';
+import BrandIdentity from '@/components/brand/BrandIdentity';
 
 interface SubMenuItem {
   name: string;
@@ -80,10 +81,9 @@ export default function PremiumMobileMenu({ isOpen, onClose, user, onLogout }: P
         >
           <div className="relative z-10 flex flex-col h-full text-foreground">
             <div className="flex items-center justify-between p-4 border-b border-[#ff060a]/20">
-              <Link href="/" className="flex items-center gap-2">
-                <Crown className="w-8 h-8 text-[#ff060a] drop-shadow-[0_0_8px_rgba(255,6,10,0.8)]" />
-                <h1 className="text-2xl font-black uppercase tracking-tighter text-white">CRYPTO VAULT</h1>
-              </Link>
+              <BrandIdentity
+                logoSize={32}
+              />
               <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close menu">
                 <X className="w-6 h-6" />
               </Button>
