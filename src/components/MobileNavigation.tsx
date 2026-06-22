@@ -138,7 +138,7 @@ const NavigationItem = ({
             <div className="absolute inset-0 rounded-full bg-[#ff060a]/20 blur-xl animate-pulse" />
 
             <div className="relative z-10 bg-[#0A0A0A] rounded-full p-1 border border-white/10 shadow-2xl">
-              <CryptoVaultLogo size={56} />
+              <CryptoVaultLogo size={56} label="Mining" />
             </div>
 
             {/* Tap Ripple */}

@@ -1,19 +1,21 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useId } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 interface CryptoVaultLogoProps {
   className?: string;
   size?: number;
+  label?: string;
 }
 
 /**
  * CryptoVaultLogo - A premium, institutional-quality brand identity component.
  * Features a custom "CV Monogram Coin" with a rotating reactor ring.
  */
-export default function CryptoVaultLogo({ className, size = 44 }: CryptoVaultLogoProps) {
+export default function CryptoVaultLogo({ className, size = 44, label }: CryptoVaultLogoProps) {
+  const id = useId().replace(/:/g, '');
   const shouldReduceMotion = useReducedMotion();
   const [isHovered, setIsHovered] = useState(false);
   const [hasMounted, setHasMounted] = useState(false);
@@ -46,7 +48,7 @@ export default function CryptoVaultLogo({ className, size = 44 }: CryptoVaultLog
       >
         <defs>
           {/* Brushed Titanium / Graphite Ring Gradient */}
-          <linearGradient id="ring-metal" x1="0" y1="0" x2="100" y2="100">
+          <linearGradient id={`ring-metal-${id}`} x1="0" y1="0" x2="100" y2="100">
             <stop offset="0%" stopColor="#555555" />
             <stop offset="25%" stopColor="#222222" />
             <stop offset="50%" stopColor="#333333" />
@@ -55,20 +57,20 @@ export default function CryptoVaultLogo({ className, size = 44 }: CryptoVaultLog
           </linearGradient>
 
           {/* Deep Reactor Core Gradient */}
-          <radialGradient id="core-reactor" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+          <radialGradient id={`core-reactor-${id}`} cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
             <stop offset="0%" stopColor="#1A1A1A" />
             <stop offset="80%" stopColor="#050505" />
             <stop offset="100%" stopColor="#ff060a" stopOpacity="0.15" />
           </radialGradient>
 
           {/* Monogram Premium Finish */}
-          <linearGradient id="monogram-metal" x1="0" y1="0" x2="0" y2="100">
+          <linearGradient id={`monogram-metal-${id}`} x1="0" y1="0" x2="0" y2="100">
             <stop offset="0%" stopColor="#FFFFFF" />
             <stop offset="100%" stopColor="#D1D1D1" />
           </linearGradient>
 
           {/* Subtle Glow Filter */}
-          <filter id="logo-glow" x="-20%" y="-20%" width="140%" height="140%">
+          <filter id={`logo-glow-${id}`} x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="2.5" result="blur" />
             <feComposite in="SourceGraphic" in2="blur" operator="over" />
           </filter>
@@ -97,7 +99,7 @@ export default function CryptoVaultLogo({ className, size = 44 }: CryptoVaultLog
           cx="50"
           cy="50"
           r="42"
-          fill="url(#core-reactor)"
+          fill={`url(#core-reactor-${id})`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.2 }}
@@ -128,7 +130,7 @@ export default function CryptoVaultLogo({ className, size = 44 }: CryptoVaultLog
             cx="50"
             cy="50"
             r="46"
-            stroke="url(#ring-metal)"
+            stroke={`url(#ring-metal-${id})`}
             strokeWidth="3"
           />
           {/* Inner Bevel */}
@@ -155,7 +157,7 @@ export default function CryptoVaultLogo({ className, size = 44 }: CryptoVaultLog
           ))}
         </motion.g>
 
-        {/* 3. CV Monogram (Static) */}
+        {/* 3. CV Monogram (Static) or Label */}
         <motion.g
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{
@@ -169,24 +171,45 @@ export default function CryptoVaultLogo({ className, size = 44 }: CryptoVaultLog
             filter: { duration: 0.3 }
           }}
         >
-          {/* Custom C - Geometric & Bold */}
-          <path
-            d="M30 40V60C30 67 33 70 40 70H48V63H40C38.5 63 37.5 62 37.5 60V40C37.5 38 38.5 37 40 37H48V30H40C33 30 30 33 30 40Z"
-            fill="url(#monogram-metal)"
-          />
+          {label ? (
+            <text
+              x="50"
+              y="50"
+              dominantBaseline="central"
+              textAnchor="middle"
+              fill={`url(#monogram-metal-${id})`}
+              style={{
+                fontSize: label.length > 5 ? '14px' : '18px',
+                fontWeight: '900',
+                letterSpacing: '-0.05em',
+                fontFamily: 'var(--font-inter), sans-serif',
+                textTransform: 'uppercase'
+              }}
+            >
+              {label}
+            </text>
+          ) : (
+            <>
+              {/* Custom C - Geometric & Bold */}
+              <path
+                d="M30 40V60C30 67 33 70 40 70H48V63H40C38.5 63 37.5 62 37.5 60V40C37.5 38 38.5 37 40 37H48V30H40C33 30 30 33 30 40Z"
+                fill={`url(#monogram-metal-${id})`}
+              />
 
-          {/* Custom V - Geometric & Bold */}
-          <path
-            d="M52 30H59L61 62L63 30H70L64 70H58L52 30Z"
-            fill="url(#monogram-metal)"
-          />
+              {/* Custom V - Geometric & Bold */}
+              <path
+                d="M52 30H59L61 62L63 30H70L64 70H58L52 30Z"
+                fill={`url(#monogram-metal-${id})`}
+              />
 
-          {/* Luxury Red Highlight / Reflection */}
-          <path
-            d="M40 30H43V34H40C36 34 33 37 33 40V43H30V40C30 34 34 30 40 30Z"
-            fill="#ff060a"
-            fillOpacity="0.3"
-          />
+              {/* Luxury Red Highlight / Reflection */}
+              <path
+                d="M40 30H43V34H40C36 34 33 37 33 40V43H30V40C30 34 34 30 40 30Z"
+                fill="#ff060a"
+                fillOpacity="0.3"
+              />
+            </>
+          )}
         </motion.g>
       </svg>
     </div>
