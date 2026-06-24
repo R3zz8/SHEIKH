@@ -17,7 +17,11 @@ export type LedgerType =
   | 'AFFILIATE_COMMISSION'
   | 'ADMIN_ADJUSTMENT'
   | 'DEPOSIT'   // Legacy
-  | 'WITHDRAWAL'; // Legacy
+  | 'WITHDRAWAL' // Legacy
+  | 'MINING_REWARD'
+  | 'REWARD_BONUS'
+  | 'REFERRAL_REWARD'
+  | 'ACCOUNT_FUNDING';
 
 export class BalanceService {
   /**
