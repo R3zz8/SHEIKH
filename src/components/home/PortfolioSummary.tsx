@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   TrendingUp,
@@ -12,9 +12,13 @@ import {
   Shield,
   Loader2,
   RefreshCw,
-  AlertCircle
+  AlertCircle,
+  Lock,
+  ChevronRight
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useAuth } from '@/hooks/useAuth';
+import Link from 'next/link';
 
 interface PortfolioData {
   totalAssets: number;
@@ -25,6 +29,15 @@ interface PortfolioData {
   currency: string;
   timestamp?: string;
 }
+
+const GUEST_DATA: PortfolioData = {
+  totalAssets: 0,
+  miningBalance: 0,
+  referralEarnings: 0,
+  accountFunding: 0,
+  rewardBalance: 0,
+  currency: 'USD',
+};
 
 const AnimatedNumber = ({ value, prefix = '$', decimals = 2 }: { value: number; prefix?: string; decimals?: number }) => {
   const [displayValue, setDisplayValue] = useState(0);
@@ -69,7 +82,8 @@ const StatCard = ({
   value,
   trend = "+0.00%",
   delay = 0,
-  isLoading = false
+  isLoading = false,
+  isGuest = false
 }: {
   icon: any;
   title: string;
@@ -77,6 +91,7 @@ const StatCard = ({
   trend?: string;
   delay?: number;
   isLoading?: boolean;
+  isGuest?: boolean;
 }) => (
   <motion.div
     initial={{ opacity: 0, y: 20 }}
@@ -116,11 +131,11 @@ const StatCard = ({
             <AnimatedNumber value={value} />
           </h4>
           <div className="mt-4 flex items-center justify-between text-[9px] text-gray-600 font-medium">
-            <span>SYNCED</span>
+            <span>{isGuest ? 'INITIALIZED' : 'SYNCED'}</span>
             <div className="flex gap-1">
-                <div className="w-1 h-1 rounded-full bg-[#ff060a]/40 animate-pulse" />
-                <div className="w-1 h-1 rounded-full bg-[#ff060a]/40 animate-pulse [animation-delay:200ms]" />
-                <div className="w-1 h-1 rounded-full bg-[#ff060a]/40 animate-pulse [animation-delay:400ms]" />
+                <div className={cn("w-1 h-1 rounded-full bg-[#ff060a]/40 animate-pulse", isGuest && "bg-gray-700 animate-none")} />
+                <div className={cn("w-1 h-1 rounded-full bg-[#ff060a]/40 animate-pulse [animation-delay:200ms]", isGuest && "bg-gray-700 animate-none")} />
+                <div className={cn("w-1 h-1 rounded-full bg-[#ff060a]/40 animate-pulse [animation-delay:400ms]", isGuest && "bg-gray-700 animate-none")} />
             </div>
           </div>
         </div>
@@ -130,24 +145,20 @@ const StatCard = ({
 );
 
 export const PortfolioSummary = () => {
+  const { user, loading: authLoading } = useAuth();
   const [data, setData] = useState<PortfolioData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [fetching, setFetching] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
 
   const fetchData = useCallback(async () => {
-    setLoading(true);
+    if (!user) return;
+
+    setFetching(true);
     setError(null);
     try {
       const response = await fetch('/api/user/portfolio-summary');
       if (!response.ok) {
-          if (response.status === 401) {
-              // Not logged in - we could either return null or show a "Login" prompt.
-              // For Home page, if user isn't logged in, we hide the section.
-              // BUT for authenticated users with zero balance, we MUST show it.
-              setLoading(false);
-              return;
-          }
           throw new Error('Vault synchronization failed');
       }
       const json = await response.json();
@@ -155,16 +166,26 @@ export const PortfolioSummary = () => {
     } catch (err: any) {
       setError(err.message);
     } finally {
-      setLoading(false);
+      setFetching(false);
     }
-  }, []);
+  }, [user]);
 
   useEffect(() => {
-    fetchData();
-  }, [fetchData, retryCount]);
+    if (user) {
+      fetchData();
+    }
+  }, [fetchData, retryCount, user]);
+
+  const displayData = useMemo(() => {
+    if (user && data) return data;
+    return GUEST_DATA;
+  }, [user, data]);
+
+  const isGuest = !user;
+  const isLoading = (authLoading || (user && fetching && !data));
 
   // Loading State - Premium Skeleton
-  if (loading && !data) {
+  if (isLoading) {
     return (
       <section className="container mx-auto px-6 py-12 relative z-20">
         <div className="max-w-6xl mx-auto space-y-6">
@@ -184,8 +205,8 @@ export const PortfolioSummary = () => {
     );
   }
 
-  // Error State - Friendly Error Card
-  if (error) {
+  // Error State - Friendly Error Card (Only for authenticated users who failed to fetch)
+  if (error && user) {
     return (
       <section className="container mx-auto px-6 py-12 relative z-20">
         <div className="max-w-6xl mx-auto">
@@ -209,10 +230,6 @@ export const PortfolioSummary = () => {
       </section>
     );
   }
-
-  // Final check: If no data and not loading, it means unauthenticated.
-  // In that case, we can return null to keep the landing page clean for guests.
-  if (!data) return null;
 
   return (
     <section className="container mx-auto px-6 py-12 relative z-20">
@@ -241,25 +258,58 @@ export const PortfolioSummary = () => {
                 </div>
                 <div className="flex items-center gap-1 text-[10px] text-gray-500 font-bold">
                     <Shield className="w-3 h-3" />
-                    AES-256 ENCRYPTED
+                    {isGuest ? 'VISITOR ACCESS' : 'AES-256 ENCRYPTED'}
                 </div>
               </div>
               <h2 className="text-xs md:text-sm font-black text-gray-400 uppercase tracking-[0.4em] mb-2">Total Net Assets</h2>
               <div className="text-5xl md:text-7xl lg:text-8xl font-black text-white tracking-tighter">
-                <AnimatedNumber value={data.totalAssets} />
+                <AnimatedNumber value={displayData.totalAssets} />
               </div>
             </div>
 
             <div className="flex flex-col items-center md:items-end gap-4">
-               <button className="px-8 py-4 bg-white text-black text-sm font-black uppercase tracking-widest rounded-full hover:bg-[#ff060a] hover:text-white transition-all duration-500 flex items-center gap-3 group/btn">
-                  Manage Portfolio
-                  <ArrowUpRight className="w-4 h-4 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
-               </button>
+               {isGuest ? (
+                 <div className="flex flex-col sm:flex-row gap-3">
+                   <Link href="/login" className="px-6 py-3 bg-white text-black text-xs font-black uppercase tracking-widest rounded-full hover:bg-gray-200 transition-all flex items-center gap-2">
+                     Sign In
+                   </Link>
+                   <Link href="/register" className="px-6 py-3 bg-[#ff060a] text-white text-xs font-black uppercase tracking-widest rounded-full hover:bg-[#d10508] transition-all flex items-center gap-2">
+                     Create Account
+                   </Link>
+                 </div>
+               ) : (
+                 <Link href="/dashboard/portfolio" className="px-8 py-4 bg-white text-black text-sm font-black uppercase tracking-widest rounded-full hover:bg-[#ff060a] hover:text-white transition-all duration-500 flex items-center gap-3 group/btn">
+                    Manage Portfolio
+                    <ArrowUpRight className="w-4 h-4 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
+                 </Link>
+               )}
                <div className="text-[10px] text-gray-500 font-mono tracking-widest uppercase">
-                  Last Sync: {new Date(data.timestamp || Date.now()).toLocaleTimeString()}
+                  {isGuest ? 'PORTFOLIO STATUS: INACTIVE' : `Last Sync: ${new Date(displayData.timestamp || Date.now()).toLocaleTimeString()}`}
                </div>
             </div>
           </div>
+
+          {/* Guest Information Banner */}
+          {isGuest && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-8 pt-8 border-t border-white/5 relative z-10 flex flex-col md:flex-row items-center justify-between gap-4"
+            >
+              <div className="flex items-center gap-3 text-gray-400">
+                <div className="p-2 rounded-lg bg-white/5">
+                  <Lock className="w-4 h-4 text-[#ff060a]" />
+                </div>
+                <p className="text-xs font-medium tracking-wide">
+                  Create an account or sign in to activate your portfolio.
+                </p>
+              </div>
+              <div className="hidden md:flex items-center gap-2 text-[10px] font-black text-[#ff060a] uppercase tracking-widest">
+                Start Investing Today
+                <ChevronRight className="w-3 h-3" />
+              </div>
+            </motion.div>
+          )}
 
           {/* Bottom Scanline Animation */}
           <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#ff060a]/30 to-transparent animate-scan" />
@@ -270,26 +320,30 @@ export const PortfolioSummary = () => {
           <StatCard
             icon={Zap}
             title="Mining Balance"
-            value={data.miningBalance}
+            value={displayData.miningBalance}
             delay={0.1}
+            isGuest={isGuest}
           />
           <StatCard
             icon={Users}
             title="Referral Earnings"
-            value={data.referralEarnings}
+            value={displayData.referralEarnings}
             delay={0.2}
+            isGuest={isGuest}
           />
           <StatCard
             icon={Wallet}
             title="Account Funding"
-            value={data.accountFunding}
+            value={displayData.accountFunding}
             delay={0.3}
+            isGuest={isGuest}
           />
           <StatCard
             icon={Gift}
             title="Reward Balance"
-            value={data.rewardBalance}
+            value={displayData.rewardBalance}
             delay={0.4}
+            isGuest={isGuest}
           />
         </div>
 
