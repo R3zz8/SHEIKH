@@ -1,6 +1,6 @@
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
-import { AuditLogger } from '@/lib/audit';
+import { AuditService } from './audit-service';
 
 const { Decimal } = Prisma;
 
@@ -22,7 +22,7 @@ export type LedgerType =
 export class BalanceService {
   /**
    * Credits a user's balance and creates a ledger entry.
-   * Updates both total balance and available balance.
+   * Updates both total balance and available balance atomically.
    */
   static async credit(
     userId: string,
@@ -30,137 +30,62 @@ export class BalanceService {
     type: LedgerType,
     referenceId: string,
     description: string,
-    metadata?: any,
+    audit?: { adminId?: string; reason?: string; ip?: string },
     tx?: Prisma.TransactionClient
   ) {
     const decimalAmount = new Decimal(amount.toString());
 
     const execute = async (client: Prisma.TransactionClient) => {
-      try {
-        const existingLedger = await client.balanceLedger.findFirst({
-          where: { userId, referenceId, type },
-        });
-
-        if (existingLedger) {
-          return existingLedger;
-        }
-
-        const updatedUser = await client.user.update({
-          where: { id: userId },
-          data: {
-            balance: { increment: decimalAmount },
-            availableBalance: { increment: decimalAmount },
-          },
-        });
-
-        const ledgerEntry = await client.balanceLedger.create({
-          data: {
-            userId,
-            amount: decimalAmount,
-            type,
-            referenceId,
-            description,
-            metadata: metadata || Prisma.JsonNull,
-          },
-        });
-
-        await AuditLogger.log({
-          userId,
-          action: 'BALANCE_CREDIT',
-          metadata: {
-            amount: decimalAmount.toString(),
-            type,
-            referenceId,
-            newBalance: updatedUser.balance.toString(),
-            newAvailable: updatedUser.availableBalance.toString(),
-          }
-        });
-
-        return ledgerEntry;
-      } catch (error) {
-        if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
-          const existing = await client.balanceLedger.findFirst({
-            where: { userId, referenceId, type }
-          });
-          if (existing) return existing;
-        }
-        throw error;
-      }
-    };
-
-    return tx ? await execute(tx) : await prisma.$transaction(async (newTx) => await execute(newTx));
-  }
-
-  /**
-   * Debits a user's available balance and creates a ledger entry.
-   * Decreases both total balance and available balance.
-   */
-  static async debit(
-    userId: string,
-    amount: Prisma.Decimal | number | string,
-    type: LedgerType,
-    referenceId: string,
-    description: string,
-    metadata?: any,
-    tx?: Prisma.TransactionClient
-  ) {
-    const decimalAmount = new Decimal(amount.toString());
-
-    const execute = async (client: Prisma.TransactionClient) => {
+      // 1. Pessimistic Lock for User
       const users = await client.$queryRaw<any[]>`
         SELECT balance, "availableBalance" FROM "User" WHERE id = ${userId} FOR UPDATE
       `;
+      if (users.length === 0) throw new Error('Entity not found');
 
-      if (users.length === 0) throw new Error('User not found');
-      const currentAvailable = new Decimal(users[0].availableBalance.toString());
-
-      if (currentAvailable.lt(decimalAmount)) {
-        throw new Error('Insufficient available balance');
-      }
-
+      // 2. Check for duplicate ledger (Idempotency)
       const existingLedger = await client.balanceLedger.findFirst({
         where: { userId, referenceId, type },
       });
-
       if (existingLedger) return existingLedger;
 
+      // 3. Update User Balances
       const updatedUser = await client.user.update({
         where: { id: userId },
         data: {
-          balance: { decrement: decimalAmount },
-          availableBalance: { decrement: decimalAmount },
+          balance: { increment: decimalAmount },
+          availableBalance: { increment: decimalAmount },
         },
       });
 
+      // 4. Create Ledger Entry
       const ledgerEntry = await client.balanceLedger.create({
         data: {
           userId,
-          amount: decimalAmount.neg(),
+          amount: decimalAmount,
           type,
           referenceId,
           description,
-          metadata: metadata || Prisma.JsonNull,
         },
       });
 
-      await AuditLogger.log({
-        userId,
-        action: 'BALANCE_DEBIT',
-        metadata: {
-          amount: decimalAmount.toString(),
-          type,
-          referenceId,
-          newBalance: updatedUser.balance.toString(),
-          newAvailable: updatedUser.availableBalance.toString(),
-        }
-      });
+      // 5. Audit Record
+      if (audit?.adminId) {
+        await AuditService.log({
+          userId: audit.adminId,
+          targetId: userId,
+          action: `FINANCIAL_${type}`,
+          ip: audit.ip,
+          previousValue: { balance: users[0].balance.toString(), available: users[0].availableBalance.toString() },
+          newValue: { balance: updatedUser.balance.toString(), available: updatedUser.availableBalance.toString() },
+          reason: audit.reason,
+          metadata: { referenceId, amount: decimalAmount.toString() }
+        });
+      }
 
       return ledgerEntry;
     };
 
-    return tx ? await execute(tx) : await prisma.$transaction(async (newTx) => await execute(newTx), {
-      isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
-    });
+    return tx ? await execute(tx) : await prisma.$transaction(async (newTx) => await execute(newTx));
   }
 
   /**
@@ -206,17 +131,6 @@ export class BalanceService {
         },
       });
 
-      await AuditLogger.log({
-        userId,
-        action: 'FUNDS_LOCKED',
-        metadata: {
-          amount: decimalAmount.toString(),
-          referenceId,
-          newAvailable: updatedUser.availableBalance.toString(),
-          newLocked: updatedUser.lockedBalance.toString(),
-        }
-      });
-
       return ledgerEntry;
     };
 
@@ -253,17 +167,6 @@ export class BalanceService {
           referenceId,
           description,
         },
-      });
-
-      await AuditLogger.log({
-        userId,
-        action: 'FUNDS_UNLOCKED',
-        metadata: {
-          amount: decimalAmount.toString(),
-          referenceId,
-          newAvailable: updatedUser.availableBalance.toString(),
-          newLocked: updatedUser.lockedBalance.toString(),
-        }
       });
 
       return ledgerEntry;
@@ -304,16 +207,70 @@ export class BalanceService {
         },
       });
 
-      await AuditLogger.log({
-        userId,
-        action: 'WITHDRAW_FINALIZED',
-        metadata: {
-          amount: decimalAmount.toString(),
-          referenceId,
-          newBalance: updatedUser.balance.toString(),
-          newLocked: updatedUser.lockedBalance.toString(),
-        }
+      return ledgerEntry;
+    };
+
+    return tx ? await execute(tx) : await prisma.$transaction(async (newTx) => await execute(newTx));
+  }
+
+  /**
+   * Debits a user's balance.
+   */
+  static async debit(
+    userId: string,
+    amount: Prisma.Decimal | number | string,
+    type: LedgerType,
+    referenceId: string,
+    description: string,
+    audit?: { adminId?: string; reason?: string; ip?: string },
+    tx?: Prisma.TransactionClient
+  ) {
+    const decimalAmount = new Decimal(amount.toString());
+
+    const execute = async (client: Prisma.TransactionClient) => {
+      const users = await client.$queryRaw<any[]>`
+        SELECT balance, "availableBalance" FROM "User" WHERE id = ${userId} FOR UPDATE
+      `;
+      if (users.length === 0) throw new Error('Entity not found');
+
+      const currentAvailable = new Decimal(users[0].availableBalance.toString());
+      if (currentAvailable.lt(decimalAmount)) throw new Error('Insufficient liquidity');
+
+      const existingLedger = await client.balanceLedger.findFirst({
+        where: { userId, referenceId, type },
       });
+      if (existingLedger) return existingLedger;
+
+      const updatedUser = await client.user.update({
+        where: { id: userId },
+        data: {
+          balance: { decrement: decimalAmount },
+          availableBalance: { decrement: decimalAmount },
+        },
+      });
+
+      const ledgerEntry = await client.balanceLedger.create({
+        data: {
+          userId,
+          amount: decimalAmount.neg(),
+          type,
+          referenceId,
+          description,
+        },
+      });
+
+      if (audit?.adminId) {
+        await AuditService.log({
+          userId: audit.adminId,
+          targetId: userId,
+          action: `FINANCIAL_${type}`,
+          ip: audit.ip,
+          previousValue: { balance: users[0].balance.toString(), available: users[0].availableBalance.toString() },
+          newValue: { balance: updatedUser.balance.toString(), available: updatedUser.availableBalance.toString() },
+          reason: audit.reason,
+          metadata: { referenceId, amount: decimalAmount.toString() }
+        });
+      }
 
       return ledgerEntry;
     };
@@ -321,20 +278,24 @@ export class BalanceService {
     return tx ? await execute(tx) : await prisma.$transaction(async (newTx) => await execute(newTx));
   }
 
-  static async getDerivedBalance(userId: string): Promise<Prisma.Decimal> {
-    const aggregate = await prisma.balanceLedger.aggregate({
-      where: { userId },
-      _sum: { amount: true },
-    });
-    return aggregate._sum.amount || new Decimal(0);
-  }
+  /**
+   * Recalculates and synchronizes balances from ledger.
+   * Authoritative source of truth is always the BalanceLedger.
+   */
+  static async syncBalance(userId: string, tx?: Prisma.TransactionClient) {
+    const execute = async (client: Prisma.TransactionClient) => {
+        const aggregate = await client.balanceLedger.aggregate({
+            where: { userId },
+            _sum: { amount: true },
+        });
+        const derivedBalance = aggregate._sum.amount || new Decimal(0);
 
-  static async syncBalance(userId: string) {
-    const derivedBalance = await this.getDerivedBalance(userId);
-    await prisma.user.update({
-      where: { id: userId },
-      data: { balance: derivedBalance },
-    });
-    return derivedBalance;
+        return await client.user.update({
+            where: { id: userId },
+            data: { balance: derivedBalance },
+        });
+    };
+
+    return tx ? await execute(tx) : await prisma.$transaction(async (newTx) => await execute(newTx));
   }
 }

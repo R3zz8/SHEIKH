@@ -48,6 +48,7 @@ export interface JWTPayload {
   id: string;
   email: string;
   role: string;
+  sudo?: boolean;
   sessionId?: string;
   tokenId?: string;
   iat?: number;

@@ -16,11 +16,21 @@ export type AuditAction =
   | 'SYSTEM_HEALTH_CHECK'
   | 'FUNDS_LOCKED'
   | 'FUNDS_UNLOCKED'
-  | 'WITHDRAW_FINALIZED';
+  | 'WITHDRAW_FINALIZED'
+  | 'SETTING_UPDATE'
+  | 'KYC_REVIEW'
+  | 'FLAG_TOGGLE'
+  | 'REPORT_EXPORT'
+  | 'SECURITY_EVENT';
 
 export interface AuditLogOptions {
   userId?: string;
+  targetId?: string;
+  targetType?: string;
   action: AuditAction;
+  previousValue?: any;
+  newValue?: any;
+  reason?: string;
   metadata?: any;
   ip?: string;
   userAgent?: string;
@@ -32,9 +42,13 @@ export class AuditLogger {
       return await prisma.auditLog.create({
         data: {
           userId: options.userId,
+          targetId: options.targetId,
           action: options.action,
           ip: options.ip,
           userAgent: options.userAgent,
+          previousValue: options.previousValue as Prisma.InputJsonValue,
+          newValue: options.newValue as Prisma.InputJsonValue,
+          reason: options.reason,
           metadata: options.metadata as Prisma.InputJsonValue,
         },
       });

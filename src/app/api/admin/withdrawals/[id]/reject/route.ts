@@ -1,21 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { getUserIdFromToken } from '@/lib/auth/jwt';
+import { withPermission } from '@/lib/auth/withRole';
 import { BalanceService } from '@/lib/services/balance-service';
 
 /**
  * Admin: Reject withdrawal
  */
-export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
+export const POST = withPermission('withdrawals:reject')(async (req: NextRequest, admin, { params }: { params: { id: string } }) => {
     try {
-        const adminId = await getUserIdFromToken(req);
-        if (!adminId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
-        const admin = await prisma.user.findUnique({ where: { id: adminId } });
-        if (admin?.role !== 'ADMIN' && admin?.role !== 'SUPERADMIN') {
-            return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-        }
-
+        const adminId = admin.id;
         const { reason } = await req.json();
         const { id } = await params;
 
@@ -70,4 +63,4 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
         console.error('[SECURITY] Admin rejection failed:', error);
         return NextResponse.json({ error: error.message }, { status: 500 });
     }
-}
+});
