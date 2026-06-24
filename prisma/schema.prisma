@@ -216,6 +216,7 @@ model User {
   commissions                   AffiliateCommission[]
   tickets                       Ticket[]
   responses                     Response[]
+  kycSubmission                 KYCSubmission?
 
   @@index([email])
   @@index([role])
@@ -280,16 +281,21 @@ model Session {
 }
 
 model AuditLog {
-  id        String   @id @default(cuid())
-  userId    String?
-  action    String   @db.VarChar(100)
-  ip        String?  @db.VarChar(45)
-  userAgent String?  @db.VarChar(500)
-  metadata  Json?
-  createdAt DateTime @default(now())
-  user      User?    @relation(fields: [userId], references: [id])
+  id            String   @id @default(cuid())
+  userId        String? // Admin or system who performed the action
+  targetId      String? // ID of the entity being modified
+  action        String   @db.VarChar(100)
+  ip            String?  @db.VarChar(45)
+  userAgent     String?  @db.VarChar(500)
+  previousValue Json?
+  newValue      Json?
+  reason        String?  @db.Text
+  metadata      Json?
+  createdAt     DateTime @default(now())
+  user          User?    @relation(fields: [userId], references: [id])
 
   @@index([userId])
+  @@index([targetId])
   @@index([action])
   @@index([createdAt])
   @@index([ip])
@@ -856,4 +862,71 @@ enum TicketStatus {
   OPEN
   IN_PROGRESS
   CLOSED
+}
+
+model SystemSetting {
+  key       String   @id @db.VarChar(100)
+  value     String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model FeatureFlag {
+  id          String   @id @default(cuid())
+  name        String   @unique @db.VarChar(100)
+  isEnabled   Boolean  @default(false)
+  description String?
+  updatedAt   DateTime @updatedAt
+}
+
+model KYCSubmission {
+  id              String      @id @default(cuid())
+  userId          String      @unique
+  status          KYCStatus   @default(PENDING)
+  documentType    String
+  documentFront   String
+  documentBack    String?
+  selfie          String
+  rejectionReason String?
+  reviewerId      String?
+  reviewerNotes   String?
+  submittedAt     DateTime    @default(now())
+  reviewedAt      DateTime?
+  updatedAt       DateTime    @updatedAt
+  user            User        @relation(fields: [userId], references: [id])
+  auditLogs       KYCAuditLog[]
+}
+
+model KYCAuditLog {
+  id              String        @id @default(cuid())
+  kycSubmissionId String
+  adminId         String
+  action          String
+  previousStatus  KYCStatus?
+  newStatus       KYCStatus
+  notes           String?
+  createdAt       DateTime      @default(now())
+  kycSubmission   KYCSubmission @relation(fields: [kycSubmissionId], references: [id], onDelete: Cascade)
+}
+
+enum KYCStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  RESUBMISSION_REQUESTED
+}
+
+model AdminNotification {
+  id          String   @id @default(cuid())
+  type        String   @db.VarChar(50)
+  title       String
+  message     String
+  severity    String   @default("INFO")
+  isRead      Boolean  @default(false)
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  @@index([type])
+  @@index([isRead])
+  @@index([createdAt])
 }

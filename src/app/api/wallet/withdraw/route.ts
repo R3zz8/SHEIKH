@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getUserIdFromToken } from '@/lib/auth/jwt';
 import { BalanceService } from '@/lib/services/balance-service';
+import { AdminNotificationService } from '@/lib/admin/notification-service';
 import { nanoid } from 'nanoid';
 
 /**
@@ -33,6 +34,15 @@ export async function POST(request: NextRequest) {
       withdrawalId,
       `User withdrawal (Legacy): ${withdrawAmount} USDT`
     );
+
+    // Notify Admin
+    await AdminNotificationService.send({
+      type: 'WITHDRAWAL_REQUEST',
+      title: 'Legacy Withdrawal Triggered',
+      message: `Entity ${userId} requested $${withdrawAmount} via legacy protocol`,
+      severity: Number(withdrawAmount) > 500 ? 'WARNING' : 'INFO',
+      metadata: { userId, withdrawalId, withdrawAmount }
+    });
 
     // Sync legacy wallet for backward compatibility
     try {

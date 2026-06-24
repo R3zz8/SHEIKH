@@ -67,6 +67,7 @@ export async function POST(req: NextRequest) {
           'COMMISSION',
           commissionId,
           `Affiliate commission from user ${userId}`,
+          undefined,
           tx
         );
       });

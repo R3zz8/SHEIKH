@@ -95,6 +95,7 @@ export abstract class BaseMonitor {
         'DEPOSIT',
         payment.id,
         `Crypto deposit: ${amountToCredit} ${payment.currency}`,
+        undefined,
         tx
       );
 

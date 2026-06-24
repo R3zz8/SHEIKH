@@ -1,68 +1,64 @@
-// src/app/api/admin/dashboard/route.ts
-import { NextResponse } from 'next/server';
-import { prisma } from '@/utils/prisma';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
+import { NextRequest, NextResponse } from 'next/server';
+import { prisma } from '@/lib/prisma';
+import { withPermission } from '@/lib/auth/withRole';
 
-export async function GET() {
-  const session = await getServerSession(authOptions);
-
-  if (!session || session.user.role !== 'ADMIN') {
-    return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
-  }
-
+export const GET = withPermission('system:health')(async () => {
   try {
-    const totalAffiliates = await prisma.affiliate.count();
-    const totalUnpaidBalances = await prisma.affiliate.aggregate({
-      _sum: {
-        commissionEarned: true,
-      },
-    });
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-    const topPerformers = await prisma.affiliate.findMany({
-      orderBy: {
-        commissionEarned: 'desc',
-      },
-      take: 5,
-      include: {
-        user: {
-          select: {
-            email: true,
-            firstName: true,
-            lastName: true,
-          },
-        },
-      },
-    });
+    const [
+      assets,
+      withdrawals,
+      deposits,
+      rewards,
+      users,
+      pendingWd,
+      pendingDep
+    ] = await Promise.all([
+      prisma.user.aggregate({ _sum: { balance: true, availableBalance: true } }),
+      prisma.balanceLedger.aggregate({
+          where: { type: 'WITHDRAW_COMPLETED' },
+          _sum: { amount: true }
+      }),
+      prisma.balanceLedger.aggregate({
+          where: { type: 'DEPOSIT_CONFIRMED' },
+          _sum: { amount: true }
+      }),
+      prisma.balanceLedger.aggregate({
+          where: { type: { in: ['COMMISSION', 'AFFILIATE_COMMISSION'] } },
+          _sum: { amount: true }
+      }),
+      prisma.user.count(),
+      prisma.withdrawal.count({ where: { status: 'PENDING' } }),
+      prisma.cryptoPayment.count({ where: { status: 'PENDING' } })
+    ]);
 
-    const payoutLogs = await prisma.referral.findMany({
-        orderBy: {
-            createdAt: 'desc',
+    // Simplified revenue (deposits today)
+    const dailyRevenue = await prisma.balanceLedger.aggregate({
+        where: {
+            type: 'DEPOSIT_CONFIRMED',
+            createdAt: { gte: today }
         },
-        take: 10,
-        include: {
-            affiliate: {
-                include: {
-                    user: {
-                        select: {
-                            email: true,
-                            firstName: true,
-                            lastName: true,
-                        }
-                    }
-                }
-            }
-        }
+        _sum: { amount: true }
     });
 
     return NextResponse.json({
-      totalAffiliates,
-      totalUnpaidBalances: totalUnpaidBalances._sum?.commissionEarned || 0,
-      topPerformers,
-      payoutLogs,
+      success: true,
+      stats: {
+          totalAssets: assets._sum.balance || 0,
+          liquidAssets: assets._sum.availableBalance || 0,
+          totalWithdrawals: Math.abs(Number(withdrawals._sum.amount || 0)),
+          totalDeposits: deposits._sum.amount || 0,
+          totalRewards: rewards._sum.amount || 0,
+          totalUsers: users,
+          pendingWithdrawals: pendingWd,
+          pendingDeposits: pendingDep,
+          dailyRevenue: dailyRevenue._sum.amount || 0
+      }
     });
   } catch (error) {
-    console.error(error);
-    return NextResponse.json({ message: 'An error occurred while fetching admin dashboard data' }, { status: 500 });
+    console.error('Dashboard API Error:', error);
+    return NextResponse.json({ success: false, error: 'Aggregation failed' }, { status: 500 });
   }
-}
+});
