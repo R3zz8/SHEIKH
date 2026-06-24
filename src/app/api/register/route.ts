@@ -83,33 +83,50 @@ export async function POST(req: NextRequest) {
         // Security: Hash password
         const hashedPassword = await hashPassword(password);
 
-        // Security: Create user with all required fields
+        // Security: Create user with all required fields in a transaction
         // Refactor: Users are now verified by default upon registration
-        const user = await prisma.user.create({
-            data: {
-                email: email.toLowerCase(),
-                password: hashedPassword,
-                firstName,
-                lastName,
-                username: username || null,
-                role: 'USER',
-                emailVerified: true, // Mark as verified by default
-                canLogin: true,
-                disabled: false,
-                loginAttempts: 0,
-                inviteCode: nanoid(10),
-                referredById,
-            },
-            select: {
-                id: true,
-                email: true,
-                firstName: true,
-                lastName: true,
-                username: true,
-                role: true,
-                emailVerified: true,
-                createdAt: true,
-            },
+        const user = await prisma.$transaction(async (tx) => {
+            const newUser = await tx.user.create({
+                data: {
+                    email: email.toLowerCase(),
+                    password: hashedPassword,
+                    firstName,
+                    lastName,
+                    username: username || null,
+                    role: 'USER',
+                    emailVerified: true,
+                    canLogin: true,
+                    disabled: false,
+                    loginAttempts: 0,
+                    inviteCode: nanoid(10),
+                    referredById,
+                    // Initialize linked models
+                    wallet: {
+                        create: {
+                            balance: 0,
+                            profit: 0,
+                        },
+                    },
+                    userProfile: {
+                        create: {
+                            level: 1,
+                            experiencePoints: 0,
+                        },
+                    },
+                },
+                select: {
+                    id: true,
+                    email: true,
+                    firstName: true,
+                    lastName: true,
+                    username: true,
+                    role: true,
+                    emailVerified: true,
+                    createdAt: true,
+                },
+            });
+
+            return newUser;
         });
 
         // Security: Get client information
