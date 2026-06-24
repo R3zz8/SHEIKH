@@ -14,6 +14,7 @@ import PremiumInvestmentBanner from '@/components/home/PremiumInvestmentBanner';
 import TronHeroClient from '@/components/hero/TronHeroClient';
 import GlobalSearch from '@/components/search/GlobalSearch';
 import ShortcutGrid from '@/components/ShortcutGrid';
+import PortfolioSummary from '@/components/home/PortfolioSummary';
 import { cn } from '@/lib/utils';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -70,6 +71,9 @@ export default function Home() {
 
         {/* 4. Main Hero Section (Mining Reactor Visuals) */}
         <TronHeroClient />
+
+        {/* Portfolio / Asset Summary Section - Exactly below Mining Section */}
+        <PortfolioSummary />
 
         {/* 5. Desktop Shortcut Grid (Visible only on desktop, below Hero) */}
         <div className="hidden lg:block -mt-32">
