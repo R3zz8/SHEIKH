@@ -98,39 +98,39 @@ const StatCard = ({
     whileInView={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.5, delay }}
     viewport={{ once: true }}
-    className="group relative p-5 rounded-2xl bg-[#0a0a0a]/60 backdrop-blur-xl border border-white/5 hover:border-[#ff060a]/30 transition-all duration-500 overflow-hidden"
+    className="group relative p-3.5 min-[375px]:p-5 rounded-xl min-[375px]:rounded-2xl bg-[#0a0a0a]/60 backdrop-blur-xl border border-white/5 hover:border-[#ff060a]/30 transition-all duration-500 overflow-hidden"
   >
     {isLoading ? (
       <div className="space-y-4 animate-pulse">
         <div className="flex justify-between">
-          <div className="w-10 h-10 bg-white/5 rounded-xl" />
-          <div className="w-12 h-5 bg-white/5 rounded-full" />
+          <div className="w-8 h-8 min-[375px]:w-10 min-[375px]:h-10 bg-white/5 rounded-xl" />
+          <div className="w-10 h-4 min-[375px]:w-12 min-[375px]:h-5 bg-white/5 rounded-full" />
         </div>
         <div className="space-y-2">
-          <div className="w-16 h-3 bg-white/5 rounded" />
-          <div className="w-24 h-6 bg-white/5 rounded" />
+          <div className="w-12 h-2.5 min-[375px]:w-16 min-[375px]:h-3 bg-white/5 rounded" />
+          <div className="w-20 h-5 min-[375px]:w-24 min-[375px]:h-6 bg-white/5 rounded" />
         </div>
       </div>
     ) : (
       <>
         <div className="absolute inset-0 bg-gradient-to-br from-[#ff060a]/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-        <div className="flex items-start justify-between mb-4 relative z-10">
-          <div className="p-2.5 rounded-xl bg-[#ff060a]/10 text-[#ff060a] group-hover:scale-110 transition-transform duration-500">
-            <Icon className="w-5 h-5" />
+        <div className="flex items-start justify-between mb-3 min-[375px]:mb-4 relative z-10">
+          <div className="p-1.5 min-[375px]:p-2.5 rounded-lg min-[375px]:rounded-xl bg-[#ff060a]/10 text-[#ff060a] group-hover:scale-110 transition-transform duration-500">
+            <Icon className="w-4 h-4 min-[375px]:w-5 min-[375px]:h-5" />
           </div>
-          <div className="flex items-center gap-1 px-2 py-1 rounded-full bg-white/5 text-gray-500 text-[10px] font-bold">
-            <TrendingUp className="w-3 h-3" />
+          <div className="flex items-center gap-0.5 min-[375px]:gap-1 px-1.5 py-0.5 min-[375px]:px-2 min-[375px]:py-1 rounded-full bg-white/5 text-gray-500 text-[8px] min-[375px]:text-[10px] font-bold">
+            <TrendingUp className="w-2.5 h-2.5 min-[375px]:w-3 min-[375px]:h-3" />
             {trend}
           </div>
         </div>
 
         <div className="relative z-10">
-          <p className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1">{title}</p>
-          <h4 className="text-xl font-black text-white tracking-tight">
+          <p className="text-[8px] min-[375px]:text-[10px] font-black text-gray-500 uppercase tracking-widest mb-0.5 min-[375px]:mb-1">{title}</p>
+          <h4 className="text-base min-[375px]:text-xl font-black text-white tracking-tight">
             <AnimatedNumber value={value} />
           </h4>
-          <div className="mt-4 flex items-center justify-between text-[9px] text-gray-600 font-medium">
+          <div className="mt-3 min-[375px]:mt-4 flex items-center justify-between text-[8px] min-[375px]:text-[9px] text-gray-600 font-medium">
             <span>{isGuest ? 'INITIALIZED' : 'SYNCED'}</span>
             <div className="flex gap-1">
                 <div className={cn("w-1 h-1 rounded-full bg-[#ff060a]/40 animate-pulse", isGuest && "bg-gray-700 animate-none")} />
@@ -187,15 +187,15 @@ export const PortfolioSummary = () => {
   // Loading State - Premium Skeleton
   if (isLoading) {
     return (
-      <section className="container mx-auto px-6 py-12 relative z-20">
-        <div className="max-w-6xl mx-auto space-y-6">
-          <div className="relative p-12 rounded-[2rem] bg-[#0a0a0a]/60 backdrop-blur-xl border border-white/5 animate-pulse">
+      <section className="container mx-auto px-6 py-8 md:py-12 relative z-20">
+        <div className="max-w-6xl mx-auto space-y-4 md:space-y-6">
+          <div className="relative p-5 min-[375px]:p-8 md:p-12 rounded-[1.5rem] md:rounded-[2rem] bg-[#0a0a0a]/60 backdrop-blur-xl border border-white/5 animate-pulse">
             <div className="space-y-4">
-              <div className="w-32 h-6 bg-white/5 rounded-full" />
-              <div className="w-64 h-16 bg-white/5 rounded-2xl" />
+              <div className="w-24 md:w-32 h-4 md:h-6 bg-white/5 rounded-full" />
+              <div className="w-48 md:w-64 h-10 md:h-16 bg-white/5 rounded-2xl" />
             </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
             {[1, 2, 3, 4].map((i) => (
               <StatCard key={i} icon={Loader2} title="LOADING..." value={0} isLoading={true} />
             ))}
@@ -232,8 +232,8 @@ export const PortfolioSummary = () => {
   }
 
   return (
-    <section className="container mx-auto px-6 py-12 relative z-20">
-      <div className="max-w-6xl mx-auto space-y-6">
+    <section className="container mx-auto px-6 py-8 md:py-12 relative z-20">
+      <div className="max-w-6xl mx-auto space-y-4 md:space-y-6">
 
         {/* Top Header Card: Total Assets */}
         <motion.div
@@ -241,7 +241,7 @@ export const PortfolioSummary = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="relative p-8 md:p-12 rounded-[2rem] bg-gradient-to-br from-[#0a0a0a] to-[#050505] border border-white/5 shadow-[0_0_80px_rgba(0,0,0,0.8)] overflow-hidden group"
+          className="relative p-5 min-[375px]:p-8 md:p-12 rounded-[1.5rem] md:rounded-[2rem] bg-gradient-to-br from-[#0a0a0a] to-[#050505] border border-white/5 shadow-[0_0_80px_rgba(0,0,0,0.8)] overflow-hidden group"
         >
           {/* Animated Background Elements */}
           <div className="absolute inset-0 overflow-hidden">
@@ -252,35 +252,35 @@ export const PortfolioSummary = () => {
 
           <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="text-center md:text-left">
-              <div className="flex items-center justify-center md:justify-start gap-3 mb-4">
-                <div className="px-3 py-1 rounded-full border border-[#ff060a]/30 bg-[#ff060a]/10 text-[#ff060a] text-[10px] font-black tracking-[0.2em] uppercase">
+              <div className="flex items-center justify-center md:justify-start gap-2 min-[375px]:gap-3 mb-3 md:mb-4">
+                <div className="px-2 py-0.5 min-[375px]:px-3 min-[375px]:py-1 rounded-full border border-[#ff060a]/30 bg-[#ff060a]/10 text-[#ff060a] text-[8px] min-[375px]:text-[10px] font-black tracking-[0.2em] uppercase">
                   Institutional Vault
                 </div>
-                <div className="flex items-center gap-1 text-[10px] text-gray-500 font-bold">
-                    <Shield className="w-3 h-3" />
+                <div className="flex items-center gap-1 text-[8px] min-[375px]:text-[10px] text-gray-500 font-bold">
+                    <Shield className="w-2.5 h-2.5 min-[375px]:w-3 min-[375px]:h-3" />
                     {isGuest ? 'VISITOR ACCESS' : 'AES-256 ENCRYPTED'}
                 </div>
               </div>
-              <h2 className="text-xs md:text-sm font-black text-gray-400 uppercase tracking-[0.4em] mb-2">Total Net Assets</h2>
-              <div className="text-5xl md:text-7xl lg:text-8xl font-black text-white tracking-tighter">
+              <h2 className="text-[10px] min-[375px]:text-xs md:text-sm font-black text-gray-400 uppercase tracking-[0.4em] mb-1 md:mb-2">Total Net Assets</h2>
+              <div className="text-3xl min-[375px]:text-4xl min-[430px]:text-5xl md:text-7xl lg:text-8xl font-black text-white tracking-tighter">
                 <AnimatedNumber value={displayData.totalAssets} />
               </div>
             </div>
 
-            <div className="flex flex-col items-center md:items-end gap-4">
+            <div className="flex flex-col items-center md:items-end gap-3 md:gap-4">
                {isGuest ? (
-                 <div className="flex flex-col sm:flex-row gap-3">
-                   <Link href="/login" className="px-6 py-3 bg-white text-black text-xs font-black uppercase tracking-widest rounded-full hover:bg-gray-200 transition-all flex items-center gap-2">
+                 <div className="flex gap-2 min-[375px]:gap-3">
+                   <Link href="/login" className="px-4 py-2 min-[375px]:px-6 min-[375px]:py-3 bg-white text-black text-[10px] min-[375px]:text-xs font-black uppercase tracking-widest rounded-full hover:bg-gray-200 transition-all flex items-center gap-2">
                      Sign In
                    </Link>
-                   <Link href="/register" className="px-6 py-3 bg-[#ff060a] text-white text-xs font-black uppercase tracking-widest rounded-full hover:bg-[#d10508] transition-all flex items-center gap-2">
+                   <Link href="/register" className="px-4 py-2 min-[375px]:px-6 min-[375px]:py-3 bg-[#ff060a] text-white text-[10px] min-[375px]:text-xs font-black uppercase tracking-widest rounded-full hover:bg-[#d10508] transition-all flex items-center gap-2">
                      Create Account
                    </Link>
                  </div>
                ) : (
-                 <Link href="/dashboard/portfolio" className="px-8 py-4 bg-white text-black text-sm font-black uppercase tracking-widest rounded-full hover:bg-[#ff060a] hover:text-white transition-all duration-500 flex items-center gap-3 group/btn">
+                 <Link href="/dashboard/portfolio" className="px-6 py-3 md:px-8 md:py-4 bg-white text-black text-xs md:text-sm font-black uppercase tracking-widest rounded-full hover:bg-[#ff060a] hover:text-white transition-all duration-500 flex items-center gap-3 group/btn">
                     Manage Portfolio
-                    <ArrowUpRight className="w-4 h-4 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
+                    <ArrowUpRight className="w-3 h-3 md:w-3 md:h-3 lg:w-4 lg:h-4 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
                  </Link>
                )}
                <div className="text-[10px] text-gray-500 font-mono tracking-widest uppercase">
@@ -294,13 +294,13 @@ export const PortfolioSummary = () => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mt-8 pt-8 border-t border-white/5 relative z-10 flex flex-col md:flex-row items-center justify-between gap-4"
+              className="mt-5 pt-5 min-[375px]:mt-8 min-[375px]:pt-8 border-t border-white/5 relative z-10 flex flex-col md:flex-row items-center justify-between gap-4"
             >
               <div className="flex items-center gap-3 text-gray-400">
-                <div className="p-2 rounded-lg bg-white/5">
-                  <Lock className="w-4 h-4 text-[#ff060a]" />
+                <div className="p-1.5 min-[375px]:p-2 rounded-md min-[375px]:rounded-lg bg-white/5">
+                  <Lock className="w-3.5 h-3.5 min-[375px]:w-4 min-[375px]:h-4 text-[#ff060a]" />
                 </div>
-                <p className="text-xs font-medium tracking-wide">
+                <p className="text-[10px] min-[375px]:text-xs font-medium tracking-wide">
                   Create an account or sign in to activate your portfolio.
                 </p>
               </div>
@@ -315,8 +315,8 @@ export const PortfolioSummary = () => {
           <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#ff060a]/30 to-transparent animate-scan" />
         </motion.div>
 
-        {/* 2x2 Grid of Sub-Balances */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        {/* 2x2 Grid of Sub-Balances - Optimized for Dense Mobile Display */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
           <StatCard
             icon={Zap}
             title="Mining Balance"
