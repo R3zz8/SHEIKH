@@ -27,7 +27,7 @@ const SHORTCUTS = [
 
 export default function ShortcutGrid() {
   return (
-    <section className="container mx-auto px-6 py-12 relative z-20">
+    <section className="container mx-auto px-6 py-0 md:py-12 relative z-20">
       {/* 4x2 Mobile / 8x1 Desktop */}
       <div className="grid grid-cols-4 lg:grid-cols-8 gap-4">
         {SHORTCUTS.map((item, index) => (

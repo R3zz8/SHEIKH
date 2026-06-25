@@ -59,29 +59,46 @@ export default function Home() {
       <div className="relative z-10">
         {/* 1. Header (Already in Layout) */}
 
-        {/* 2. Search Section */}
-        <div className="pt-20 lg:pt-32 pb-8">
+        {/* ================================================== */}
+        {/* MOBILE VERTICAL RHYTHM SYSTEM (320px - 480px)      */}
+        {/* ================================================== */}
+        {/* CONNECTED: pb-4 (Dashboard items that share context) */}
+        {/* STANDARD:  pb-12 (Major distinct sections)          */}
+        {/* PREMIUM:   pb-20 (Flagship visual breaks)          */}
+        {/* ================================================== */}
+
+        {/* 1. Global Search (Connected to Shortcuts) */}
+        <div className="pt-20 lg:pt-32 pb-4">
             <GlobalSearch />
         </div>
 
-        {/* 3. Mobile Shortcut Grid (Visible only on mobile) */}
-        <div className="lg:hidden">
+        {/* 2. Mobile Shortcuts (Connected to 3D Mining) */}
+        <div className="lg:hidden pb-4">
             <ShortcutGrid />
         </div>
 
-        {/* 4. Main Hero Section (Mining Reactor Visuals) */}
-        <TronHeroClient />
+        {/* 3. 3D Mining Hero (Connected to Portfolio) */}
+        <div className="pb-4 lg:pb-0">
+            <TronHeroClient />
+        </div>
 
-        {/* Portfolio / Asset Summary Section - Exactly below Mining Section */}
-        <PortfolioSummary />
+        {/* 4. Portfolio Summary (Connected gap to Investment) */}
+        <div className="pb-4">
+            <PortfolioSummary />
+        </div>
 
-        {/* 5. Desktop Shortcut Grid (Visible only on desktop, below Hero) */}
+        {/* 5. Investment Plans (Standard gap to Terminal) */}
+        <div className="pb-12">
+            <PremiumInvestmentBanner />
+        </div>
+
+        {/* 6. Desktop Shortcut Grid (Visible only on desktop, below Hero) */}
         <div className="hidden lg:block -mt-32">
             <ShortcutGrid />
         </div>
 
-        {/* Live Terminal Integration directly on Home */}
-        <section className="container mx-auto px-6 py-12 md:py-20 relative z-20 -mt-24">
+        {/* 7. Reactor Terminal (Standard gap to Market Assets) */}
+        <section className="container mx-auto px-6 pt-0 pb-12 md:py-20 relative z-20 md:-mt-24">
           <div className="p-6 md:p-10 rounded-2xl bg-[#0a0a0a]/60 backdrop-blur-3xl border border-white/5 hover:border-[#ff060a]/20 shadow-[0_0_50px_rgba(0,0,0,0.5)] transition-all duration-700 overflow-hidden relative group">
             <div className="absolute inset-0 bg-gradient-to-br from-[#ff060a]/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
             <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#ff060a]/50 to-transparent animate-scan" />
@@ -126,14 +143,13 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 5. Market Assets Section */}
-        <Categories />
+        {/* 8. Market Assets (Standard gap to Features) */}
+        <div className="pb-12">
+            <Categories />
+        </div>
 
-        {/* 6. Premium Investment Banner */}
-        <PremiumInvestmentBanner />
-
-        {/* Features Section */}
-        <section className="container mx-auto px-6 py-8 md:py-32 relative">
+        {/* 9. Features Section (Standard gap to Deals) */}
+        <section className="container mx-auto px-6 pt-0 pb-12 md:py-32 relative">
           <div className="absolute inset-0 bg-[#ff060a]/5 blur-[120px] rounded-full pointer-events-none translate-y-1/4" />
 
           <div className="max-w-4xl mx-auto text-center mb-8 md:mb-20 relative z-10">
@@ -178,20 +194,30 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Amazing Deals & Carousels */}
-        <AmazingDeals />
-        <CarouselMobile />
+        {/* 10. Amazing Deals (Standard gap to Carousel) */}
+        <div className="pb-12">
+            <AmazingDeals />
+        </div>
+
+        {/* 11. Mobile Carousel (Standard gap to Scenes) */}
+        <div className="pb-12">
+            <CarouselMobile />
+        </div>
+
+        {/* 12. Desktop BMW Carousel */}
         <BMWCarousel />
 
-        {/* Additional Scenes */}
-        <OptimizedCryptoCore
-          height="400px"
-          enableControls={false}
-          autoRotate={true}
-          intensity={1.5}
-          className="rounded-lg my-8 md:my-16"
-          posterImage="/tree3d.jpeg"
-        />
+        {/* 13. Additional Scenes (Standard gap) */}
+        <div className="pb-12">
+            <OptimizedCryptoCore
+              height="400px"
+              enableControls={false}
+              autoRotate={true}
+              intensity={1.5}
+              className="rounded-lg mt-0 mb-0 md:my-8 lg:my-16"
+              posterImage="/tree3d.jpeg"
+            />
+        </div>
 
       </div>
 

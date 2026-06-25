@@ -36,7 +36,7 @@ import { motion } from 'framer-motion';
 
 export default function Categories() {
     return (
-        <section className="container mx-auto px-6 py-12 md:py-32 relative overflow-hidden">
+        <section className="container mx-auto px-6 pt-0 pb-0 md:py-32 relative overflow-hidden">
             {/* Subtle background glow */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[#ff060a]/5 blur-[120px] rounded-full pointer-events-none" />
 

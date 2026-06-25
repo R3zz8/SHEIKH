@@ -56,7 +56,7 @@ export default function AmazingDeals() {
 
   if (!isClient || loading) {
     return (
-      <section className="container mx-auto px-4 py-16">
+      <section className="container mx-auto px-4 py-8 md:py-16">
         <div className="animate-pulse">
           <div className="h-8 bg-secondary rounded w-64 mx-auto mb-4"></div>
           <div className="h-4 bg-secondary rounded w-96 mx-auto mb-12"></div>
@@ -76,7 +76,7 @@ export default function AmazingDeals() {
 
   if (error) {
     return (
-      <section className="container mx-auto px-4 py-16">
+      <section className="container mx-auto px-4 py-8 md:py-16">
         <div className="text-center">
           <h2 className="text-3xl font-bold text-destructive mb-4">Error Loading Deals</h2>
           <p className="text-muted-foreground">{error}</p>
@@ -87,7 +87,7 @@ export default function AmazingDeals() {
 
   if (products.length === 0) {
     return (
-      <section className="container mx-auto px-4 py-16">
+      <section className="container mx-auto px-4 py-8 md:py-16">
         <div className="text-center">
           <h2 className="text-3xl font-bold mb-4">No Amazing Deals</h2>
           <p className="text-muted-foreground">Check back soon for amazing offers!</p>
@@ -97,7 +97,7 @@ export default function AmazingDeals() {
   }
 
   return (
-    <section className="container mx-auto px-4 py-16">
+    <section className="container mx-auto px-4 pt-0 pb-0 md:py-16">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
