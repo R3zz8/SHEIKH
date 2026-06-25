@@ -89,7 +89,7 @@ const Scene = () => {
 
 export const TronHologramHero = memo(() => {
   return (
-    <section className="relative w-full min-h-screen bg-[#050505] overflow-hidden flex items-center justify-center pt-24 lg:pt-0">
+    <section className="relative w-full min-h-0 lg:min-h-screen bg-[#050505] overflow-hidden flex items-center justify-center pt-0 md:pt-24 lg:pt-0">
       {/* Premium Dark Background with Subtle Gradients */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-[#ff4500] opacity-[0.03] blur-[120px]" />
@@ -98,7 +98,7 @@ export const TronHologramHero = memo(() => {
       </div>
 
       {/* Main Content Overlay */}
-      <div className="container mx-auto px-4 md:px-6 relative z-10 grid max-md:grid-cols-[1fr_100px] lg:grid-cols-2 gap-4 md:gap-12 items-center pointer-events-none py-12 md:py-0">
+      <div className="container mx-auto px-4 md:px-6 relative z-10 grid max-md:grid-cols-[1fr_100px] lg:grid-cols-2 gap-4 md:gap-12 items-center pointer-events-none py-0 md:py-12 lg:py-0">
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
@@ -130,7 +130,7 @@ export const TronHologramHero = memo(() => {
           </div>
         </motion.div>
 
-        <div className="relative h-[250px] sm:h-[500px] md:h-[600px] w-full max-md:w-[100px] pointer-events-auto order-1 lg:order-2 max-md:order-2 -mt-2 md:-mt-12 lg:mt-0">
+        <div className="relative h-[250px] sm:h-[500px] md:h-[600px] w-full max-md:w-[100px] pointer-events-auto order-1 lg:order-2 max-md:order-2 mt-0 md:-mt-12 lg:mt-0">
           <Canvas
             shadows
             dpr={[1, 2]}

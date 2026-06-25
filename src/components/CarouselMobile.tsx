@@ -49,7 +49,7 @@ export default function MobileCarousel({ autoPlayInterval = 5000 }) {
 
   if (isLoading || isError || images.length === 0) {
     return (
-      <div className="w-full block md:hidden">
+      <div className="w-full block md:hidden py-8">
         <div className="relative overflow-hidden rounded-lg shadow-lg bg-card border border-border mx-auto max-w-sm h-64 flex items-center justify-center">
           <p className="text-muted-foreground">{isLoading ? 'Loading...' : 'No slides available.'}</p>
         </div>
@@ -58,7 +58,7 @@ export default function MobileCarousel({ autoPlayInterval = 5000 }) {
   }
 
   return (
-    <div className="w-full block md:hidden">
+    <div className="w-full block md:hidden pt-0 pb-0">
       <div className="relative overflow-hidden rounded-lg shadow-lg bg-card border border-border mx-auto max-w-sm">
         <Swiper
           modules={[Navigation, Pagination, Autoplay, EffectFade]}

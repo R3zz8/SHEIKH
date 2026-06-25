@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 
 const PremiumInvestmentBanner = () => {
   return (
-    <section className="container mx-auto px-6 py-12 md:py-24 relative z-30 overflow-hidden">
+    <section className="container mx-auto px-6 pt-0 pb-0 md:py-24 relative z-30 overflow-hidden">
       <div className="grid grid-cols-10 md:grid-cols-1 lg:grid-cols-10 gap-2 md:gap-6">
 
         {/* Main Hero Card (70%) */}

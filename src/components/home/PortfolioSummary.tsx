@@ -187,7 +187,7 @@ export const PortfolioSummary = () => {
   // Loading State - Premium Skeleton
   if (isLoading) {
     return (
-      <section className="container mx-auto px-6 py-8 md:py-12 relative z-20">
+      <section className="container mx-auto px-6 pt-0 pb-0 md:py-12 relative z-20">
         <div className="max-w-6xl mx-auto space-y-4 md:space-y-6">
           <div className="relative p-5 min-[375px]:p-8 md:p-12 rounded-[1.5rem] md:rounded-[2rem] bg-[#0a0a0a]/60 backdrop-blur-xl border border-white/5 animate-pulse">
             <div className="space-y-4">
@@ -208,7 +208,7 @@ export const PortfolioSummary = () => {
   // Error State - Friendly Error Card (Only for authenticated users who failed to fetch)
   if (error && user) {
     return (
-      <section className="container mx-auto px-6 py-12 relative z-20">
+      <section className="container mx-auto px-6 pt-0 pb-0 md:py-12 relative z-20">
         <div className="max-w-6xl mx-auto">
           <div className="p-8 md:p-12 rounded-[2rem] bg-gradient-to-br from-[#0a0a0a] to-[#0d0404] border border-[#ff060a]/20 flex flex-col items-center text-center space-y-6">
             <div className="p-4 rounded-full bg-[#ff060a]/10 text-[#ff060a]">
@@ -232,7 +232,7 @@ export const PortfolioSummary = () => {
   }
 
   return (
-    <section className="container mx-auto px-6 py-8 md:py-12 relative z-20">
+    <section className="container mx-auto px-6 pt-0 pb-0 md:py-12 relative z-20">
       <div className="max-w-6xl mx-auto space-y-4 md:space-y-6">
 
         {/* Top Header Card: Total Assets */}
