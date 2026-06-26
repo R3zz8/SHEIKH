@@ -20,8 +20,8 @@
   "scripts": {
     "dev": "next dev",
     "dev:turbo": "next dev --turbo",
-    "build": "pnpm generate && next build && cp -r prisma .next/standalone/ && cp prisma.config.ts .next/standalone/",
-    "build:webpack": "pnpm generate && next build",
+    "build": "next build && mkdir -p .next/standalone/prisma && cp -r prisma/* .next/standalone/prisma/ && cp prisma.config.* .next/standalone/ 2>/dev/null || true",
+    "build:webpack": "next build",
     "start": "node .next/standalone/server.js",
     "prod": "pnpm build && pnpm start",
     "lint": "next lint",
