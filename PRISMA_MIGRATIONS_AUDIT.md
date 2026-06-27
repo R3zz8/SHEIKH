@@ -174,7 +174,7 @@ CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_product_baseprice_status_unique" ON
 
 ```bash
 # Create full database backup
-pg_dump "postgresql://neondb_owner:npg_123456789@ep-divine-bar-adpdpd8q.c-2.us-east-1.aws.neon.tech/neondb?sslmode=require" \
+pg_dump "$DATABASE_URL" \
   --verbose \
   --clean \
   --no-owner \
@@ -182,7 +182,7 @@ pg_dump "postgresql://neondb_owner:npg_123456789@ep-divine-bar-adpdpd8q.c-2.us-e
   --file="sheikh-shop-backup-$(date +%Y%m%d-%H%M%S).sql"
 
 # Create schema-only backup
-pg_dump "postgresql://neondb_owner:npg_123456789@ep-divine-bar-adpdpd8q.c-2.us-east-1.aws.neon.tech/neondb?sslmode=require" \
+pg_dump "$DATABASE_URL" \
   --schema-only \
   --verbose \
   --file="sheikh-shop-schema-backup-$(date +%Y%m%d-%H%M%S).sql"

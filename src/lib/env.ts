@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 const envSchema = z.object({
   DATABASE_URL: z.string().url().optional(),
+  DIRECT_URL: z.string().url().optional(),
   CRYPTO_MONITOR_SECRET: z.string().min(16, "Secret should be at least 16 characters").default("placeholder-secret-16-chars"),
   USDT_CONTRACT_ADDRESS: z.string().startsWith('T').optional().default('TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t'),
   TRONGRID_API_KEY: z.string().optional(),
