@@ -13,7 +13,8 @@ export default defineConfig({
   },
   datasource: {
     url: process.env.DATABASE_URL || '',
+    // Use DIRECT_URL for migrations (Neon requirement for unpooled connection)
     // @ts-ignore - directUrl is supported by Prisma CLI but may be missing from types in 7.8
-    directUrl: process.env.DIRECT_URL || '',
+    directUrl: process.env.DIRECT_URL || process.env.DATABASE_URL || '',
   },
 });

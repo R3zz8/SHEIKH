@@ -8,7 +8,15 @@ set -e
 # Configuration
 BACKUP_DIR="migration-backups"
 TIMESTAMP=$(date +%Y%m%d-%H%M%S)
-DB_URL="${DATABASE_URL:-postgresql://neondb_owner:npg_123456789@ep-divine-bar-adpdpd8q.c-2.us-east-1.aws.neon.tech/neondb?sslmode=require}"
+
+# Use DIRECT_URL (unpooled) if available, otherwise fallback to DATABASE_URL
+DB_URL="${DIRECT_URL:-${DATABASE_URL:-}}"
+
+if [[ -z "$DB_URL" ]]; then
+  echo "❌ ERROR: Neither DIRECT_URL nor DATABASE_URL is set." >&2
+  echo "Please set your database connection string in .env or as an environment variable." >&2
+  exit 1
+fi
 
 echo "🔄 Starting migration backup process..."
 
