@@ -11,7 +11,7 @@ test.describe('Mobile Carousel Management', () => {
 
     // Fill in the login form
     await page.fill('input[name="email"]', 'rezadhu615@gmail.com');
-    await page.fill('input[name="password"]', 'Temp@1374');
+    await page.fill('input[name="password"]', process.env.SUPERADMIN_PASSWORD || 'Temp@1374');
 
     // Click the sign-in button
     await page.click('button[type="submit"]');

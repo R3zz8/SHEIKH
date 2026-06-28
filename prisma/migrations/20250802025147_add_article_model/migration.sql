@@ -11,10 +11,10 @@ ALTER TABLE "public"."Review" DROP CONSTRAINT "Review_productId_fkey";
 ALTER TABLE "public"."Review" DROP CONSTRAINT "Review_userId_fkey";
 
 -- DropTable
-DROP TABLE "public"."Review";
+DROP TABLE IF EXISTS "public"."Review";
 
 -- CreateTable
-CREATE TABLE "public"."Article" (
+CREATE TABLE IF NOT EXISTS "public"."Article" (
     "id" TEXT NOT NULL,
     "title" VARCHAR(255) NOT NULL,
     "slug" VARCHAR(255) NOT NULL,
@@ -29,19 +29,19 @@ CREATE TABLE "public"."Article" (
 );
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Article_slug_key" ON "public"."Article"("slug");
+CREATE UNIQUE INDEX IF NOT EXISTS "Article_slug_key" ON "public"."Article"("slug");
 
 -- CreateIndex
-CREATE INDEX "Article_slug_idx" ON "public"."Article"("slug");
+CREATE INDEX IF NOT EXISTS "Article_slug_idx" ON "public"."Article"("slug");
 
 -- CreateIndex
-CREATE INDEX "Article_authorId_idx" ON "public"."Article"("authorId");
+CREATE INDEX IF NOT EXISTS "Article_authorId_idx" ON "public"."Article"("authorId");
 
 -- CreateIndex
-CREATE INDEX "Article_createdAt_idx" ON "public"."Article"("createdAt");
+CREATE INDEX IF NOT EXISTS "Article_createdAt_idx" ON "public"."Article"("createdAt");
 
 -- CreateIndex
-CREATE INDEX "Article_title_idx" ON "public"."Article"("title");
+CREATE INDEX IF NOT EXISTS "Article_title_idx" ON "public"."Article"("title");
 
 -- AddForeignKey
-ALTER TABLE "public"."Article" ADD CONSTRAINT "Article_authorId_fkey" FOREIGN KEY ("authorId") REFERENCES "public"."User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "public"."Article" DROP CONSTRAINT IF EXISTS "Article_authorId_fkey"; ALTER TABLE "public"."Article" ADD CONSTRAINT "Article_authorId_fkey" FOREIGN KEY ("authorId") REFERENCES "public"."User"("id") ON DELETE CASCADE ON UPDATE CASCADE;

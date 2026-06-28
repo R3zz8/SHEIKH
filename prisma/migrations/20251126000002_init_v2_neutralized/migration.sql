@@ -1,0 +1,2 @@
+-- Neutralized
+SELECT 1;

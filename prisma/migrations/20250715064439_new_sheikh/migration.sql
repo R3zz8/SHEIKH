@@ -6,8 +6,16 @@
 */
 -- AlterEnum
 BEGIN;
-CREATE TYPE "ProductCategory_new" AS ENUM ('HONEY', 'SAFFRON', 'DATES', 'OTHERS');
-ALTER TABLE "Product" ALTER COLUMN "category" TYPE "ProductCategory_new" USING ("category"::text::"ProductCategory_new");
+DO $$ BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'ProductCategory_new') THEN
+        CREATE TYPE "ProductCategory_new" AS ENUM ('HONEY', 'SAFFRON', 'DATES', 'OTHERS');
+    END IF;
+END $$;
+DO $$ BEGIN
+    IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'Product' AND column_name = 'category') THEN
+        ALTER TABLE "Product" ALTER COLUMN "category" TYPE "ProductCategory_new" USING ("category"::text::"ProductCategory_new");
+    END IF;
+END $$;
 ALTER TYPE "ProductCategory" RENAME TO "ProductCategory_old";
 ALTER TYPE "ProductCategory_new" RENAME TO "ProductCategory";
 DROP TYPE "ProductCategory_old";

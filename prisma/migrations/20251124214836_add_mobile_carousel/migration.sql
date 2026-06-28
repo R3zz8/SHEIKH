@@ -1,5 +1,5 @@
 -- CreateTable
-CREATE TABLE "MobileCarousel" (
+CREATE TABLE IF NOT EXISTS "MobileCarousel" (
     "id" TEXT NOT NULL,
     "title" TEXT NOT NULL,
     "image" TEXT NOT NULL,
@@ -12,4 +12,4 @@ CREATE TABLE "MobileCarousel" (
 );
 
 -- CreateIndex
-CREATE INDEX "MobileCarousel_order_idx" ON "MobileCarousel"("order");
+CREATE INDEX IF NOT EXISTS "MobileCarousel_order_idx" ON "MobileCarousel"("order");

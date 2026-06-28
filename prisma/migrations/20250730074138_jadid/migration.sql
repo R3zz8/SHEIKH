@@ -23,7 +23,11 @@
 
 */
 -- CreateEnum
-CREATE TYPE "UserRole" AS ENUM ('USER', 'ADMIN', 'EDITOR', 'MODERATOR', 'SUPERADMIN', 'SYSTEM');
+DO $$ BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'UserRole') THEN
+        CREATE TYPE "UserRole" AS ENUM ('USER', 'ADMIN', 'EDITOR', 'MODERATOR', 'SUPERADMIN', 'SYSTEM');
+    END IF;
+END $$;
 
 -- DropForeignKey
 ALTER TABLE "CartItem" DROP CONSTRAINT "CartItem_productId_fkey";
@@ -38,106 +42,114 @@ ALTER TABLE "RecoveryCode" DROP CONSTRAINT "RecoveryCode_userId_fkey";
 ALTER TABLE "Session" DROP CONSTRAINT "Session_userId_fkey";
 
 -- AlterTable
-ALTER TABLE "AuditLog" ALTER COLUMN "action" SET DATA TYPE VARCHAR(100),
+DO $$ BEGIN
+    IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'AuditLog' AND column_name = 'action') THEN
+        ALTER TABLE "AuditLog" ALTER COLUMN "action" SET DATA TYPE VARCHAR(100),
 ALTER COLUMN "ip" SET DATA TYPE VARCHAR(45),
 ALTER COLUMN "userAgent" SET DATA TYPE VARCHAR(500);
+    END IF;
+END $$;
 
 -- AlterTable
-ALTER TABLE "CartItem" ADD COLUMN     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-ADD COLUMN     "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ALTER TABLE "CartItem" ADD COLUMN IF NOT EXISTS     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ADD COLUMN IF NOT EXISTS     "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 ALTER COLUMN "quantity" SET DEFAULT 1;
 
 -- AlterTable
-ALTER TABLE "Image" ADD COLUMN     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ALTER TABLE "Image" ADD COLUMN IF NOT EXISTS     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 ALTER COLUMN "image" SET DATA TYPE VARCHAR(500);
 
 -- AlterTable
-ALTER TABLE "Product" ADD COLUMN     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-ADD COLUMN     "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ALTER TABLE "Product" ADD COLUMN IF NOT EXISTS     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ADD COLUMN IF NOT EXISTS     "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 ALTER COLUMN "price" SET NOT NULL,
 ALTER COLUMN "quantity" SET NOT NULL;
 
 -- AlterTable
-ALTER TABLE "RecoveryCode" ALTER COLUMN "codeHash" SET DATA TYPE VARCHAR(255);
+DO $$ BEGIN
+    IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'RecoveryCode' AND column_name = 'codeHash') THEN
+        ALTER TABLE "RecoveryCode" ALTER COLUMN "codeHash" SET DATA TYPE VARCHAR(255);
+    END IF;
+END $$;
 
 -- AlterTable
-ALTER TABLE "Session" ADD COLUMN     "lastUsedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ALTER TABLE "Session" ADD COLUMN IF NOT EXISTS     "lastUsedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 ALTER COLUMN "refreshToken" SET DATA TYPE VARCHAR(255),
 ALTER COLUMN "userAgent" SET DATA TYPE VARCHAR(500),
 ALTER COLUMN "ip" SET DATA TYPE VARCHAR(45);
 
 -- AlterTable
-ALTER TABLE "User" ADD COLUMN     "lastLoginAt" TIMESTAMP(3),
-ADD COLUMN     "lockedUntil" TIMESTAMP(3),
-ADD COLUMN     "loginAttempts" INTEGER NOT NULL DEFAULT 0,
+ALTER TABLE "User" ADD COLUMN IF NOT EXISTS     "lastLoginAt" TIMESTAMP(3),
+ADD COLUMN IF NOT EXISTS     "lockedUntil" TIMESTAMP(3),
+ADD COLUMN IF NOT EXISTS     "loginAttempts" INTEGER NOT NULL DEFAULT 0,
 ALTER COLUMN "email" SET DATA TYPE VARCHAR(255),
 ALTER COLUMN "password" SET DATA TYPE VARCHAR(255),
-DROP COLUMN "role",
-ADD COLUMN     "role" "UserRole" NOT NULL DEFAULT 'USER',
+DROP COLUMN IF EXISTS "role",
+ADD COLUMN IF NOT EXISTS     "role" "UserRole" NOT NULL DEFAULT 'USER',
 ALTER COLUMN "emailVerificationToken" SET DATA TYPE VARCHAR(255),
 ALTER COLUMN "passwordResetToken" SET DATA TYPE VARCHAR(255),
 ALTER COLUMN "refreshToken" SET DATA TYPE VARCHAR(255),
 ALTER COLUMN "twoFactorSecret" SET DATA TYPE VARCHAR(255);
 
 -- CreateIndex
-CREATE INDEX "AuditLog_action_idx" ON "AuditLog"("action");
+CREATE INDEX IF NOT EXISTS "AuditLog_action_idx" ON "AuditLog"("action");
 
 -- CreateIndex
-CREATE INDEX "AuditLog_ip_idx" ON "AuditLog"("ip");
+CREATE INDEX IF NOT EXISTS "AuditLog_ip_idx" ON "AuditLog"("ip");
 
 -- CreateIndex
-CREATE INDEX "CartItem_userId_idx" ON "CartItem"("userId");
+CREATE INDEX IF NOT EXISTS "CartItem_userId_idx" ON "CartItem"("userId");
 
 -- CreateIndex
-CREATE INDEX "CartItem_productId_idx" ON "CartItem"("productId");
+CREATE INDEX IF NOT EXISTS "CartItem_productId_idx" ON "CartItem"("productId");
 
 -- CreateIndex
-CREATE INDEX "Image_productId_idx" ON "Image"("productId");
+CREATE INDEX IF NOT EXISTS "Image_productId_idx" ON "Image"("productId");
 
 -- CreateIndex
-CREATE INDEX "Product_category_idx" ON "Product"("category");
+CREATE INDEX IF NOT EXISTS "Product_category_idx" ON "Product"("category");
 
 -- CreateIndex
-CREATE INDEX "Product_price_idx" ON "Product"("price");
+CREATE INDEX IF NOT EXISTS "Product_price_idx" ON "Product"("price");
 
 -- CreateIndex
-CREATE INDEX "Product_createdAt_idx" ON "Product"("createdAt");
+CREATE INDEX IF NOT EXISTS "Product_createdAt_idx" ON "Product"("createdAt");
 
 -- CreateIndex
-CREATE INDEX "RecoveryCode_userId_idx" ON "RecoveryCode"("userId");
+CREATE INDEX IF NOT EXISTS "RecoveryCode_userId_idx" ON "RecoveryCode"("userId");
 
 -- CreateIndex
-CREATE INDEX "RecoveryCode_createdAt_idx" ON "RecoveryCode"("createdAt");
+CREATE INDEX IF NOT EXISTS "RecoveryCode_createdAt_idx" ON "RecoveryCode"("createdAt");
 
 -- CreateIndex
-CREATE INDEX "Session_userId_idx" ON "Session"("userId");
+CREATE INDEX IF NOT EXISTS "Session_userId_idx" ON "Session"("userId");
 
 -- CreateIndex
-CREATE INDEX "Session_expiresAt_idx" ON "Session"("expiresAt");
+CREATE INDEX IF NOT EXISTS "Session_expiresAt_idx" ON "Session"("expiresAt");
 
 -- CreateIndex
-CREATE INDEX "Session_createdAt_idx" ON "Session"("createdAt");
+CREATE INDEX IF NOT EXISTS "Session_createdAt_idx" ON "Session"("createdAt");
 
 -- CreateIndex
-CREATE INDEX "User_email_idx" ON "User"("email");
+CREATE INDEX IF NOT EXISTS "User_email_idx" ON "User"("email");
 
 -- CreateIndex
-CREATE INDEX "User_role_idx" ON "User"("role");
+CREATE INDEX IF NOT EXISTS "User_role_idx" ON "User"("role");
 
 -- CreateIndex
-CREATE INDEX "User_createdAt_idx" ON "User"("createdAt");
+CREATE INDEX IF NOT EXISTS "User_createdAt_idx" ON "User"("createdAt");
 
 -- CreateIndex
-CREATE INDEX "User_lastLoginAt_idx" ON "User"("lastLoginAt");
+CREATE INDEX IF NOT EXISTS "User_lastLoginAt_idx" ON "User"("lastLoginAt");
 
 -- AddForeignKey
-ALTER TABLE "Image" ADD CONSTRAINT "Image_productId_fkey" FOREIGN KEY ("productId") REFERENCES "Product"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "Image" DROP CONSTRAINT IF EXISTS "Image_productId_fkey"; ALTER TABLE "Image" ADD CONSTRAINT "Image_productId_fkey" FOREIGN KEY ("productId") REFERENCES "Product"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "CartItem" ADD CONSTRAINT "CartItem_productId_fkey" FOREIGN KEY ("productId") REFERENCES "Product"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "CartItem" DROP CONSTRAINT IF EXISTS "CartItem_productId_fkey"; ALTER TABLE "CartItem" ADD CONSTRAINT "CartItem_productId_fkey" FOREIGN KEY ("productId") REFERENCES "Product"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "RecoveryCode" ADD CONSTRAINT "RecoveryCode_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "RecoveryCode" DROP CONSTRAINT IF EXISTS "RecoveryCode_userId_fkey"; ALTER TABLE "RecoveryCode" ADD CONSTRAINT "RecoveryCode_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Session" ADD CONSTRAINT "Session_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "Session" DROP CONSTRAINT IF EXISTS "Session_userId_fkey"; ALTER TABLE "Session" ADD CONSTRAINT "Session_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
