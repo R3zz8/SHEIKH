@@ -39,5 +39,4 @@ CREATE INDEX IF NOT EXISTS "idx_audit_log_created_at" ON "AuditLog"("createdAt")
 
 -- Index for article queries
 CREATE INDEX IF NOT EXISTS "idx_article_slug" ON "Article"("slug");
-CREATE INDEX IF NOT EXISTS "idx_article_status" ON "Article"("status");
 CREATE INDEX IF NOT EXISTS "idx_article_author_id" ON "Article"("authorId");
