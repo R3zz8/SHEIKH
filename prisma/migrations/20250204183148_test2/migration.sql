@@ -5,9 +5,13 @@
 
 */
 -- CreateEnum
-CREATE TYPE "ProductCategory" AS ENUM ('MOBILE', 'LAPTOP', 'WATCH', 'OTHERS');
+DO $$ BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'ProductCategory') THEN
+        CREATE TYPE "ProductCategory" AS ENUM ('MOBILE', 'LAPTOP', 'WATCH', 'OTHERS');
+    END IF;
+END $$;
 
 -- AlterTable
-ALTER TABLE "Product" DROP COLUMN "category",
-ADD COLUMN     "category" "ProductCategory" NOT NULL,
+ALTER TABLE "Product" DROP COLUMN IF EXISTS "category",
+ADD COLUMN IF NOT EXISTS     "category" "ProductCategory" NOT NULL,
 ALTER COLUMN "description" DROP NOT NULL;

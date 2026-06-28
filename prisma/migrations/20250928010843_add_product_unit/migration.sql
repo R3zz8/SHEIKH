@@ -1,5 +1,5 @@
 -- CreateTable
-CREATE TABLE "ProductUnit" (
+CREATE TABLE IF NOT EXISTS "ProductUnit" (
     "id" TEXT NOT NULL,
     "productId" TEXT NOT NULL,
     "name" VARCHAR(100) NOT NULL,
@@ -13,16 +13,16 @@ CREATE TABLE "ProductUnit" (
 );
 
 -- CreateIndex
-CREATE INDEX "ProductUnit_productId_idx" ON "ProductUnit"("productId");
+CREATE INDEX IF NOT EXISTS "ProductUnit_productId_idx" ON "ProductUnit"("productId");
 
 -- CreateIndex
-CREATE INDEX "ProductUnit_isActive_idx" ON "ProductUnit"("isActive");
+CREATE INDEX IF NOT EXISTS "ProductUnit_isActive_idx" ON "ProductUnit"("isActive");
 
 -- CreateIndex
-CREATE INDEX "ProductUnit_stock_idx" ON "ProductUnit"("stock");
+CREATE INDEX IF NOT EXISTS "ProductUnit_stock_idx" ON "ProductUnit"("stock");
 
 -- CreateIndex
-CREATE INDEX "ProductUnit_createdAt_idx" ON "ProductUnit"("createdAt");
+CREATE INDEX IF NOT EXISTS "ProductUnit_createdAt_idx" ON "ProductUnit"("createdAt");
 
 -- AddForeignKey
-ALTER TABLE "ProductUnit" ADD CONSTRAINT "ProductUnit_productId_fkey" FOREIGN KEY ("productId") REFERENCES "Product"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "ProductUnit" DROP CONSTRAINT IF EXISTS "ProductUnit_productId_fkey"; ALTER TABLE "ProductUnit" ADD CONSTRAINT "ProductUnit_productId_fkey" FOREIGN KEY ("productId") REFERENCES "Product"("id") ON DELETE CASCADE ON UPDATE CASCADE;

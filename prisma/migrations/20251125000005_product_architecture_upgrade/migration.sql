@@ -8,12 +8,18 @@
 --   - Preserve all existing data
 
 -- Step 1: Rename shortDescription to excerpt and change type to TEXT
-ALTER TABLE "Product" 
-  RENAME COLUMN "shortDescription" TO "excerpt";
+DO $$ BEGIN
+    IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'Product' AND column_name = 'shortDescription') THEN
+        ALTER TABLE "Product" RENAME COLUMN "shortDescription" TO "excerpt";
+    END IF;
+END $$;
 
 -- Change excerpt from VARCHAR(300) to TEXT
-ALTER TABLE "Product" 
-  ALTER COLUMN "excerpt" TYPE TEXT USING "excerpt"::TEXT;
+DO $$ BEGIN
+    IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'Product' AND column_name = 'excerpt') THEN
+        ALTER TABLE "Product" ALTER COLUMN "excerpt" TYPE TEXT USING "excerpt"::TEXT;
+    END IF;
+END $$;
 
 -- Step 2: Make slug unique (handle duplicates first)
 -- First, ensure no duplicate slugs exist (set NULL for duplicates)

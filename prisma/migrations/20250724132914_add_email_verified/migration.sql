@@ -7,18 +7,18 @@
 
 */
 -- AlterTable
-ALTER TABLE "User" ADD COLUMN     "disabled" BOOLEAN NOT NULL DEFAULT false,
-ADD COLUMN     "emailVerificationToken" TEXT,
-ADD COLUMN     "emailVerificationTokenExpires" TIMESTAMP(3),
-ADD COLUMN     "emailVerified" BOOLEAN NOT NULL DEFAULT false,
-ADD COLUMN     "passwordResetToken" TEXT,
-ADD COLUMN     "passwordResetTokenExpires" TIMESTAMP(3),
-ADD COLUMN     "refreshToken" TEXT,
-ADD COLUMN     "twoFactorEnabled" BOOLEAN NOT NULL DEFAULT false,
-ADD COLUMN     "twoFactorSecret" TEXT;
+ALTER TABLE "User" ADD COLUMN IF NOT EXISTS     "disabled" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN IF NOT EXISTS     "emailVerificationToken" TEXT,
+ADD COLUMN IF NOT EXISTS     "emailVerificationTokenExpires" TIMESTAMP(3),
+ADD COLUMN IF NOT EXISTS     "emailVerified" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN IF NOT EXISTS     "passwordResetToken" TEXT,
+ADD COLUMN IF NOT EXISTS     "passwordResetTokenExpires" TIMESTAMP(3),
+ADD COLUMN IF NOT EXISTS     "refreshToken" TEXT,
+ADD COLUMN IF NOT EXISTS     "twoFactorEnabled" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN IF NOT EXISTS     "twoFactorSecret" TEXT;
 
 -- CreateTable
-CREATE TABLE "RecoveryCode" (
+CREATE TABLE IF NOT EXISTS "RecoveryCode" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "codeHash" TEXT NOT NULL,
@@ -29,7 +29,7 @@ CREATE TABLE "RecoveryCode" (
 );
 
 -- CreateTable
-CREATE TABLE "Session" (
+CREATE TABLE IF NOT EXISTS "Session" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "refreshToken" TEXT NOT NULL,
@@ -42,7 +42,7 @@ CREATE TABLE "Session" (
 );
 
 -- CreateTable
-CREATE TABLE "AuditLog" (
+CREATE TABLE IF NOT EXISTS "AuditLog" (
     "id" TEXT NOT NULL,
     "userId" TEXT,
     "action" TEXT NOT NULL,
@@ -55,28 +55,28 @@ CREATE TABLE "AuditLog" (
 );
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Session_refreshToken_key" ON "Session"("refreshToken");
+CREATE UNIQUE INDEX IF NOT EXISTS "Session_refreshToken_key" ON "Session"("refreshToken");
 
 -- CreateIndex
-CREATE INDEX "AuditLog_userId_idx" ON "AuditLog"("userId");
+CREATE INDEX IF NOT EXISTS "AuditLog_userId_idx" ON "AuditLog"("userId");
 
 -- CreateIndex
-CREATE INDEX "AuditLog_createdAt_idx" ON "AuditLog"("createdAt");
+CREATE INDEX IF NOT EXISTS "AuditLog_createdAt_idx" ON "AuditLog"("createdAt");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "User_emailVerificationToken_key" ON "User"("emailVerificationToken");
+CREATE UNIQUE INDEX IF NOT EXISTS "User_emailVerificationToken_key" ON "User"("emailVerificationToken");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "User_refreshToken_key" ON "User"("refreshToken");
+CREATE UNIQUE INDEX IF NOT EXISTS "User_refreshToken_key" ON "User"("refreshToken");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "User_passwordResetToken_key" ON "User"("passwordResetToken");
+CREATE UNIQUE INDEX IF NOT EXISTS "User_passwordResetToken_key" ON "User"("passwordResetToken");
 
 -- AddForeignKey
-ALTER TABLE "RecoveryCode" ADD CONSTRAINT "RecoveryCode_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "RecoveryCode" DROP CONSTRAINT IF EXISTS "RecoveryCode_userId_fkey"; ALTER TABLE "RecoveryCode" ADD CONSTRAINT "RecoveryCode_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Session" ADD CONSTRAINT "Session_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Session" DROP CONSTRAINT IF EXISTS "Session_userId_fkey"; ALTER TABLE "Session" ADD CONSTRAINT "Session_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "AuditLog" ADD CONSTRAINT "AuditLog_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE "AuditLog" DROP CONSTRAINT IF EXISTS "AuditLog_userId_fkey"; ALTER TABLE "AuditLog" ADD CONSTRAINT "AuditLog_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;

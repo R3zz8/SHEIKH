@@ -1,5 +1,5 @@
 -- CreateTable
-CREATE TABLE "public"."EmailVerification" (
+CREATE TABLE IF NOT EXISTS "public"."EmailVerification" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "email" VARCHAR(255) NOT NULL,
@@ -12,16 +12,16 @@ CREATE TABLE "public"."EmailVerification" (
 );
 
 -- CreateIndex
-CREATE INDEX "EmailVerification_userId_idx" ON "public"."EmailVerification"("userId");
+CREATE INDEX IF NOT EXISTS "EmailVerification_userId_idx" ON "public"."EmailVerification"("userId");
 
 -- CreateIndex
-CREATE INDEX "EmailVerification_email_idx" ON "public"."EmailVerification"("email");
+CREATE INDEX IF NOT EXISTS "EmailVerification_email_idx" ON "public"."EmailVerification"("email");
 
 -- CreateIndex
-CREATE INDEX "EmailVerification_expiresAt_idx" ON "public"."EmailVerification"("expiresAt");
+CREATE INDEX IF NOT EXISTS "EmailVerification_expiresAt_idx" ON "public"."EmailVerification"("expiresAt");
 
 -- CreateIndex
-CREATE INDEX "EmailVerification_createdAt_idx" ON "public"."EmailVerification"("createdAt");
+CREATE INDEX IF NOT EXISTS "EmailVerification_createdAt_idx" ON "public"."EmailVerification"("createdAt");
 
 -- AddForeignKey
-ALTER TABLE "public"."EmailVerification" ADD CONSTRAINT "EmailVerification_userId_fkey" FOREIGN KEY ("userId") REFERENCES "public"."User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "public"."EmailVerification" DROP CONSTRAINT IF EXISTS "EmailVerification_userId_fkey"; ALTER TABLE "public"."EmailVerification" ADD CONSTRAINT "EmailVerification_userId_fkey" FOREIGN KEY ("userId") REFERENCES "public"."User"("id") ON DELETE CASCADE ON UPDATE CASCADE;

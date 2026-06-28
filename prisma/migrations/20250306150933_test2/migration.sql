@@ -5,4 +5,8 @@
 
 */
 -- AlterTable
-ALTER TABLE "Product" ALTER COLUMN "name" SET DATA TYPE VARCHAR(255);
+DO $$ BEGIN
+    IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'Product' AND column_name = 'name') THEN
+        ALTER TABLE "Product" ALTER COLUMN "name" SET DATA TYPE VARCHAR(255);
+    END IF;
+END $$;

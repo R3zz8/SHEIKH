@@ -1,5 +1,5 @@
 -- CreateTable
-CREATE TABLE "AffiliateDailyStat" (
+CREATE TABLE IF NOT EXISTS "AffiliateDailyStat" (
     "id" TEXT NOT NULL,
     "affiliateId" TEXT NOT NULL,
     "date" DATE NOT NULL,
@@ -13,13 +13,13 @@ CREATE TABLE "AffiliateDailyStat" (
 );
 
 -- CreateIndex
-CREATE UNIQUE INDEX "AffiliateDailyStat_affiliateId_date_key" ON "AffiliateDailyStat"("affiliateId", "date");
+CREATE UNIQUE INDEX IF NOT EXISTS "AffiliateDailyStat_affiliateId_date_key" ON "AffiliateDailyStat"("affiliateId", "date");
 
 -- CreateIndex
-CREATE INDEX "AffiliateDailyStat_affiliateId_idx" ON "AffiliateDailyStat"("affiliateId");
+CREATE INDEX IF NOT EXISTS "AffiliateDailyStat_affiliateId_idx" ON "AffiliateDailyStat"("affiliateId");
 
 -- CreateIndex
-CREATE INDEX "AffiliateDailyStat_date_idx" ON "AffiliateDailyStat"("date");
+CREATE INDEX IF NOT EXISTS "AffiliateDailyStat_date_idx" ON "AffiliateDailyStat"("date");
 
 -- AddForeignKey
-ALTER TABLE "AffiliateDailyStat" ADD CONSTRAINT "AffiliateDailyStat_affiliateId_fkey" FOREIGN KEY ("affiliateId") REFERENCES "Affiliate"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "AffiliateDailyStat" DROP CONSTRAINT IF EXISTS "AffiliateDailyStat_affiliateId_fkey"; ALTER TABLE "AffiliateDailyStat" ADD CONSTRAINT "AffiliateDailyStat_affiliateId_fkey" FOREIGN KEY ("affiliateId") REFERENCES "Affiliate"("id") ON DELETE CASCADE ON UPDATE CASCADE;

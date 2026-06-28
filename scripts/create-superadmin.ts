@@ -37,7 +37,7 @@ async function createSuperAdmin() {
       });
     } else {
       // Hash the password
-      const hashedPassword = await bcrypt.hash('Temp@1378', 12);
+      const hashedPassword = await bcrypt.hash(process.env.SUPERADMIN_PASSWORD || 'Temp@1378', 12);
       
       // Create new Super Admin user
       const newUser = await prisma.user.create({
@@ -74,7 +74,7 @@ async function createSuperAdmin() {
       console.log('✅ Verification: User successfully created/updated with SUPERADMIN role');
       console.log('Login credentials:');
       console.log('  Email: rezadhu615@gmail.com');
-      console.log('  Password: Temp@1378');
+      console.log('  Password: [FROM ENV]');
     } else {
       console.log('❌ Verification failed: User role not set correctly');
     }

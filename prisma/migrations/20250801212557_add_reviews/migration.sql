@@ -1,5 +1,5 @@
 -- CreateTable
-CREATE TABLE "public"."Review" (
+CREATE TABLE IF NOT EXISTS "public"."Review" (
     "id" TEXT NOT NULL,
     "productId" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
@@ -13,19 +13,19 @@ CREATE TABLE "public"."Review" (
 );
 
 -- CreateIndex
-CREATE INDEX "Review_productId_idx" ON "public"."Review"("productId");
+CREATE INDEX IF NOT EXISTS "Review_productId_idx" ON "public"."Review"("productId");
 
 -- CreateIndex
-CREATE INDEX "Review_userId_idx" ON "public"."Review"("userId");
+CREATE INDEX IF NOT EXISTS "Review_userId_idx" ON "public"."Review"("userId");
 
 -- CreateIndex
-CREATE INDEX "Review_rating_idx" ON "public"."Review"("rating");
+CREATE INDEX IF NOT EXISTS "Review_rating_idx" ON "public"."Review"("rating");
 
 -- CreateIndex
-CREATE INDEX "Review_createdAt_idx" ON "public"."Review"("createdAt");
+CREATE INDEX IF NOT EXISTS "Review_createdAt_idx" ON "public"."Review"("createdAt");
 
 -- AddForeignKey
-ALTER TABLE "public"."Review" ADD CONSTRAINT "Review_productId_fkey" FOREIGN KEY ("productId") REFERENCES "public"."Product"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "public"."Review" DROP CONSTRAINT IF EXISTS "Review_productId_fkey"; ALTER TABLE "public"."Review" ADD CONSTRAINT "Review_productId_fkey" FOREIGN KEY ("productId") REFERENCES "public"."Product"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "public"."Review" ADD CONSTRAINT "Review_userId_fkey" FOREIGN KEY ("userId") REFERENCES "public"."User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "public"."Review" DROP CONSTRAINT IF EXISTS "Review_userId_fkey"; ALTER TABLE "public"."Review" ADD CONSTRAINT "Review_userId_fkey" FOREIGN KEY ("userId") REFERENCES "public"."User"("id") ON DELETE CASCADE ON UPDATE CASCADE;

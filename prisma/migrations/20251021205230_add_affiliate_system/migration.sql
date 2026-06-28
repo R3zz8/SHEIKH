@@ -1,8 +1,12 @@
 -- CreateEnum
-CREATE TYPE "OrderStatus" AS ENUM ('PENDING', 'COMPLETED', 'CANCELLED');
+DO $$ BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'OrderStatus') THEN
+        CREATE TYPE "OrderStatus" AS ENUM ('PENDING', 'COMPLETED', 'CANCELLED');
+    END IF;
+END $$;
 
 -- CreateTable
-CREATE TABLE "Affiliate" (
+CREATE TABLE IF NOT EXISTS "Affiliate" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "referralCode" TEXT NOT NULL,
@@ -16,7 +20,7 @@ CREATE TABLE "Affiliate" (
 );
 
 -- CreateTable
-CREATE TABLE "Referral" (
+CREATE TABLE IF NOT EXISTS "Referral" (
     "id" TEXT NOT NULL,
     "affiliateId" TEXT NOT NULL,
     "ipAddress" TEXT,
@@ -29,7 +33,7 @@ CREATE TABLE "Referral" (
 );
 
 -- CreateTable
-CREATE TABLE "Order" (
+CREATE TABLE IF NOT EXISTS "Order" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "total" DECIMAL(10,2) NOT NULL,
@@ -41,7 +45,7 @@ CREATE TABLE "Order" (
 );
 
 -- CreateTable
-CREATE TABLE "OrderItem" (
+CREATE TABLE IF NOT EXISTS "OrderItem" (
     "id" TEXT NOT NULL,
     "orderId" TEXT NOT NULL,
     "productId" TEXT NOT NULL,
@@ -52,49 +56,49 @@ CREATE TABLE "OrderItem" (
 );
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Affiliate_userId_key" ON "Affiliate"("userId");
+CREATE UNIQUE INDEX IF NOT EXISTS "Affiliate_userId_key" ON "Affiliate"("userId");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Affiliate_referralCode_key" ON "Affiliate"("referralCode");
+CREATE UNIQUE INDEX IF NOT EXISTS "Affiliate_referralCode_key" ON "Affiliate"("referralCode");
 
 -- CreateIndex
-CREATE INDEX "Affiliate_userId_idx" ON "Affiliate"("userId");
+CREATE INDEX IF NOT EXISTS "Affiliate_userId_idx" ON "Affiliate"("userId");
 
 -- CreateIndex
-CREATE INDEX "Affiliate_referralCode_idx" ON "Affiliate"("referralCode");
+CREATE INDEX IF NOT EXISTS "Affiliate_referralCode_idx" ON "Affiliate"("referralCode");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Referral_orderId_key" ON "Referral"("orderId");
+CREATE UNIQUE INDEX IF NOT EXISTS "Referral_orderId_key" ON "Referral"("orderId");
 
 -- CreateIndex
-CREATE INDEX "Referral_affiliateId_idx" ON "Referral"("affiliateId");
+CREATE INDEX IF NOT EXISTS "Referral_affiliateId_idx" ON "Referral"("affiliateId");
 
 -- CreateIndex
-CREATE INDEX "Referral_orderId_idx" ON "Referral"("orderId");
+CREATE INDEX IF NOT EXISTS "Referral_orderId_idx" ON "Referral"("orderId");
 
 -- CreateIndex
-CREATE INDEX "Order_userId_idx" ON "Order"("userId");
+CREATE INDEX IF NOT EXISTS "Order_userId_idx" ON "Order"("userId");
 
 -- CreateIndex
-CREATE INDEX "Order_status_idx" ON "Order"("status");
+CREATE INDEX IF NOT EXISTS "Order_status_idx" ON "Order"("status");
 
 -- CreateIndex
-CREATE INDEX "OrderItem_orderId_idx" ON "OrderItem"("orderId");
+CREATE INDEX IF NOT EXISTS "OrderItem_orderId_idx" ON "OrderItem"("orderId");
 
 -- CreateIndex
-CREATE INDEX "OrderItem_productId_idx" ON "OrderItem"("productId");
+CREATE INDEX IF NOT EXISTS "OrderItem_productId_idx" ON "OrderItem"("productId");
 
 -- AddForeignKey
-ALTER TABLE "Affiliate" ADD CONSTRAINT "Affiliate_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "Affiliate" DROP CONSTRAINT IF EXISTS "Affiliate_userId_fkey"; ALTER TABLE "Affiliate" ADD CONSTRAINT "Affiliate_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Referral" ADD CONSTRAINT "Referral_affiliateId_fkey" FOREIGN KEY ("affiliateId") REFERENCES "Affiliate"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "Referral" DROP CONSTRAINT IF EXISTS "Referral_affiliateId_fkey"; ALTER TABLE "Referral" ADD CONSTRAINT "Referral_affiliateId_fkey" FOREIGN KEY ("affiliateId") REFERENCES "Affiliate"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Referral" ADD CONSTRAINT "Referral_orderId_fkey" FOREIGN KEY ("orderId") REFERENCES "Order"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE "Referral" DROP CONSTRAINT IF EXISTS "Referral_orderId_fkey"; ALTER TABLE "Referral" ADD CONSTRAINT "Referral_orderId_fkey" FOREIGN KEY ("orderId") REFERENCES "Order"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Order" ADD CONSTRAINT "Order_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Order" DROP CONSTRAINT IF EXISTS "Order_userId_fkey"; ALTER TABLE "Order" ADD CONSTRAINT "Order_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "OrderItem" ADD CONSTRAINT "OrderItem_orderId_fkey" FOREIGN KEY ("orderId") REFERENCES "Order"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "OrderItem" DROP CONSTRAINT IF EXISTS "OrderItem_orderId_fkey"; ALTER TABLE "OrderItem" ADD CONSTRAINT "OrderItem_orderId_fkey" FOREIGN KEY ("orderId") REFERENCES "Order"("id") ON DELETE CASCADE ON UPDATE CASCADE;

@@ -450,8 +450,8 @@ async function main() {
   // Create Super Admin User with requested credentials
   console.log('👑 Creating super admin user...');
   
-  const superadminEmail = 'rezadhu615@gmail.com';
-  const superadminPassword = 'Temp@1374';
+  const superadminEmail = process.env.SUPERADMIN_EMAIL || 'rezadhu615@gmail.com';
+  const superadminPassword = process.env.SUPERADMIN_PASSWORD || 'Temp@1374';
   
   // Hash the password securely
   const hashedPassword = await hashPassword(superadminPassword);
