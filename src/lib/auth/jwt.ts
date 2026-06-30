@@ -69,12 +69,14 @@ const JWT_OPTIONS: jwt.SignOptions = {
 export function signJwtToken(
   payload: Omit<JWTPayload, 'iat' | 'exp' | 'iss' | 'aud'>,
   expiresIn: StringValue | number = '7d',
+  audience?: string,
 ): string {
   try {
     const primarySecret = getPrimaryJwtSecret();
     return jwt.sign(payload, primarySecret, {
       ...JWT_OPTIONS,
       expiresIn,
+      ...(audience && { audience }),
     });
   } catch (error) {
     throw new Error(`Failed to sign JWT token: ${error instanceof Error ? error.message : 'Unknown error'}`);
@@ -82,7 +84,7 @@ export function signJwtToken(
 }
 
 // Security: Enhanced JWT verification with secret rotation support
-export async function verifyJwtToken(token: string): Promise<JWTPayload | null> {
+export async function verifyJwtToken(token: string, audience: string = 'sheikh-shop-users'): Promise<JWTPayload | null> {
     const secrets = getJwtSecrets();
 
     // Security: Check if token is blacklisted first
@@ -98,7 +100,7 @@ export async function verifyJwtToken(token: string): Promise<JWTPayload | null> 
             const decoded = jwt.verify(token, secret, {
                 algorithms: ['HS256'],
                 issuer: 'sheikh-shop',
-                audience: 'sheikh-shop-users',
+                audience,
             }) as unknown as JWTPayload;
             return decoded; // Return decoded payload on first successful verification
         } catch (error) {
@@ -234,19 +236,19 @@ if (typeof window === 'undefined' && process.env.NEXT_PHASE !== 'phase-productio
 
 // Add missing functions that are being imported
 export function signAccessToken(payload: Omit<JWTPayload, 'iat' | 'exp' | 'iss' | 'aud'>, expiresIn: StringValue | number = '15m'): string {
-  return signJwtToken(payload, expiresIn);
+  return signJwtToken(payload, expiresIn, 'sheikh-shop-users');
 }
 
 export function signRefreshToken(payload: Omit<JWTPayload, 'iat' | 'exp' | 'iss' | 'aud'>, expiresIn: StringValue | number = '7d'): string {
-  return signJwtToken(payload, expiresIn);
+  return signJwtToken(payload, expiresIn, 'sheikh-shop-refresh');
 }
 
 export function verifyAccessToken(token: string): Promise<JWTPayload | null> {
-  return verifyJwtToken(token);
+  return verifyJwtToken(token, 'sheikh-shop-users');
 }
 
 export function verifyRefreshToken(token: string): Promise<JWTPayload | null> {
-  return verifyJwtToken(token);
+  return verifyJwtToken(token, 'sheikh-shop-refresh');
 }
 
 export function generateSessionId(): string {

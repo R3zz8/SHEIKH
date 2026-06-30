@@ -34,12 +34,15 @@ export async function checkAccess(req: Request, allowedRoles: string[]) {
             const token = accessToken || sessionToken;
 
             if (token) {
-                const JWT_SECRET = process.env.JWT_SECRET;
-                if (JWT_SECRET) {
+                const secretsEnv = process.env.JWT_SECRETS || process.env.JWT_SECRET || '';
+                const secrets = secretsEnv.split(',').map(s => s.trim()).filter(Boolean);
+
+                for (const secret of secrets) {
+                    if (secret.length < 32) continue;
                     try {
                         const { payload } = await jwtVerify(
                             token,
-                            new TextEncoder().encode(JWT_SECRET),
+                            new TextEncoder().encode(secret),
                             {
                                 algorithms: ['HS256'],
                                 issuer: 'sheikh-shop',
@@ -50,7 +53,7 @@ export async function checkAccess(req: Request, allowedRoles: string[]) {
                         const allowed = allowedRoles.map(r => r.toUpperCase());
                         return allowed.includes(role);
                     } catch (jwtError) {
-                        console.warn('[checkAccess] JWT verification failed:', jwtError);
+                        // Try next secret
                     }
                 }
             }

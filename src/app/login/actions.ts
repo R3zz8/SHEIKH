@@ -2,7 +2,7 @@
 import { signJwtToken } from '@/lib/auth/jwt';
 import { cookies } from 'next/headers';
 import { prisma } from '@/lib/prisma';
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 
 export async function loginAction(email: string, password: string) {
   const user = await prisma.user.findUnique({ where: { email } });

@@ -6,11 +6,11 @@ import { redirect } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import { getCachedSession } from '@/lib/redis';
 
-// Security: Accessor to read JWT secret on demand
-function getJwtSecret(): string | null {
-  const secret = process.env.JWT_SECRET || '';
-  if (!secret || secret.length < 32) return null;
-  return secret;
+// Security: Accessor to read JWT secrets on demand
+function getJwtSecrets(): string[] {
+  const secretsEnv = process.env.JWT_SECRETS || process.env.JWT_SECRET || '';
+  if (!secretsEnv) return [];
+  return secretsEnv.split(',').map(s => s.trim()).filter(Boolean);
 }
 
 export interface AuthenticatedUser {
@@ -32,45 +32,51 @@ export async function getServerUser(): Promise<AuthenticatedUser | null> {
 
     let payload: any = null;
 
+    const secrets = getJwtSecrets();
+    if (secrets.length === 0) {
+      return null;
+    }
+
     // Try access token first
     if (accessToken) {
-      try {
-        const JWT_SECRET = getJwtSecret();
-        if (!JWT_SECRET) throw new Error('Missing JWT secret');
-        
-        const { payload: accessPayload } = await jwtVerify(
-          accessToken,
-          new TextEncoder().encode(JWT_SECRET),
-          {
-            algorithms: ['HS256'],
-            issuer: 'sheikh-shop',
-            audience: 'sheikh-shop-users',
-          }
-        );
-        
-        payload = accessPayload;
-      } catch (error) {
-        // Access token invalid/expired, try refresh token
-        if (refreshToken) {
-          try {
-            const JWT_SECRET = getJwtSecret();
-            if (!JWT_SECRET) throw new Error('Missing JWT secret');
-            
-            const { payload: refreshPayload } = await jwtVerify(
-              refreshToken,
-              new TextEncoder().encode(JWT_SECRET),
-              {
-                algorithms: ['HS256'],
-                issuer: 'sheikh-shop',
-                audience: 'sheikh-shop-refresh',
-              }
-            );
-            
-            payload = refreshPayload;
-          } catch (refreshError) {
-            // Both tokens invalid
-            return null;
-          }
+      for (const secret of secrets) {
+        if (secret.length < 32) continue;
+        try {
+          const { payload: accessPayload } = await jwtVerify(
+            accessToken,
+            new TextEncoder().encode(secret),
+            {
+              algorithms: ['HS256'],
+              issuer: 'sheikh-shop',
+              audience: 'sheikh-shop-users',
+            }
+          );
+          payload = accessPayload;
+          break;
+        } catch (error) {
+          // Try next secret
+        }
+      }
+    }
+
+    // Access token invalid/expired, try refresh token
+    if (!payload && refreshToken) {
+      for (const secret of secrets) {
+        if (secret.length < 32) continue;
+        try {
+          const { payload: refreshPayload } = await jwtVerify(
+            refreshToken,
+            new TextEncoder().encode(secret),
+            {
+              algorithms: ['HS256'],
+              issuer: 'sheikh-shop',
+              audience: 'sheikh-shop-refresh',
+            }
+          );
+          payload = refreshPayload;
+          break;
+        } catch (refreshError) {
+          // Try next secret
         }
       }
     }
