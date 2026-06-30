@@ -86,7 +86,7 @@ export async function GET(req: NextRequest) {
           include: {
             images: true,
             units: true,
-            Category: true, // Include category information
+            parentCategory: true, // Include category information
             discounts: {
               where: {
                 isActive: true,

@@ -21,11 +21,11 @@ export async function POST(req: NextRequest, { params }: { params: { ticketId: s
 
     const { ticketId } = params;
 
-    const response = await prisma.response.create({
+    const response = await prisma.ticketResponse.create({
       data: {
         content,
         ticketId,
-        adminId,
+        userId: adminId,
       },
     });
 

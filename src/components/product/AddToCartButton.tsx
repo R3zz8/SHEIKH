@@ -32,14 +32,14 @@ export default function AddToCartButton({
         try {
             await addToCartMutation.mutateAsync({
                 productId: product.id,
-                unitId: selectedProductUnit?.id || product.baseUnitId,
+                unitId: (selectedProductUnit?.id || product.baseUnitId) as string | undefined,
                 quantity: selectedQuantity
             });
 
             // Track add to cart event
             trackAddToCart(
                 product.id,
-                selectedProductUnit?.id || product.baseUnitId,
+                (selectedProductUnit?.id || product.baseUnitId) as string | undefined,
                 selectedQuantity,
                 selectedProductUnit ? Number(selectedProductUnit.price) : product.basePrice
             );

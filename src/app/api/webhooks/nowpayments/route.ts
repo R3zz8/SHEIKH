@@ -66,6 +66,7 @@ export async function POST(req: NextRequest) {
             update: { payload: body },
             create: {
                 externalId: payment_id.toString(),
+                type: 'NOWPAYMENTS_IPN',
                 payload: body,
                 status: 'RECEIVED'
             }
@@ -92,7 +93,7 @@ export async function POST(req: NextRequest) {
         // 6. Handle terminal statuses with atomic balance updates
         if (payment_status === 'finished' || payment_status === 'confirmed') {
             // Validate currency and network
-            if (body.pay_currency.toLowerCase() !== session.currency.toLowerCase()) {
+            if (body.pay_currency.toLowerCase() !== (session.currency?.toLowerCase() || '')) {
                  console.error(`[SECURITY] Currency mismatch: Expected ${session.currency}, got ${body.pay_currency}`);
                  return NextResponse.json({ error: 'Currency mismatch' }, { status: 400 });
             }

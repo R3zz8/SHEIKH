@@ -80,4 +80,4 @@ export default async function EditArticlePage({ params }: EditArticlePageProps) 
       />
     </div>
   );
-} 
+}

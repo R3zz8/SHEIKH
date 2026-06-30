@@ -42,7 +42,7 @@ export const POST = withPermission('withdrawals:reject')(async (req: NextRequest
             });
 
             // 3. Audit log
-            await tx.withdrawalAuditLog.create({
+            await tx.auditLog.create({
                 data: {
                     withdrawalId: id,
                     adminId,
