@@ -16,7 +16,7 @@ export const GET = withPermission('kyc:read')(async (req: NextRequest) => {
       prisma.kYCSubmission.findMany({
         where,
         include: { user: { select: { email: true, username: true } } },
-        orderBy: { submittedAt: 'desc' },
+        orderBy: { createdAt: 'desc' },
         skip,
         take: limit
       }),

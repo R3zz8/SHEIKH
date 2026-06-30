@@ -97,6 +97,7 @@ export async function proxy(request: NextRequest) {
   // Skip auth for specific API routes (handled by their own logic)
   if (
     isApiRoute && (
+      pathname === '/api/health' ||
       pathname.startsWith('/api/auth') ||
       pathname.startsWith('/api/login') ||
       pathname.startsWith('/api/register') ||
@@ -104,7 +105,7 @@ export async function proxy(request: NextRequest) {
       pathname.startsWith('/api/amazing-deals') ||
       pathname.startsWith('/api/units') ||
       pathname.startsWith('/api/og') ||
-      pathname.startsWith('/api/mobile-carousel') // FIXED: Exempt public carousel API from auth
+      pathname.startsWith('/api/mobile-carousel')
     )
   ) {
     const response = NextResponse.next();
@@ -155,22 +156,13 @@ export async function proxy(request: NextRequest) {
 
   let user: { id: string; email: string; role: string; sessionId: string } | null = null;
 
-  console.log('[PROXY] Token validation', {
-    hasAccessToken: !!accessToken, 
-    hasRefreshToken: !!refreshToken,
-    accessTokenLength: accessToken?.length || 0,
-    refreshTokenLength: refreshToken?.length || 0
-  });
-
   try {
     if (!hasJwtSecret) {
       throw new Error('Missing JWT secret');
     }
     // Verify access token first
     if (accessToken) {
-      console.log('[PROXY] Verifying access token');
       const JWT_SECRET = getJwtSecret();
-      if (!JWT_SECRET) throw new Error('Missing JWT secret');
       const { payload } = await jwtVerify(
         accessToken,
         new TextEncoder().encode(JWT_SECRET),
@@ -180,20 +172,15 @@ export async function proxy(request: NextRequest) {
           audience: 'sheikh-shop-users',
         },
       );
-      console.log('[PROXY] Access token valid', { userId: payload.id });
       // Fast path: resolve user from cache using sessionId
       const cached = payload.sessionId ? await getCachedSession(String(payload.sessionId)) : null;
       user = cached || (payload as { id: string; email: string; role: string; sessionId: string });
-      console.log('[PROXY] User resolved', { userId: user?.id, fromCache: !!cached });
     }
   } catch (error) {
-    console.log('[PROXY] Access token invalid', { error: error instanceof Error ? error.message : 'Unknown error' });
     // Access token invalid/expired, try refresh token (validate only, avoid DB when possible)
     if (refreshToken) {
       try {
-        console.log('[PROXY] Attempting refresh token');
         const JWT_SECRET = getJwtSecret();
-        if (!JWT_SECRET) throw new Error('Missing JWT secret');
         const { payload } = await jwtVerify(
           refreshToken,
           new TextEncoder().encode(JWT_SECRET),
@@ -203,16 +190,12 @@ export async function proxy(request: NextRequest) {
             audience: 'sheikh-shop-refresh',
           },
         );
-        console.log('[PROXY] Refresh token valid', { userId: payload.id });
         const cached = payload.sessionId ? await getCachedSession(String(payload.sessionId)) : null;
         if (cached && cached.sessionId && cached.id) {
           user = cached;
-          console.log('[PROXY] User resolved from refresh cache', { userId: user.id });
         }
       } catch (refreshError) {
         // If refresh token is also invalid, clear cookies and redirect to login
-        console.warn('[PROXY] Refresh token invalid:', refreshError);
-        console.log('[PROXY] Clearing cookies and redirecting to login');
         const response = isApiRoute
           ? NextResponse.json({ error: 'Session expired. Please log in again.' }, { status: 401 })
           : NextResponse.redirect(new URL('/login', request.url));
@@ -233,7 +216,6 @@ export async function proxy(request: NextRequest) {
                              (request.method === 'POST' || request.method === 'PATCH' || request.method === 'PUT');
   
   if (!isArticleOperation && isRateLimited(ip, user?.role)) {
-    console.log('[PROXY] Rate limited', { ip, role: user?.role, pathname });
     const response = isApiRoute
       ? NextResponse.json({ error: 'Too many requests' }, { status: 429 })
       : NextResponse.redirect(new URL('/login', request.url));

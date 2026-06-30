@@ -64,6 +64,7 @@ export async function getNewDepositAddress(userId: string): Promise<WalletAddres
     data: {
       userId: userId,
       address: newAddressString,
+      network: 'TRON',
       derivationIndex: nextIndex,
     },
   });

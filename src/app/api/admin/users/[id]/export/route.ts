@@ -10,13 +10,13 @@ export const GET = withPermission('users:read')(async (req: NextRequest, user: a
       prisma.balanceLedger.findMany({ where: { userId: id }, orderBy: { createdAt: 'desc' } }),
       prisma.withdrawal.findMany({ where: { userId: id }, orderBy: { createdAt: 'desc' } }),
       prisma.session.findMany({ where: { userId: id }, orderBy: { createdAt: 'desc' } }),
-      prisma.auditLog.findMany({ where: { targetId: id }, orderBy: { createdAt: 'desc' } })
+      prisma.auditLog.findMany({ where: { userId: id }, orderBy: { createdAt: 'desc' } })
     ]);
 
     let csv = 'Type,Amount,Description,Date,Status\n';
 
     ledger.forEach(entry => {
-      csv += `LEDGER,${entry.amount},"${entry.description}",${entry.createdAt.toISOString()},COMPLETED\n`;
+      csv += `LEDGER,${entry.amount},"${entry.type}",${entry.createdAt.toISOString()},COMPLETED\n`;
     });
 
     withdrawals.forEach(wd => {

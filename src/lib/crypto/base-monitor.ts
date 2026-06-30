@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma';
-import { PaymentStatus, Prisma } from '@prisma/client';
+import { CryptoPaymentStatus as PaymentStatus, Prisma } from '@prisma/client';
 import { BalanceService } from '@/lib/services/balance-service';
 import { AuditLogger } from '@/lib/audit';
 
@@ -67,7 +67,7 @@ export abstract class BaseMonitor {
     }
 
     // Handle Underpayment
-    if (new Decimal(payment.amountReceived).lt(payment.amountExpected)) {
+    if (payment.amountExpected && payment.amountReceived && new Decimal(payment.amountReceived.toString()).lt(payment.amountExpected.toString())) {
       console.warn(`[BaseMonitor] Payment ${paymentId} is underpaid: ${payment.amountReceived} < ${payment.amountExpected}`);
       await this.updatePaymentStatus(paymentId, 'UNDERPAID', { confirmations });
       return;

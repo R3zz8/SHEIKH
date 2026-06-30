@@ -103,11 +103,12 @@ export async function POST(req: NextRequest) {
                     // Initialize linked models
                     wallet: {
                         create: {
+                            address: `cv_${nanoid(20)}`,
                             balance: 0,
                             profit: 0,
                         },
                     },
-                    userProfile: {
+                    profiles: {
                         create: {
                             level: 1,
                             experiencePoints: 0,

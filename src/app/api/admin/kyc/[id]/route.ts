@@ -43,7 +43,7 @@ export const POST = withPermission('kyc:write')(async (req: NextRequest, { param
       }
     });
 
-    await prisma.kYCAuditLog.create({
+    await prisma.auditLog.create({
       data: {
         kycSubmissionId: id,
         adminId: admin!.id,
