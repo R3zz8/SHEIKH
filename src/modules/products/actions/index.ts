@@ -120,17 +120,30 @@ async function verifyAdminAccess() {
 
   // Verify JWT and extract role/id
   try {
-    const JWT_SECRET = process.env.JWT_SECRET || '';
-    if (!JWT_SECRET) throw new Error('Missing JWT secret');
-    const { payload } = await jwtVerify(
-      token,
-      new TextEncoder().encode(JWT_SECRET),
-      {
-        algorithms: ['HS256'],
-        issuer: 'sheikh-shop',
-        audience: 'sheikh-shop-users',
-      },
-    );
+    const secretsEnv = process.env.JWT_SECRETS || process.env.JWT_SECRET || '';
+    const secrets = secretsEnv.split(',').map(s => s.trim()).filter(Boolean);
+    let payload: any = null;
+
+    for (const secret of secrets) {
+      if (secret.length < 32) continue;
+      try {
+        const { payload: p } = await jwtVerify(
+          token,
+          new TextEncoder().encode(secret),
+          {
+            algorithms: ['HS256'],
+            issuer: 'sheikh-shop',
+            audience: 'sheikh-shop-users',
+          },
+        );
+        payload = p;
+        break;
+      } catch {
+        // Try next secret
+      }
+    }
+
+    if (!payload) throw new Error('Invalid token');
 
     const userRole = String(payload.role || '').toUpperCase();
     const allowed = ['SUPERADMIN', 'ADMIN', 'EDITOR'];

@@ -18,22 +18,27 @@ export async function GET(req: NextRequest) {
 
     // Helper to verify using jose directly (matches middleware expectations)
     async function verifyJose(token: string, audience: 'sheikh-shop-users' | 'sheikh-shop-refresh') {
-      const secret = process.env.JWT_SECRET || '';
-      if (!secret || secret.length < 32) return null;
-      try {
-        const { payload } = await jwtVerify(
-          token,
-          new TextEncoder().encode(secret),
-          {
-            algorithms: ['HS256'],
-            issuer: 'sheikh-shop',
-            audience,
-          },
-        );
-        return payload as { id: string; email: string; role: string; sessionId?: string };
-      } catch {
-        return null;
+      const secretsEnv = process.env.JWT_SECRETS || process.env.JWT_SECRET || '';
+      const secrets = secretsEnv.split(',').map(s => s.trim()).filter(Boolean);
+
+      for (const secret of secrets) {
+        if (secret.length < 32) continue;
+        try {
+          const { payload } = await jwtVerify(
+            token,
+            new TextEncoder().encode(secret),
+            {
+              algorithms: ['HS256'],
+              issuer: 'sheikh-shop',
+              audience,
+            },
+          );
+          return payload as unknown as { id: string; email: string; role: string; sessionId?: string };
+        } catch {
+          // Try next secret
+        }
       }
+      return null;
     }
 
     // 1) Prefer access-token → fastest path

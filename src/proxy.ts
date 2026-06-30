@@ -3,12 +3,17 @@ import { jwtVerify } from 'jose';
 import { getCachedSession } from '@/lib/redis';
 
 // Security: Use strong secret from env
-const getJwtSecret = () => process.env.JWT_SECRET || process.env.JWT_SECRETS || '';
-const hasJwtSecret = !!getJwtSecret();
+function getJwtSecrets(): string[] {
+  const secretsEnv = process.env.JWT_SECRETS || process.env.JWT_SECRET || '';
+  if (!secretsEnv) return [];
+  return secretsEnv.split(',').map(s => s.trim()).filter(Boolean);
+}
 
-// Allowed roles for protected routes
-type AllowedRole = 'ADMIN' | 'USER' | 'VENDOR' | 'AFFILIATE';
-const ALLOWED_ROLES: AllowedRole[] = ['ADMIN', 'USER', 'VENDOR', 'AFFILIATE'];
+const hasJwtSecret = getJwtSecrets().length > 0;
+
+// Allowed roles for protected routes (Must match Prisma UserRole enum)
+type AllowedRole = 'USER' | 'ADMIN' | 'EDITOR' | 'MODERATOR' | 'SUPERADMIN' | 'SYSTEM' | 'AUTHOR';
+const ALLOWED_ROLES: AllowedRole[] = ['USER', 'ADMIN', 'EDITOR', 'MODERATOR', 'SUPERADMIN', 'SYSTEM', 'AUTHOR'];
 
 // Simple in-memory rate limiting (simulated)
 const rateLimitMap = new Map<string, { count: number; lastReset: number }>();
@@ -17,7 +22,7 @@ const MAX_REQUESTS = 150; // Requests per minute
 
 function isRateLimited(ip: string, role?: string): boolean {
   // Admins are not rate limited
-  if (role === 'ADMIN') return false;
+  if (role === 'ADMIN' || role === 'SUPERADMIN' || role === 'SYSTEM') return false;
 
   const now = Date.now();
   const record = rateLimitMap.get(ip) || { count: 0, lastReset: now };
@@ -126,6 +131,13 @@ export async function proxy(request: NextRequest) {
     '/article',
     '/checkout', // Allow checkout for guest users
     '/investments',
+    '/login',
+    '/register',
+    '/forgot-password',
+    '/reset-password',
+    '/verify-email',
+    '/verify-email-sent',
+    '/system-login',
   ].some(route => pathname.startsWith(route) || pathname.startsWith(`/ar${route === '/' ? '' : route}`));
 
   // Allow public access to store pages
@@ -155,35 +167,38 @@ export async function proxy(request: NextRequest) {
   }
 
   let user: { id: string; email: string; role: string; sessionId: string } | null = null;
+  const secrets = getJwtSecrets();
 
-  try {
-    if (!hasJwtSecret) {
-      throw new Error('Missing JWT secret');
-    }
-    // Verify access token first
-    if (accessToken) {
-      const JWT_SECRET = getJwtSecret();
-      const { payload } = await jwtVerify(
-        accessToken,
-        new TextEncoder().encode(JWT_SECRET),
-        {
-          algorithms: ['HS256'],
-          issuer: 'sheikh-shop',
-          audience: 'sheikh-shop-users',
-        },
-      );
-      // Fast path: resolve user from cache using sessionId
-      const cached = payload.sessionId ? await getCachedSession(String(payload.sessionId)) : null;
-      user = cached || (payload as { id: string; email: string; role: string; sessionId: string });
-    }
-  } catch (error) {
-    // Access token invalid/expired, try refresh token (validate only, avoid DB when possible)
-    if (refreshToken) {
+  if (accessToken && hasJwtSecret) {
+    for (const secret of secrets) {
+      if (secret.length < 32) continue;
       try {
-        const JWT_SECRET = getJwtSecret();
+        const { payload } = await jwtVerify(
+          accessToken,
+          new TextEncoder().encode(secret),
+          {
+            algorithms: ['HS256'],
+            issuer: 'sheikh-shop',
+            audience: 'sheikh-shop-users',
+          },
+        );
+        const cached = payload.sessionId ? await getCachedSession(String(payload.sessionId)) : null;
+        user = cached || (payload as unknown as { id: string; email: string; role: string; sessionId: string });
+        if (user) break;
+      } catch (err) {
+        // Try next secret
+      }
+    }
+  }
+
+  // If access token failed or missing, try refresh token
+  if (!user && refreshToken && hasJwtSecret) {
+    for (const secret of secrets) {
+      if (secret.length < 32) continue;
+      try {
         const { payload } = await jwtVerify(
           refreshToken,
-          new TextEncoder().encode(JWT_SECRET),
+          new TextEncoder().encode(secret),
           {
             algorithms: ['HS256'],
             issuer: 'sheikh-shop',
@@ -193,20 +208,24 @@ export async function proxy(request: NextRequest) {
         const cached = payload.sessionId ? await getCachedSession(String(payload.sessionId)) : null;
         if (cached && cached.sessionId && cached.id) {
           user = cached;
+          break;
         }
-      } catch (refreshError) {
-        // If refresh token is also invalid, clear cookies and redirect to login
-        const response = isApiRoute
-          ? NextResponse.json({ error: 'Session expired. Please log in again.' }, { status: 401 })
-          : NextResponse.redirect(new URL('/login', request.url));
-        
-        // Clear invalid cookies
-        response.cookies.delete('access-token');
-        response.cookies.delete('refresh-token');
-        
-        setCurrencyCookieIfNeeded(request, response);
-        return addSecurityHeaders(response);
+      } catch (err) {
+        // Try next secret
       }
+    }
+
+    if (!user) {
+      // If refresh token is also invalid, clear cookies and redirect to login
+      const response = isApiRoute
+        ? NextResponse.json({ error: 'Session expired. Please log in again.' }, { status: 401 })
+        : NextResponse.redirect(new URL('/login', request.url));
+
+      response.cookies.delete('access-token');
+      response.cookies.delete('refresh-token');
+
+      setCurrencyCookieIfNeeded(request, response);
+      return addSecurityHeaders(response);
     }
   }
 

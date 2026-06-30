@@ -20,7 +20,15 @@ const passwordChangeSchema = z.object({
 
 export async function GET(req: NextRequest) {
     try {
-        const userId = await getCurrentUserId();
+        let userId;
+        try {
+            userId = await getCurrentUserId();
+        } catch (authError) {
+            return NextResponse.json(
+                { success: false, message: 'Authentication required' },
+                { status: 401 },
+            );
+        }
 
         const user = await prisma.user.findUnique({
             where: { id: userId },
@@ -65,7 +73,15 @@ export async function GET(req: NextRequest) {
 
 export async function PUT(req: NextRequest) {
     try {
-        const userId = await getCurrentUserId();
+        let userId;
+        try {
+            userId = await getCurrentUserId();
+        } catch (authError) {
+            return NextResponse.json(
+                { success: false, message: 'Authentication required' },
+                { status: 401 },
+            );
+        }
 
         // Security: Parse and validate request body
         const body = await req.json();
@@ -154,7 +170,15 @@ export async function PUT(req: NextRequest) {
 // Security: Change password endpoint
 export async function PATCH(req: NextRequest) {
     try {
-        const userId = await getCurrentUserId();
+        let userId;
+        try {
+            userId = await getCurrentUserId();
+        } catch (authError) {
+            return NextResponse.json(
+                { success: false, message: 'Authentication required' },
+                { status: 401 },
+            );
+        }
 
         // Security: Parse and validate request body
         const body = await req.json();
