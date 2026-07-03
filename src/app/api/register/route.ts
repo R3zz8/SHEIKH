@@ -53,8 +53,9 @@ export async function POST(req: NextRequest) {
         }
 
         // Security: Check if user already exists
+        const emailToSearch = email.toLowerCase();
         const existingUser = await prisma.user.findUnique({
-            where: { email: email.toLowerCase() },
+            where: { email: emailToSearch },
             select: { id: true },
         });
 
@@ -185,7 +186,9 @@ export async function POST(req: NextRequest) {
 
         return response;
     } catch (error) {
-        console.error('Registration error:', error);
+        if (process.env.NODE_ENV === 'development') {
+            console.error('Registration error:', error);
+        }
 
         // Provide user-friendly error messages
         let errorMessage = 'Registration failed';
@@ -205,5 +208,3 @@ export async function POST(req: NextRequest) {
         );
     }
 }
-
-

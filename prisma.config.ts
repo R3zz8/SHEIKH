@@ -3,8 +3,8 @@ import * as dotenv from 'dotenv';
 
 // Load environment variables from .env.local (higher priority) then .env
 // This ensures CLI commands have access to the same variables as the application
-dotenv.config({ path: '.env.local' });
-dotenv.config();
+dotenv.config({ path: '.env.local', override: true });
+dotenv.config({ override: true });
 
 /**
  * Prisma 7 + Neon Configuration
