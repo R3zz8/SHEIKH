@@ -1,10 +1,10 @@
 # PRISMA MIGRATIONS AUDIT REPORT
 
-## Sheikh-Shop Project - Database Migration Analysis
+## Crypto-Vault Project - Database Migration Analysis
 
 **Date**: October 13, 2024  
 **Auditor**: Senior Full-Stack Engineer  
-**Project Path**: `/home/parkas/Sheikh-Shop`  
+**Project Path**: `/home/parkas/Crypto-Vault`
 **Database**: PostgreSQL (Neon)
 
 ---

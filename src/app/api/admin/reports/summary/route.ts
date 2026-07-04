@@ -25,7 +25,7 @@ export const GET = withPermission('reports:read')(async (req: NextRequest) => {
         _count: true
       }),
       prisma.balanceLedger.aggregate({
-        where: { type: { in: ['COMMISSION', 'AFFILIATE_COMMISSION'] }, createdAt: { gte: gteDate } },
+        where: { type: { in: ['COMMISSION', 'REFERRAL_COMMISSION'] }, createdAt: { gte: gteDate } },
         _sum: { amount: true },
         _count: true
       }),

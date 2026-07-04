@@ -8,7 +8,7 @@ const SENSITIVE_DIRECTORIES = [
   '/api',
   '/admin',
   '/dashboard',
-  '/affiliate/dashboard',
+  '/referral/dashboard',
   '/system',
   '/user',
   '/cart',

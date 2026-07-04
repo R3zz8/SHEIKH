@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Sheikh Shop currency system has been updated to use **USD as the sole currency**. All product prices in the database are stored in USD, and all transactions are processed in USD. The multi-currency functionality, including support for EUR and AED, has been removed to simplify the system and ensure consistency.
+The Crypto Vault currency system has been updated to use **USD as the sole currency**. All product prices in the database are stored in USD, and all transactions are processed in USD. The multi-currency functionality, including support for EUR and AED, has been removed to simplify the system and ensure consistency.
 
 ## Key Features
 

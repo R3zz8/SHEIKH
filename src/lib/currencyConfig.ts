@@ -1,5 +1,5 @@
 /**
- * Central currency configuration for Sheikh Shop
+ * Central currency configuration for Crypto Vault
  * This file contains the main currency mapping and settings
  */
 

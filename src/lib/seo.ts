@@ -29,7 +29,7 @@ export const getCanonicalUrl = (path: string = '') => {
 export const generateOrganizationSchema = () => ({
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'Sheikh Shop',
+  name: 'Crypto Vault',
   url: getBaseUrl(),
   logo: {
     '@type': 'ImageObject',
@@ -59,7 +59,7 @@ export const generateOrganizationSchema = () => ({
 export const generateWebSiteSchema = () => ({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'Sheikh Shop',
+  name: 'Crypto Vault',
   url: getBaseUrl(),
   description: 'Premium luxury e-commerce platform specializing in dates, saffron, honey, and Arabian heritage products.',
   potentialAction: {
@@ -72,7 +72,7 @@ export const generateWebSiteSchema = () => ({
   },
   publisher: {
     '@type': 'Organization',
-    name: 'Sheikh Shop',
+    name: 'Crypto Vault',
     logo: {
       '@type': 'ImageObject',
       url: `${getBaseUrl()}/logo.png`,
@@ -106,11 +106,11 @@ export const generateProductSchema = (
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
-    description: product.description || `Premium ${product.category.toLowerCase()} from Sheikh Shop`,
+    description: product.description || `Premium ${product.category.toLowerCase()} from Crypto Vault`,
     image: product.images?.map(img => img.image) || [`${getBaseUrl()}/noImage.jpg`],
     brand: {
       '@type': 'Brand',
-      name: 'Sheikh Shop',
+      name: 'Crypto Vault',
     },
     category: product.category,
     sku: product.id,
@@ -124,7 +124,7 @@ export const generateProductSchema = (
         : 'https://schema.org/OutOfStock',
       seller: {
         '@type': 'Organization',
-        name: 'Sheikh Shop',
+        name: 'Crypto Vault',
       },
       url: productUrl,
     },
@@ -154,11 +154,11 @@ export const generateArticleSchema = (article: Article & { author?: User }) => (
   image: article.imageUrl ? [article.imageUrl] : [`${getBaseUrl()}/og-image.jpg`],
   author: {
     '@type': 'Person',
-    name: article.author?.username || article.author?.email || 'Sheikh Shop Team',
+    name: article.author?.username || article.author?.email || 'Crypto Vault Team',
   },
   publisher: {
     '@type': 'Organization',
-    name: 'Sheikh Shop',
+    name: 'Crypto Vault',
     logo: {
       '@type': 'ImageObject',
       url: `${getBaseUrl()}/logo.png`,
@@ -220,7 +220,7 @@ export const generateMetadata = ({
       title,
       description,
       url: canonicalUrl,
-      siteName: 'Sheikh Shop',
+      siteName: 'Crypto Vault',
       images: images.length > 0 ? images.map(img => ({
         url: img.startsWith('http') ? img : `${baseUrl}${img}`,
         width: 1200,
@@ -258,11 +258,11 @@ export const generateProductMetadata = (
 ) => {
   // Use custom SEO fields if available, fallback to generated
   const title = product.seoTitle || 
-    `${product.name} - Premium ${product.category} | Sheikh Shop`;
+    `${product.name} - Premium ${product.category} | Crypto Vault`;
   
   const description = product.seoDescription || 
     product.description || 
-    `Discover premium ${product.name} at Sheikh Shop. Exceptional quality ${product.category.toLowerCase()} with authentic Arabian heritage.`;
+    `Discover premium ${product.name} at Crypto Vault. Exceptional quality ${product.category.toLowerCase()} with authentic Arabian heritage.`;
 
   const keywords = product.metaKeywords && product.metaKeywords.length > 0
     ? product.metaKeywords
@@ -313,7 +313,7 @@ export const generateCategoryMetadata = (category: string) => {
   };
 
   return generateMetadata({
-    title: `${categoryNames[category as keyof typeof categoryNames]} Collection | Sheikh Shop`,
+    title: `${categoryNames[category as keyof typeof categoryNames]} Collection | Crypto Vault`,
     description: categoryDescriptions[category as keyof typeof categoryDescriptions],
     keywords: [
       category.toLowerCase(),
@@ -332,7 +332,7 @@ export const generateCategoryMetadata = (category: string) => {
 // Article-specific metadata
 export const generateArticleMetadata = (article: Article & { author?: User }) => {
   return generateMetadata({
-    title: `${article.title} | Sheikh Shop Blog`,
+    title: `${article.title} | Crypto Vault Blog`,
     description: article.summary,
     keywords: [
       'sheikh shop',

@@ -4,7 +4,7 @@ Allow: /
 Disallow: /api/
 Disallow: /admin/
 Disallow: /dashboard/
-Disallow: /affiliate/dashboard/
+Disallow: /referral/dashboard/
 Disallow: /system/
 Disallow: /user/
 Disallow: /cart/
@@ -22,7 +22,7 @@ Allow: /
 Disallow: /api/
 Disallow: /admin/
 Disallow: /dashboard/
-Disallow: /affiliate/dashboard/
+Disallow: /referral/dashboard/
 Disallow: /system/
 Disallow: /user/
 Disallow: /cart/

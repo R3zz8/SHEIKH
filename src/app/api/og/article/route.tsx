@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { prisma } from '@/lib/prisma';
 
-export const alt = 'Sheikh Shop Article';
+export const alt = 'Crypto Vault Article';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -25,7 +25,7 @@ export async function GET(req: Request) {
             fontFamily: 'Inter',
           }}
         >
-          Sheikh Shop Blog
+          Crypto Vault Blog
         </div>
       ),
       { ...size }
@@ -50,7 +50,7 @@ export async function GET(req: Request) {
             fontFamily: 'Inter',
           }}
         >
-          Sheikh Shop Blog
+          Crypto Vault Blog
         </div>
       ),
       { ...size }
@@ -71,7 +71,7 @@ export async function GET(req: Request) {
           fontFamily: 'Inter',
         }}
       >
-        <div style={{ fontSize: 42, color: '#f59e0b', marginBottom: 16 }}>Sheikh Shop</div>
+        <div style={{ fontSize: 42, color: '#f59e0b', marginBottom: 16 }}>Crypto Vault</div>
         <div style={{ fontSize: 64, fontWeight: 800, lineHeight: 1.1 }}>{article.title}</div>
         <div style={{ fontSize: 28, opacity: 0.9, marginTop: 16 }}>Blog</div>
       </div>

@@ -51,8 +51,8 @@ export async function generate2FASecret() {
     // Security: Generate a new secret
     const secret = speakeasy.generateSecret({ 
         length: 32, 
-        name: `SheikhShop (${userId})`,
-        issuer: 'SheikhShop'
+        name: `CryptoVault (${userId})`,
+        issuer: 'CryptoVault'
     });
     
     // Security: Store secret temporarily

@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
                     miningBalance = miningBalance.add(amount);
                     break;
                 case 'REFERRAL_REWARD':
-                case 'AFFILIATE_COMMISSION':
+                case 'REFERRAL_COMMISSION':
                     referralEarnings = referralEarnings.add(amount);
                     break;
                 case 'DEPOSIT_CONFIRMED':

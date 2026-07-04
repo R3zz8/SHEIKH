@@ -121,7 +121,7 @@ export default function CheckoutWrapper() {
       postalCode: formData.zipCode, // Map zipCode to postalCode
       country: formData.country,
       city: formData.city,
-      description: `Order from Sheikh-Shop for ${cartTotals.itemCount} items.`,
+      description: `Order from Crypto-Vault for ${cartTotals.itemCount} items.`,
     };
 
     try {

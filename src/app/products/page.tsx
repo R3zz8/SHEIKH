@@ -56,7 +56,7 @@ function serializeProducts(products: any[]) {
 export default async function Products() {
   try {
     const [data, units] = await Promise.all([
-      getProductsByCategory(ProductCategoryType.SheikhFood),
+      getProductsByCategory(ProductCategoryType.CryptoFood),
       prisma.unit.findMany({ where: { isActive: true }, orderBy: { sortOrder: 'asc' } }),
     ]);
 

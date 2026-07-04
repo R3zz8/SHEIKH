@@ -260,7 +260,7 @@ export default function UserProfilePage() {
                     <div className="flex items-center gap-4">
                         <Users className="w-6 h-6 text-primary" />
                         <div>
-                            <CardTitle className="text-lg font-black uppercase tracking-tight italic">Affiliate Tree</CardTitle>
+                            <CardTitle className="text-lg font-black uppercase tracking-tight italic">ReferralProgram Tree</CardTitle>
                             <CardDescription className="text-white/30 text-[10px] font-bold uppercase tracking-widest">Downline entities & network performance</CardDescription>
                         </div>
                     </div>

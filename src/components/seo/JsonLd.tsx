@@ -40,7 +40,7 @@ export function ProductOfferJsonLd({
     price: price.toFixed(2),
     priceCurrency: currencyCode,
     availability: product.status === 'ACTIVE' ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-    seller: { '@type': 'Organization', name: 'Sheikh Shop' },
+    seller: { '@type': 'Organization', name: 'Crypto Vault' },
     priceValidUntil: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
   }));
   
@@ -48,11 +48,11 @@ export function ProductOfferJsonLd({
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
-    description: product.description || `Premium ${product.category.toLowerCase()} from Sheikh Shop`,
+    description: product.description || `Premium ${product.category.toLowerCase()} from Crypto Vault`,
     image,
     sku: product.id,
     category: product.category,
-    brand: { '@type': 'Brand', name: 'Sheikh Shop' },
+    brand: { '@type': 'Brand', name: 'Crypto Vault' },
     offers: offers,
     aggregateRating: rating
       ? {

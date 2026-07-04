@@ -1,0 +1,35 @@
+// src/app/api/admin/referrals/route.ts
+import { NextResponse } from 'next/server';
+import { prisma } from '@/utils/prisma';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
+
+export async function GET() {
+  const session = await getServerSession(authOptions);
+
+  if (!session || session.user.role !== 'ADMIN') {
+    return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
+  }
+
+  try {
+    const referrals = await prisma.referralProgram.findMany({
+      include: {
+        user: {
+          select: {
+            email: true,
+            firstName: true,
+            lastName: true,
+          },
+        },
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
+    });
+
+    return NextResponse.json(referrals);
+  } catch (error) {
+    console.error(error);
+    return NextResponse.json({ message: 'An error occurred while fetching referrals' }, { status: 500 });
+  }
+}

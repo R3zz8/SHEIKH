@@ -5,7 +5,7 @@ import { ProductCategoryType } from '@prisma/client';
 
 export async function GET() {
   const baseUrl = getBaseUrl();
-  const products = await getProductsByCategory(ProductCategoryType.SheikhFood);
+  const products = await getProductsByCategory(ProductCategoryType.CryptoFood);
   const limitedProducts = products.slice(0, 12);
   
   const productsHtml = limitedProducts.map(product => `
@@ -17,7 +17,7 @@ export async function GET() {
     ">
       <amp-img
         src="${product.images?.[0]?.image || `${baseUrl}/og-image.jpg`}"
-        alt="${product.name} - Premium ${product.category} from Sheikh Shop"
+        alt="${product.name} - Premium ${product.category} from Crypto Vault"
         width="200"
         height="200"
         layout="responsive"
@@ -45,7 +45,7 @@ export async function GET() {
   <script async custom-element="amp-img" src="https://cdn.ampproject.org/v0/amp-img-0.1.js"></script>
   <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
   <link rel="canonical" href="${baseUrl}/products">
-  <title>Premium Products Collection | Sheikh Shop</title>
+  <title>Premium Products Collection | Crypto Vault</title>
   <style amp-custom>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;

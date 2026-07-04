@@ -39,7 +39,7 @@ export default function TermsConditionsPage() {
       id: 'introduction',
       title: 'Introduction',
       icon: FileText,
-      content: `Welcome to Sheikh Shop ("we," "our," or "us"). These Terms and Conditions ("Terms") govern your use of our website, products, and services.
+      content: `Welcome to Crypto Vault ("we," "our," or "us"). These Terms and Conditions ("Terms") govern your use of our website, products, and services.
 
 **Agreement to Terms:**
 By accessing or using our website, you agree to be bound by these Terms. If you do not agree to these Terms, please do not use our services.
@@ -53,7 +53,7 @@ You must be at least 18 years old to use our services. By using our services, yo
 **Contact Information:**
 If you have any questions about these Terms, please contact us at legal@sheikhshops.com or through our customer service channels.
 
-These Terms constitute a legally binding agreement between you and Sheikh Shop. Please read them carefully before using our services.`
+These Terms constitute a legally binding agreement between you and Crypto Vault. Please read them carefully before using our services.`
     },
     {
       id: 'use-of-site',
@@ -78,7 +78,7 @@ You may not use our website for any unlawful purpose or in any way that could da
 - Use our website to transmit any harmful or malicious code
 
 **Intellectual Property:**
-All content on our website, including text, graphics, logos, images, and software, is the property of Sheikh Shop or its licensors and is protected by copyright and other intellectual property laws.
+All content on our website, including text, graphics, logos, images, and software, is the property of Crypto Vault or its licensors and is protected by copyright and other intellectual property laws.
 
 **User-Generated Content:**
 If you submit any content to our website (such as reviews or comments), you grant us a non-exclusive, royalty-free license to use, modify, and distribute such content.`
@@ -255,10 +255,10 @@ We take payment security seriously and use industry-standard encryption and secu
       id: 'limitation-liability',
       title: 'Limitation of Liability',
       icon: Shield,
-      content: `To the fullest extent permitted by law, Sheikh Shop's liability is limited as described below.
+      content: `To the fullest extent permitted by law, Crypto Vault's liability is limited as described below.
 
 **General Limitation:**
-In no event shall Sheikh Shop, its officers, directors, employees, or agents be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, or use, arising out of or relating to your use of our services.
+In no event shall Crypto Vault, its officers, directors, employees, or agents be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, or use, arising out of or relating to your use of our services.
 
 **Maximum Liability:**
 Our total liability to you for any claims arising out of or relating to these Terms or your use of our services shall not exceed the amount you paid us for the specific product or service giving rise to the claim.
@@ -320,7 +320,7 @@ If any provision of these Terms is found to be unenforceable, the remaining prov
 Our failure to enforce any provision of these Terms does not constitute a waiver of that provision or any other provision.
 
 **Entire Agreement:**
-These Terms, together with our Privacy Policy, constitute the entire agreement between you and Sheikh Shop regarding your use of our services.
+These Terms, together with our Privacy Policy, constitute the entire agreement between you and Crypto Vault regarding your use of our services.
 
 **Modifications:**
 We reserve the right to modify these Terms at any time. Your continued use of our services after such modifications constitutes acceptance of the new Terms.
@@ -387,7 +387,7 @@ We encourage you to review these Terms periodically to stay informed about any c
       content: `If you have any questions about these Terms or our services, please contact us:
 
 **Legal Department:**
-Sheikh Shop Legal Team
+Crypto Vault Legal Team
 Email: legal@sheikhshops.com
 Phone: +1 (555) 123-4567
 Address: 123 Luxury Lane, Premium District, CA 90210
@@ -416,7 +416,7 @@ Sunday: Closed
 - French (available upon request)
 
 **Mailing Address:**
-Sheikh Shop Legal Department
+Crypto Vault Legal Department
 123 Luxury Lane
 Premium District, CA 90210
 United States
@@ -547,7 +547,7 @@ We are committed to addressing your concerns promptly and professionally.`
         >
           <div className="container mx-auto px-4 text-center">
             <p className="text-black font-semibold text-lg">
-              Sheikh Shop © 2025 | All Rights Reserved
+              Crypto Vault © 2025 | All Rights Reserved
             </p>
             <p className="text-black/80 text-sm mt-2">
               Your trust and satisfaction are our priorities

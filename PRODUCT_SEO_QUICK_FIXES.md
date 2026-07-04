@@ -42,7 +42,7 @@ Product listing page (`/products`) has no metadata generation.
 ```typescript
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: 'Premium Products Collection | Sheikh Shop',
+    title: 'Premium Products Collection | Crypto Vault',
     description: 'Discover our curated collection of premium dates, saffron, honey, and authentic Middle Eastern products. Exceptional quality with worldwide shipping.',
     keywords: [
       'premium products',
@@ -55,23 +55,23 @@ export async function generateMetadata(): Promise<Metadata> {
       'authentic products',
     ],
     openGraph: {
-      title: 'Premium Products Collection | Sheikh Shop',
+      title: 'Premium Products Collection | Crypto Vault',
       description: 'Discover our curated collection of premium Middle Eastern products.',
       type: 'website',
       url: '/products',
-      siteName: 'Sheikh Shop',
+      siteName: 'Crypto Vault',
       images: [
         {
           url: '/og-products.jpg',
           width: 1200,
           height: 630,
-          alt: 'Premium Products Collection - Sheikh Shop',
+          alt: 'Premium Products Collection - Crypto Vault',
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Premium Products Collection | Sheikh Shop',
+      title: 'Premium Products Collection | Crypto Vault',
       description: 'Discover our curated collection of premium Middle Eastern products.',
       images: ['/og-products.jpg'],
     },
@@ -205,7 +205,7 @@ alt={product?.name}
 
 **With:**
 ```tsx
-alt={`${product?.name} - Premium ${product?.category} from Sheikh Shop`}
+alt={`${product?.name} - Premium ${product?.category} from Crypto Vault`}
 ```
 
 **File:** `src/modules/products/components/ProductItem.tsx`
@@ -217,7 +217,7 @@ alt={product?.name || 'Product image'}
 
 **With:**
 ```tsx
-alt={`${product?.name || 'Product'} - Premium ${product?.category || 'product'} from Sheikh Shop`}
+alt={`${product?.name || 'Product'} - Premium ${product?.category || 'product'} from Crypto Vault`}
 ```
 
 **File:** `src/modules/products/components/ProductItemCompact.tsx`
@@ -229,7 +229,7 @@ alt={product?.name || 'Product image'}
 
 **With:**
 ```tsx
-alt={`${product?.name || 'Product'} - Premium ${product?.category || 'product'} from Sheikh Shop`}
+alt={`${product?.name || 'Product'} - Premium ${product?.category || 'product'} from Crypto Vault`}
 ```
 
 ---

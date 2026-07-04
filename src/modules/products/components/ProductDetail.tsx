@@ -115,7 +115,7 @@ export default function ProductDetail(product: ProductsWithImages) {
                       {product?.images.length > 0 ? (
                         <Image
                           src={product?.images[0]?.image || ''}
-                          alt={`${product?.name} - Premium ${product?.category} from Sheikh Shop`}
+                          alt={`${product?.name} - Premium ${product?.category} from Crypto Vault`}
                           width={600}
                           height={600}
                           quality={80}

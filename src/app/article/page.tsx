@@ -9,7 +9,7 @@ import ArticlesSkeleton from './_components/ArticlesSkeleton';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-    title: 'Articles - Sheikh Shop',
+    title: 'Articles - Crypto Vault',
     description: 'Discover insightful articles about premium products, health benefits, and culinary excellence.',
 };
 

@@ -45,8 +45,8 @@ export async function checkAccess(req: Request, allowedRoles: string[]) {
                             new TextEncoder().encode(secret),
                             {
                                 algorithms: ['HS256'],
-                                issuer: 'sheikh-shop',
-                                audience: 'sheikh-shop-users',
+                                issuer: 'crypto-vault',
+                                audience: 'crypto-vault-users',
                             }
                         );
                         const role = String(payload.role || '').toUpperCase();

@@ -108,7 +108,7 @@ const ProductForm = (props: { product: Product | null }) => {
     formData.append('price', (data.basePrice || 0).toString());
     formData.append('quantity', (data.quantity || 0).toString());
     formData.append('status', data.status || 'ACTIVE');
-    formData.append('categoryType', data.categoryType || ProductCategoryType.SheikhFood);
+    formData.append('categoryType', data.categoryType || ProductCategoryType.CryptoFood);
     
     // SEO fields
     if (data.slug) formData.append('slug', data.slug);
@@ -350,7 +350,7 @@ const ProductForm = (props: { product: Product | null }) => {
               onValueChange={(value) =>
                 setValue('categoryType', value as ProductCategoryType)
               }
-              defaultValue={product?.categoryType || ProductCategoryType.SheikhFood}
+              defaultValue={product?.categoryType || ProductCategoryType.CryptoFood}
             >
               <SelectTrigger>
                 <SelectValue placeholder="Select a category type" />

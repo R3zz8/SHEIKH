@@ -11,7 +11,7 @@
     "prisma",
     "security"
   ],
-  "author": "Sheikh Shop Team",
+  "author": "Crypto Vault Team",
   "license": "MIT",
   "engines": {
     "node": ">=18.0.0",

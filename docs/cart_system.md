@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Sheikh Shop cart system provides a complete shopping cart experience with real-time updates, quantity management, and seamless checkout integration. The system uses React Query for state management, optimistic updates for instant UI feedback, and JWT-based authentication for secure cart operations.
+The Crypto Vault cart system provides a complete shopping cart experience with real-time updates, quantity management, and seamless checkout integration. The system uses React Query for state management, optimistic updates for instant UI feedback, and JWT-based authentication for secure cart operations.
 
 ## Table of Contents
 

@@ -134,7 +134,7 @@ export async function POST(req: NextRequest) {
                     data: { status: 'COMPLETED' }
                 });
 
-                // 7. Handle Affiliate Commission (10%)
+                // 7. Handle ReferralProgram Commission (10%)
                 const user = await tx.user.findUnique({
                     where: { id: session.userId },
                     select: { referredById: true }
@@ -144,29 +144,29 @@ export async function POST(req: NextRequest) {
                     const commission = receivedAmount * 0.1;
                     const commissionRef = `comm_np_${payment_id}`;
 
-                    await tx.affiliateCommission.create({
+                    await tx.referralCommission.create({
                         data: {
-                            affiliateId: user.referredById,
+                            referralId: user.referredById,
                             referredUserId: session.userId,
                             amount: commission,
                         },
                     });
 
-                    // Update legacy affiliateEarning field
+                    // Update legacy referralEarnings field
                     await tx.user.update({
                         where: { id: user.referredById },
                         data: {
-                            affiliateEarning: { increment: commission },
+                            referralEarnings: { increment: commission },
                         },
                     });
 
-                    // Credit authoritative balance for affiliate
+                    // Credit authoritative balance for referral
                     await BalanceService.credit(
                         user.referredById,
                         commission,
                         'COMMISSION',
                         commissionRef,
-                        `Affiliate commission from user deposit: ${session.userId} (Payment: ${payment_id})`,
+                        `ReferralProgram commission from user deposit: ${session.userId} (Payment: ${payment_id})`,
                         body,
                         tx
                     );

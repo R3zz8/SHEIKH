@@ -14,7 +14,7 @@ export type LedgerType =
   | 'PURCHASE'
   | 'REFUND'
   | 'COMMISSION'
-  | 'AFFILIATE_COMMISSION'
+  | 'REFERRAL_COMMISSION'
   | 'ADMIN_ADJUSTMENT'
   | 'DEPOSIT'   // Legacy
   | 'WITHDRAWAL' // Legacy

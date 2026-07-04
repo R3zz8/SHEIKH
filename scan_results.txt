@@ -1,0 +1,459 @@
+./public/site.webmanifest:  "name": "Crypto Vaults – Premium Food & Tech Store",
+./public/site.webmanifest:  "short_name": "CryptoVaults",
+./public/site.webmanifest:  "description": "Discover a curated selection of premium goods at Crypto Vaults. From the purest honey and finest dates to cutting-edge technology, we deliver quality and luxury worldwide. Experience seamless shopping with our progressive web app.",
+./public/robots.txt:Disallow: /referral/dashboard/
+./public/robots.txt:Disallow: /referral/dashboard/
+./public/robots.txt:Host: https://sheikhshops.com
+./public/robots.txt:Sitemap: https://sheikhshops.com/sitemap.xml
+./EMAIL_VERIFICATION_SETUP.md:This guide covers the implementation of a professional email verification system using Resend API for the Crypto Vault Next.js application. The system includes secure code generation, rate limiting, audit logging, and automatic cleanup.
+./EMAIL_VERIFICATION_SETUP.md:DATABASE_URL="postgresql://postgres:postgres@localhost:5432/sheikh_shop"
+./src/components/PremiumMobileMenu.tsx:    { name: 'Referral Program', href: '/referral', icon: Handshake },
+./src/components/sheikhui/CryptoScene.tsx:import CryptoHero from "./CryptoHero";
+./src/components/sheikhui/CryptoScene.tsx:export default function CryptoScene() {
+./src/components/sheikhui/CryptoScene.tsx:        <CryptoHero />
+./src/components/sheikhui/CryptoHero.tsx:export default function CryptoHero() {
+./src/components/sheikhui/CryptoHero.tsx:        src="/assets/sheikh/sheikh.png"
+./src/components/sheikhui/CryptoHero.tsx:        alt="Crypto Hero"
+./src/components/DynamicClientComponents.tsx:export const CryptoScene = dynamic(() => import('@/components/sheikhui/CryptoScene'), {
+./src/components/seo/JsonLd.tsx:    seller: { '@type': 'Organization', name: 'Crypto Vault' },
+./src/components/seo/JsonLd.tsx:    description: product.description || `Premium ${product.category.toLowerCase()} from Crypto Vault`,
+./src/components/seo/JsonLd.tsx:    brand: { '@type': 'Brand', name: 'Crypto Vault' },
+./src/components/seo/AMPHead.tsx:      : 'https://sheikhshops.com';
+./src/components/seo/ProductStructuredData.tsx:                    "name": "Crypto Vault"
+./src/components/seo/ProductStructuredData.tsx:                    "name": "Crypto Vault"
+./src/components/seo/ProductStructuredData.tsx:            "name": "Crypto Vault"
+./src/components/3d/PalmTree/README.md:## 🚀 Integration with Crypto Vault
+./src/components/3d/PalmTree/README.md:This component is part of the Crypto Vault project and follows the same licensing terms.
+./src/components/referral/ReferralLink.tsx:// src/components/referral/ReferralLink.tsx
+./src/components/referral/ReferralLink.tsx:  const referralLink = `https://sheikhshops.com/?ref=${referralCode}`;
+./src/components/referral/WhyPartnerWithUs.tsx:// src/components/referral/WhyPartnerWithUs.tsx
+./src/components/referral/StatsCard.tsx:// src/components/referral/StatsCard.tsx
+./src/components/referral/HowItWorks.tsx:// src/components/referral/HowItWorks.tsx
+./src/components/referral/HowItWorks.tsx:    description: 'Share your unique referral link on your website, blog, or social media.',
+./src/components/referral/JoinForm.tsx:// src/components/referral/JoinForm.tsx
+./src/components/referral/JoinForm.tsx:      const response = await fetch('/api/referral/register', {
+./src/components/referral/JoinForm.tsx:          Join Our Referral Program Today
+./src/components/referral/Hero.tsx:// src/components/referral/Hero.tsx
+./src/components/referral/Hero.tsx:          Join Crypto Vault Referral Program
+./src/components/referral/Hero.tsx:          Partner with Crypto Vault and earn commissions promoting premium saffron, dates, and honey worldwide.
+./src/components/referral/AnalyticsChart.tsx:// src/components/referral/AnalyticsChart.tsx
+./src/components/referral/ReferralDashboard.tsx:// src/components/referral/ReferralDashboard.tsx
+./src/components/referral/ReferralDashboard.tsx:interface Referral ProgramData {
+./src/components/referral/ReferralDashboard.tsx:const ReferralDashboard = () => {
+./src/components/referral/ReferralDashboard.tsx:  const [referralData, setReferral ProgramData] = useState<Referral ProgramData | null>(null);
+./src/components/referral/ReferralDashboard.tsx:      const [referralRes, analyticsRes] = await Promise.all([
+./src/components/referral/ReferralDashboard.tsx:        fetch('/api/referral/me'),
+./src/components/referral/ReferralDashboard.tsx:        fetch(`/api/referral/analytics?range=${range}`),
+./src/components/referral/ReferralDashboard.tsx:      if (!referralRes.ok || !analyticsRes.ok) {
+./src/components/referral/ReferralDashboard.tsx:      const referralData = await referralRes.json();
+./src/components/referral/ReferralDashboard.tsx:      setReferral ProgramData(referralData);
+./src/components/referral/ReferralDashboard.tsx:      const res = await fetch(`/api/referral/analytics?range=${range}&format=csv`);
+./src/components/referral/ReferralDashboard.tsx:      a.download = `referral_analytics_${range}.csv`;
+./src/components/referral/ReferralDashboard.tsx:  if (!referralData) {
+./src/components/referral/ReferralDashboard.tsx:    return <div className="text-white text-center p-10">Could not load referral data.</div>;
+./src/components/referral/ReferralDashboard.tsx:          Referral Program Dashboard
+./src/components/referral/ReferralDashboard.tsx:          <StatsCard title="Total Clicks" value={referralData.totalClicks} />
+./src/components/referral/ReferralDashboard.tsx:          <StatsCard title="Total Sales" value={referralData.totalSales} />
+./src/components/referral/ReferralDashboard.tsx:          <StatsCard title="Lifetime Commission" value={`$${referralData.commissionEarned.toFixed(2)}`} />
+./src/components/referral/ReferralDashboard.tsx:          <ReferralLink referralCode={referralData.referralCode} />
+./src/components/referral/ReferralDashboard.tsx:export default ReferralDashboard;
+./src/components/referral/ReferralLandingPage.tsx:// src/components/referral/ReferralLandingPage.tsx
+./src/components/referral/ReferralLandingPage.tsx:const ReferralLandingPage = () => {
+./src/components/referral/ReferralLandingPage.tsx:export default ReferralLandingPage;
+./src/components/referral/Testimonials.tsx:// src/components/referral/Testimonials.tsx
+./src/components/referral/Testimonials.tsx:    quote: "The best referral program I've ever been a part of. The products are amazing and the commissions are great.",
+./src/components/referral/Testimonials.tsx:    quote: "I've been able to generate a significant income stream thanks to Crypto Vault's referral program.",
+./src/components/referral/TransactionHistory.tsx:// src/components/referral/TransactionHistory.tsx
+./src/components/referral/TransactionHistory.tsx:        const response = await fetch('/api/referral/transactions');
+./src/components/referral/TrendCard.tsx:// src/components/referral/TrendCard.tsx
+./src/components/referral/CommissionRates.tsx:// src/components/referral/CommissionRates.tsx
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:// src/components/admin/AdminReferral ProgramsDashboard.tsx
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:interface Referral Program {
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:    referral: Referral Program;
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:  totalReferral Programs: number;
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:  topPerformers: Referral Program[];
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:const AdminReferral ProgramsDashboard = () => {
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:  const [referrals, setReferral Programs] = useState<Referral Program[]>([]);
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:        const [referralsRes, dashboardRes] = await Promise.all([
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:          fetch('/api/admin/referrals'),
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:        const referralsData = await referralsRes.json();
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:        setReferral Programs(referralsData);
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:  const handlePayout = async (referralId: string, amount: number) => {
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:      await fetch('/api/referral/payout', {
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:        body: JSON.stringify({ referralId, amount }),
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:      const [referralsRes, dashboardRes] = await Promise.all([
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:        fetch('/api/admin/referrals'),
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:      const referralsData = await referralsRes.json();
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:      setReferral Programs(referralsData);
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:        <h1 className="text-4xl font-bold mb-8 text-white">Admin - Referral Programs</h1>
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:            <h2 className="text-2xl font-bold mb-2 text-gray-300">Total Referral Programs</h2>
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:            <p className="text-4xl font-bold text-white">{dashboardData?.totalReferral Programs}</p>
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:                    {dashboardData?.topPerformers?.map((referral) => (
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:                        <li key={referral.id} className="flex justify-between items-center py-2 border-b border-gray-700">
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:                            <span>{referral.user.firstName} {referral.user.lastName}</span>
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:                            <span>${referral.commissionEarned}</span>
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:                            <span>{log.referral.user.firstName} {log.referral.user.lastName}</span>
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:          <h2 className="text-2xl font-bold mb-4 text-gray-300">All Referral Programs</h2>
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:                {Array.isArray(referrals) && referrals.map((referral) => (
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:                  <tr key={referral.id}>
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:                    <td className="py-2 px-4 border-b border-gray-700">{referral.user.firstName} {referral.user.lastName}</td>
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:                    <td className="py-2 px-4 border-b border-gray-700">{referral.user.email}</td>
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:                    <td className="py-2 px-4 border-b border-gray-700">${referral.balance}</td>
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:                        onClick={() => handlePayout(referral.id, referral.balance)}
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:                        disabled={referral.balance <= 0}
+./src/components/admin/AdminReferral ProgramsDashboard.tsx:export default AdminReferral ProgramsDashboard;
+./src/components/vr/VRStore.tsx:            value="Crypto Vault VR"
+./src/components/vr/VRStore.tsx:            <h2 className="text-white font-semibold">Crypto Vault VR Store</h2>
+./src/app/checkout/CheckoutContent.tsx:      description: `Order from Crypto-Vault for ${cartTotals.itemCount} items.`,
+./src/app/checkout/CheckoutWrapper.tsx:      description: `Order from Crypto-Vault for ${cartTotals.itemCount} items.`,
+./src/app/tech-products/page.tsx:      getProductsByCategory(ProductCategoryType.CryptoTech),
+./src/app/tech-products/page.tsx:          title="Crypto Tech"
+./src/app/products/page.tsx:      getProductsByCategory(ProductCategoryType.CryptoFood),
+./src/app/contact/page.tsx:      href: 'https://www.instagram.com/sheikh._.shops?igsh=cnZ2b3owZTUxYng1',
+./src/app/contact/page.tsx:      href: 'https://tiktok.com/@sheikh_shop2025',
+./src/app/contact/page.tsx:                  <a href="mailto:sheikhshops.com@gmail.com">
+./src/app/contact/page.tsx:                    sheikhshops.com@gmail.com
+./src/app/contact/page.tsx:              Crypto Vault © 2025 | All Rights Reserved
+./src/app/api/user/portfolio-summary/route.ts:                case 'AFFILIATE_COMMISSION':
+./src/app/api/user/route.ts:    async function verifyJose(token: string, audience: 'sheikh-shop-users' | 'sheikh-shop-refresh') {
+./src/app/api/user/route.ts:              issuer: 'sheikh-shop',
+./src/app/api/user/route.ts:      payload = await verifyJose(accessToken, 'sheikh-shop-users');
+./src/app/api/user/route.ts:      payload = await verifyJose(refreshToken, 'sheikh-shop-refresh');
+./src/app/api/og/category/route.tsx:export const alt = 'Crypto Vault Category';
+./src/app/api/og/category/route.tsx:				<div style={{ fontSize: 42, color: '#f59e0b', marginBottom: 16 }}>Crypto Vault</div>
+./src/app/api/og/article/route.tsx:export const alt = 'Crypto Vault Article';
+./src/app/api/og/article/route.tsx:          Crypto Vault Blog
+./src/app/api/og/article/route.tsx:          Crypto Vault Blog
+./src/app/api/og/article/route.tsx:        <div style={{ fontSize: 42, color: '#f59e0b', marginBottom: 16 }}>Crypto Vault</div>
+./src/app/api/og/product/route.tsx:export const alt = 'Crypto Vault Product';
+./src/app/api/og/product/route.tsx:          Crypto Vault
+./src/app/api/og/product/route.tsx:          Crypto Vault
+./src/app/api/og/product/route.tsx:        <div style={{ fontSize: 42, color: '#f59e0b', marginBottom: 16 }}>Crypto Vault</div>
+./src/app/api/deposit/success/route.ts:        await tx.referralCommission.create({
+./src/app/api/deposit/success/route.ts:            referralId: user.referredById as string,
+./src/app/api/deposit/success/route.ts:        // Update legacy referralEarning field
+./src/app/api/deposit/success/route.ts:            referralEarning: {
+./src/app/api/deposit/success/route.ts:          `Referral Program commission from user ${userId}`,
+./src/app/api/referral/me/route.ts:// src/app/api/referral/me/route.ts
+./src/app/api/referral/me/route.ts:    const referral = await prisma.referral.findUnique({
+./src/app/api/referral/me/route.ts:    if (!referral) {
+./src/app/api/referral/me/route.ts:      return NextResponse.json({ message: 'Referral Program not found' }, { status: 404 });
+./src/app/api/referral/me/route.ts:    // For this example, we'll return the basic referral data.
+./src/app/api/referral/me/route.ts:    return NextResponse.json(referral);
+./src/app/api/referral/me/route.ts:    return NextResponse.json({ message: 'An error occurred while fetching referral data' }, { status: 500 });
+./src/app/api/referral/register/route.ts:    const existingReferral Program = await prisma.referral.findUnique({
+./src/app/api/referral/register/route.ts:    if (existingReferral Program) {
+./src/app/api/referral/register/route.ts:      return NextResponse.json({ error: 'User is already an referral' }, { status: 400 });
+./src/app/api/referral/register/route.ts:    const referral = await prisma.referral.create({
+./src/app/api/referral/register/route.ts:    return NextResponse.json(referral);
+./src/app/api/referral/register/route.ts:    console.error('Referral Program registration error:', error);
+./src/app/api/referral/convert/route.ts:    const referral = await prisma.referral.findUnique({
+./src/app/api/referral/convert/route.ts:    if (!referral) {
+./src/app/api/referral/convert/route.ts:            referralId: referral.id,
+./src/app/api/referral/convert/route.ts:    // Update referral stats
+./src/app/api/referral/convert/route.ts:    await prisma.referral.update({
+./src/app/api/referral/convert/route.ts:      where: { id: referral.id },
+./src/app/api/referral/convert/route.ts:    await prisma.referralDailyStat.upsert({
+./src/app/api/referral/convert/route.ts:        referralId_date: {
+./src/app/api/referral/convert/route.ts:          referralId: referral.id,
+./src/app/api/referral/convert/route.ts:        referralId: referral.id,
+./src/app/api/referral/transactions/route.ts:// src/app/api/referral/transactions/route.ts
+./src/app/api/referral/transactions/route.ts:    const referral = await prisma.referral.findUnique({
+./src/app/api/referral/transactions/route.ts:    if (!referral) {
+./src/app/api/referral/transactions/route.ts:      return NextResponse.json({ message: 'Referral Program not found' }, { status: 404 });
+./src/app/api/referral/transactions/route.ts:    const transactions = await prisma.referralTransaction.findMany({
+./src/app/api/referral/transactions/route.ts:      where: { referralId: referral.id },
+./src/app/api/referral/performance/route.ts:// src/app/api/referral/performance/route.ts
+./src/app/api/referral/analytics/route.ts:    const referral = await prisma.referral.findUnique({
+./src/app/api/referral/analytics/route.ts:    if (!referral) {
+./src/app/api/referral/analytics/route.ts:      return NextResponse.json({ error: 'Referral Program account not found' }, { status: 404 });
+./src/app/api/referral/analytics/route.ts:    const dailyStats = await prisma.referralDailyStat.findMany({
+./src/app/api/referral/analytics/route.ts:        referralId: referral.id,
+./src/app/api/referral/analytics/route.ts:    const previousPeriodStats = await prisma.referralDailyStat.findMany({
+./src/app/api/referral/analytics/route.ts:            referralId: referral.id,
+./src/app/api/referral/analytics/route.ts:          'Content-Disposition': `attachment; filename="referral_analytics_${range}.csv"`,
+./src/app/api/referral/analytics/route.ts:    console.error('Failed to fetch referral analytics:', error);
+./src/app/api/referral/payout/route.ts:// src/app/api/referral/payout/route.ts
+./src/app/api/referral/payout/route.ts:  const { referralId, amount } = await req.json();
+./src/app/api/referral/payout/route.ts:  if (!referralId || !amount) {
+./src/app/api/referral/payout/route.ts:    return NextResponse.json({ message: 'Missing referralId or amount' }, { status: 400 });
+./src/app/api/referral/payout/route.ts:    const referral = await prisma.referral.findUnique({
+./src/app/api/referral/payout/route.ts:      where: { id: referralId },
+./src/app/api/referral/payout/route.ts:    if (!referral) {
+./src/app/api/referral/payout/route.ts:      return NextResponse.json({ message: 'Referral Program not found' }, { status: 404 });
+./src/app/api/referral/payout/route.ts:        email_message: 'You have received a payout for your referral commissions.',
+./src/app/api/referral/payout/route.ts:          receiver: referral.user.email,
+./src/app/api/referral/payout/route.ts:          sender_item_id: referral.id,
+./src/app/api/referral/payout/route.ts:        await tx.referral.update({
+./src/app/api/referral/payout/route.ts:          where: { id: referralId },
+./src/app/api/referral/payout/route.ts:        await tx.referralTransaction.create({
+./src/app/api/referral/payout/route.ts:            referralId,
+./src/app/api/referral/payout/route.ts:        await prisma.referralTransaction.create({
+./src/app/api/referral/payout/route.ts:              referralId,
+./src/app/api/admin/dashboard/route.ts:          where: { type: { in: ['COMMISSION', 'AFFILIATE_COMMISSION'] } },
+./src/app/api/admin/referrals/route.ts:// src/app/api/admin/referrals/route.ts
+./src/app/api/admin/referrals/route.ts:    const referrals = await prisma.referral.findMany({
+./src/app/api/admin/referrals/route.ts:    return NextResponse.json(referrals);
+./src/app/api/admin/referrals/route.ts:    return NextResponse.json({ message: 'An error occurred while fetching referrals' }, { status: 500 });
+./src/app/api/admin/reports/summary/route.ts:        where: { type: { in: ['COMMISSION', 'AFFILIATE_COMMISSION'] }, createdAt: { gte: gteDate } },
+./src/app/api/webhooks/nowpayments/route.ts:                // 7. Handle Referral Program Commission (10%)
+./src/app/api/webhooks/nowpayments/route.ts:                    await tx.referralCommission.create({
+./src/app/api/webhooks/nowpayments/route.ts:                            referralId: user.referredById,
+./src/app/api/webhooks/nowpayments/route.ts:                    // Update legacy referralEarning field
+./src/app/api/webhooks/nowpayments/route.ts:                            referralEarning: { increment: commission },
+./src/app/api/webhooks/nowpayments/route.ts:                    // Credit authoritative balance for referral
+./src/app/api/webhooks/nowpayments/route.ts:                        `Referral Program commission from user deposit: ${session.userId} (Payment: ${payment_id})`,
+./src/app/api/articles/[id]/route.ts:          return url.hostname === 'sheikhshops.com' ||
+./src/app/api/articles/[id]/route.ts:    }, 'All internal links must be from sheikhshops.com domain'),
+./src/app/api/articles/route.ts:          return url.hostname === 'sheikhshops.com' ||
+./src/app/api/articles/route.ts:    }, 'All internal links must be from sheikhshops.com domain'),
+./src/app/article/page.tsx:    title: 'Articles - Crypto Vault',
+./src/app/article/[slug]/page.tsx:        baseUrl: 'https://sheikhshops.com',
+./src/app/article/[slug]/page.tsx:        logoUrl: 'https://sheikhshops.com/logo.png',
+./src/app/article/[slug]/page.tsx:        organizationName: 'Crypto Vault'
+./src/app/article/[slug]/page.tsx:                                                url={`https://sheikhshops.com/article/${article.slug}`}
+./src/app/terms/page.tsx:      content: `Welcome to Crypto Vault ("we," "our," or "us"). These Terms and Conditions ("Terms") govern your use of our website, products, and services.
+./src/app/terms/page.tsx:If you have any questions about these Terms, please contact us at legal@sheikhshops.com or through our customer service channels.
+./src/app/terms/page.tsx:These Terms constitute a legally binding agreement between you and Crypto Vault. Please read them carefully before using our services.`
+./src/app/terms/page.tsx:All content on our website, including text, graphics, logos, images, and software, is the property of Crypto Vault or its licensors and is protected by copyright and other intellectual property laws.
+./src/app/terms/page.tsx:      content: `To the fullest extent permitted by law, Crypto Vault's liability is limited as described below.
+./src/app/terms/page.tsx:In no event shall Crypto Vault, its officers, directors, employees, or agents be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, or use, arising out of or relating to your use of our services.
+./src/app/terms/page.tsx:These Terms, together with our Privacy Policy, constitute the entire agreement between you and Crypto Vault regarding your use of our services.
+./src/app/terms/page.tsx:For any legal matters or disputes, please contact us at legal@sheikhshops.com or through our registered business address.`
+./src/app/terms/page.tsx:Crypto Vault Legal Team
+./src/app/terms/page.tsx:Email: legal@sheikhshops.com
+./src/app/terms/page.tsx:Email: support@sheikhshops.com
+./src/app/terms/page.tsx:Crypto Vault Legal Department
+./src/app/terms/page.tsx:For privacy-related questions, please contact our Privacy Officer at privacy@sheikhshops.com.
+./src/app/terms/page.tsx:              Crypto Vault © 2025 | All Rights Reserved
+./src/app/referral/page.tsx:// src/app/referral/page.tsx
+./src/app/referral/page.tsx:import ReferralLandingPageComponent from '@/components/referral/ReferralLandingPage';
+./src/app/referral/page.tsx:  title: 'Join Crypto Vault Referral Program | Earn up to 25% Commission',
+./src/app/referral/page.tsx:  description: 'Partner with Crypto Vault and earn commissions promoting premium saffron, dates, and honey worldwide.',
+./src/app/referral/page.tsx:  keywords: 'referral program, saffron referral, organic products referral, luxury food referral',
+./src/app/referral/page.tsx:const ReferralLandingPage = () => {
+./src/app/referral/page.tsx:  return <ReferralLandingPageComponent />;
+./src/app/referral/page.tsx:export default ReferralLandingPage;
+./src/app/amp/products/[slug]/route.ts:  <title>${product.name} - Premium ${product.category} | Crypto Vault</title>
+./src/app/amp/products/[slug]/route.ts:          alt="${product.name} - Premium ${product.category} from Crypto Vault"
+./src/app/amp/products/route.ts:  const products = await getProductsByCategory(ProductCategoryType.CryptoFood);
+./src/app/amp/products/route.ts:        alt="${product.name} - Premium ${product.category} from Crypto Vault"
+./src/app/amp/products/route.ts:  <title>Premium Products Collection | Crypto Vault</title>
+./src/app/amp/route.ts:  <title>Crypto Vault - Premium Natural Products</title>
+./src/app/amp/route.ts:    <h1>Welcome to Crypto Vault</h1>
+./src/app/(private)/dashboard/analytics/page.tsx:  title: 'Analytics Dashboard - Crypto Vault Admin',
+./src/app/(private)/dashboard/articles/_components/AIEnhancedArticleForm.tsx:                    placeholder="https://sheikhshops.com/products/..."
+./src/app/(private)/dashboard/articles/_components/EnhancedArticleForm.tsx:                  placeholder="https://sheikhshops.com/products/..."
+./src/app/(private)/referral/dashboard/page.tsx:// src/app/(private)/referral/dashboard/page.tsx
+./src/app/(private)/referral/dashboard/page.tsx:import ReferralDashboard from '@/components/referral/ReferralDashboard';
+./src/app/(private)/referral/dashboard/page.tsx:const ReferralDashboardPage = () => {
+./src/app/(private)/referral/dashboard/page.tsx:  return <ReferralDashboard />;
+./src/app/(private)/referral/dashboard/page.tsx:export default ReferralDashboardPage;
+./src/app/faq/page.tsx:	title: 'FAQ - Crypto Vault',
+./src/app/faq/page.tsx:		{ question: 'How can I contact support?', answer: 'Email us at sheikhshops.com@gmail.com.' },
+./src/app/layout.tsx:import { EnhancedAISearch, CryptoScene } from '@/components/DynamicClientComponents';
+./src/app/(admin-console)/admin/users/[id]/page.tsx:                            <CardTitle className="text-lg font-black uppercase tracking-tight italic">Referral Program Tree</CardTitle>
+./src/app/(admin-console)/admin/overview/page.tsx:    { label: 'Referral Program Yield', value: `$${Number(stats?.totalRewards).toLocaleString()}`, sub: 'Network Distribution', icon: Gift, color: 'text-blue-500' },
+./src/app/categories/page.tsx:    title: 'Product Categories - Crypto Vault',
+./src/app/privacy/page.tsx:Crypto Vault Privacy Team
+./src/app/privacy/page.tsx:Email: privacy@sheikhshops.com
+./src/app/privacy/page.tsx:Email: dpo@sheikhshops.com
+./src/app/privacy/page.tsx:          Crypto Vault © 2025 | All Rights Reserved
+./src/modules/products/components/ProductForm.tsx:    formData.append('categoryType', data.categoryType || ProductCategoryType.CryptoFood);
+./src/modules/products/components/ProductForm.tsx:              defaultValue={product?.categoryType || ProductCategoryType.CryptoFood}
+./src/modules/products/components/ProductForm.tsx:                  placeholder="https://sheikhshops.com/products/product-slug"
+./src/modules/products/components/ProductFormWithAction.tsx:                defaultValue={data?.categoryType || 'CryptoFood'}
+./src/modules/products/components/ProductFormWithAction.tsx:                  <SelectItem value="CryptoFood">Crypto Food</SelectItem>
+./src/modules/products/components/ProductFormWithAction.tsx:                  <SelectItem value="CryptoTech">Crypto Tech</SelectItem>
+./src/modules/products/components/ProductDetail.tsx:                          alt={`${product?.name} - Premium ${product?.category} from Crypto Vault`}
+./src/modules/products/actions/index.ts:  categoryType: z.enum(['CryptoFood', 'CryptoTech']).optional(),
+./src/modules/products/actions/index.ts:            issuer: 'sheikh-shop',
+./src/modules/products/actions/index.ts:            audience: 'sheikh-shop-users',
+./src/modules/products/actions/index.ts:      categoryType: formData.get('categoryType') as 'CryptoFood' | 'CryptoTech',
+./src/proxy.ts:            issuer: 'sheikh-shop',
+./src/proxy.ts:            audience: 'sheikh-shop-users',
+./src/proxy.ts:            issuer: 'sheikh-shop',
+./src/proxy.ts:            audience: 'sheikh-shop-refresh',
+./src/proxy.ts:  // Handle referral referral tracking
+./src/proxy.ts:// Referral Program referral tracking
+./src/proxy.ts:          const referral = await prisma.referral.findUnique({ where: { referralCode: refCode } });
+./src/proxy.ts:          if (referral) {
+./src/proxy.ts:                referralId: referral.id,
+./src/proxy.ts:            await prisma.referral.update({
+./src/proxy.ts:              where: { id: referral.id },
+./src/proxy.ts:            await prisma.referralDailyStat.upsert({
+./src/proxy.ts:                referralId_date: {
+./src/proxy.ts:                  referralId: referral.id,
+./src/proxy.ts:                referralId: referral.id,
+./src/lib/services/balance-service.ts:  | 'AFFILIATE_COMMISSION'
+./src/lib/seo/generateArticleSchema.ts:    baseUrl = 'https://sheikhshops.com',
+./src/lib/seo/generateArticleSchema.ts:    logoUrl = 'https://sheikhshops.com/logo.png',
+./src/lib/seo/generateArticleSchema.ts:    organizationName = 'Crypto Vault'
+./src/lib/seo/generateArticleSchema.ts:  baseUrl: string = 'https://sheikhshops.com'
+./src/lib/seo/generateArticleSchema.ts:    baseUrl = 'https://sheikhshops.com',
+./src/lib/seo/generateArticleSchema.ts:    organizationName = 'Crypto Vault'
+./src/lib/seo/hreflang.ts:    return 'https://sheikhshops.com';
+./src/lib/seo/product-seo.ts:        'sheikh shop',
+./src/lib/seo/product-seo.ts:          name: 'Crypto Vault',
+./src/lib/seo/product-seo.ts:            name: 'Crypto Vault',
+./src/lib/seo/schema.ts:    return 'https://sheikhshops.com';
+./src/lib/seo/schema.ts:  name: 'Crypto Vault',
+./src/lib/seo/schema.ts:    email: 'support@sheikhshops.com',
+./src/lib/seo/schema.ts:    'https://www.instagram.com/sheikhshops',
+./src/lib/seo/schema.ts:    'https://www.facebook.com/sheikhshops',
+./src/lib/seo/schema.ts:    'https://twitter.com/sheikhshops',
+./src/lib/seo/schema.ts:  name: 'Crypto Vault',
+./src/lib/seo/schema.ts:    name: 'Crypto Vault',
+./src/lib/seo/schema.ts:      name: 'Crypto Vault',
+./src/lib/seo/schema.ts:    description: product.description || `Premium ${product.category.toLowerCase()} from Crypto Vault`,
+./src/lib/seo/schema.ts:      name: 'Crypto Vault',
+./src/lib/seo/schema.ts:        : 'Crypto Vault Team',
+./src/lib/seo/schema.ts:      name: 'Crypto Vault',
+./src/lib/seo/schema.ts:  name: 'Crypto Vault',
+./src/lib/seo/schema.ts:  email: 'support@sheikhshops.com',
+./src/lib/seo/sitemapUtils.ts:		return 'https://sheikhshops.com';
+./src/lib/seo/internalLinking.ts:    return urlObj.hostname === 'sheikhshops.com' ||
+./src/lib/seo/core.ts:const BRAND_NAME = 'Crypto Vault';
+./src/lib/seo/core.ts:  const baseKeywords = ['sheikh shop', 'premium dates', 'saffron', 'honey'];
+./src/lib/seo/core.ts:      creator: '@sheikhshops',
+./src/lib/currencyConfig.ts: * Central currency configuration for Crypto Vault
+./src/lib/design-tokens.ts:// Design System Tokens for Crypto Vault
+./src/lib/i18n.ts:    homeTitle: 'Crypto Vault - Premium Quality Products',
+./src/lib/i18n.ts:    homeDescription: 'Discover premium quality products at Crypto Vault. Fast shipping, secure payments, and excellent customer service.',
+./src/lib/i18n.ts:    productsTitle: 'Products - Crypto Vault',
+./src/lib/i18n.ts:    categoriesTitle: 'Categories - Crypto Vault',
+./src/lib/i18n.ts:    aboutTitle: 'About Us - Crypto Vault',
+./src/lib/i18n.ts:    aboutDescription: 'Learn about Crypto Vault\'s commitment to quality, customer service, and premium products.',
+./src/lib/i18n.ts:    contactTitle: 'Contact Us - Crypto Vault',
+./src/lib/i18n.ts:    contactDescription: 'Get in touch with Crypto Vault. We\'re here to help with any questions or concerns.',
+./src/lib/social/social-manager.ts:        return `https://twitter.com/intent/tweet?url=${encodeURIComponent(productUrl)}&text=Check out this amazing product from Crypto Vault!`;
+./src/lib/social/social-manager.ts:        return `https://t.me/share/url?url=${encodeURIComponent(productUrl)}&text=Check out this amazing product from Crypto Vault!`;
+./src/lib/email/sendEmail.ts:const EMAIL_FROM = process.env.EMAIL_FROM || 'noreply@sheikhshop.com';
+./src/lib/email/sendEmail.ts:  const subject = 'Verify Your Email - Crypto Vault';
+./src/lib/email/sendEmail.ts:          <div class="logo">🛒 Crypto Vault</div>
+./src/lib/email/sendEmail.ts:        <p>Thank you for creating an account with Crypto Vault! To complete your registration and start shopping, please verify your email address.</p>
+./src/lib/email/sendEmail.ts:            <li>Return to Crypto Vault and enter the code</li>
+./src/lib/email/sendEmail.ts:        <p>If you didn't create an account with Crypto Vault, you can safely ignore this email.</p>
+./src/lib/email/sendEmail.ts:          <p>This email was sent by Crypto Vault</p>
+./src/lib/email/sendEmail.ts:    Verify Your Email - Crypto Vault
+./src/lib/email/sendEmail.ts:    Thank you for creating an account with Crypto Vault! To complete your registration and start shopping, please verify your email address.
+./src/lib/email/sendEmail.ts:    2. Return to Crypto Vault and enter the code
+./src/lib/email/sendEmail.ts:    If you didn't create an account with Crypto Vault, you can safely ignore this email.
+./src/lib/email/sendEmail.ts:    This email was sent by Crypto Vault
+./src/lib/email/sendEmail.ts:  const subject = 'Reset Your Password - Crypto Vault';
+./src/lib/email/sendEmail.ts:        <p>We received a request to reset your password for your Crypto Vault account. Click the button below to set a new password:</p>
+./src/lib/email/sendEmail.ts:        <p>Best regards,<br>The Crypto Vault Team</p>
+./src/lib/email/sendEmail.ts:        <p>&copy; ${new Date().getFullYear()} Crypto Vault. All rights reserved.</p>
+./src/lib/email/sendEmail.ts:    Reset Your Password - Crypto Vault
+./src/lib/email/sendEmail.ts:    We received a request to reset your password for your Crypto Vault account. Please use the following link to set a new password:
+./src/lib/email/sendEmail.ts:    The Crypto Vault Team
+./src/lib/i18n/translations.ts:      copyright: '© 2024 Crypto Vault',
+./src/lib/i18n/translations.ts:      homeTitle: 'Crypto Vault - Premium Luxury Products',
+./src/lib/i18n/translations.ts:      homeDescription: 'Discover our curated collection of premium luxury products. Experience exceptional quality and craftsmanship with Crypto Vault.',
+./src/lib/i18n/translations.ts:      productsTitle: 'Premium Products - Crypto Vault',
+./src/lib/i18n/translations.ts:      categoriesTitle: 'Product Categories - Crypto Vault',
+./src/lib/i18n/translations.ts:      articlesTitle: 'Articles & Blog - Crypto Vault',
+./src/lib/i18n/translations.ts:      aboutTitle: 'About Us - Crypto Vault',
+./src/lib/i18n/translations.ts:      aboutDescription: 'Learn about Crypto Vault\'s commitment to quality and authentic Middle Eastern products.',
+./src/lib/i18n/translations.ts:      contactTitle: 'Contact Us - Crypto Vault',
+./src/lib/i18n/translations.ts:      contactDescription: 'Get in touch with Crypto Vault for customer support, inquiries, and feedback.',
+./src/lib/actions/articles.ts:                    return url.hostname === 'sheikhshops.com' || url.hostname === 'localhost';
+./src/lib/actions/articles.ts:        }, 'All internal links must be from sheikhshops.com domain'),
+./src/lib/actions/articles.ts:            return url.hostname === 'sheikhshops.com' ||
+./src/lib/actions/auth/2fa.ts:        name: `CryptoVault (${userId})`,
+./src/lib/actions/auth/2fa.ts:        issuer: 'CryptoVault'
+./src/lib/ai/multilingual-chatbot.ts:      ['welcome', 'Welcome to Crypto Vault! I can help you find products, make recommendations, and answer questions.'],
+./src/lib/ai/content-assistant.ts:    const systemPrompt = `You are an expert SEO content writer and digital marketing specialist. Your task is to create comprehensive, SEO-optimized article content for Crypto Vault, a premium e-commerce platform specializing in luxury food products like honey, saffron, dates, and other Middle Eastern delicacies.
+./src/lib/ai/content-assistant.ts:- Internal links: Link to relevant Crypto Vault products and pages
+./src/lib/ai/content-assistant.ts:- Include product recommendations from Crypto Vault
+./src/lib/ai/content-assistant.ts:      metaTitle: `${request.topic} - Expert Guide | Crypto Vault`,
+./src/lib/ai/content-assistant.ts:      metaDescription: `Discover everything about ${request.topic}. Expert insights, health benefits, and premium product recommendations from Crypto Vault.`,
+./src/lib/vr/vr-manager.ts:      id: 'sheikh_shop_vr',
+./src/lib/vr/vr-manager.ts:      name: 'Crypto Vault VR Store',
+./src/lib/seo.ts:  name: 'Crypto Vault',
+./src/lib/seo.ts:    email: 'support@sheikhshop.com',
+./src/lib/seo.ts:    'https://www.facebook.com/sheikhshop',
+./src/lib/seo.ts:    'https://www.instagram.com/sheikhshop',
+./src/lib/seo.ts:    'https://www.twitter.com/sheikhshop',
+./src/lib/seo.ts:  name: 'Crypto Vault',
+./src/lib/seo.ts:    name: 'Crypto Vault',
+./src/lib/seo.ts:    description: product.description || `Premium ${product.category.toLowerCase()} from Crypto Vault`,
+./src/lib/seo.ts:      name: 'Crypto Vault',
+./src/lib/seo.ts:        name: 'Crypto Vault',
+./src/lib/seo.ts:    name: article.author?.username || article.author?.email || 'Crypto Vault Team',
+./src/lib/seo.ts:    name: 'Crypto Vault',
+./src/lib/seo.ts:      siteName: 'Crypto Vault',
+./src/lib/seo.ts:    `${product.name} - Premium ${product.category} | Crypto Vault`;
+./src/lib/seo.ts:    `Discover premium ${product.name} at Crypto Vault. Exceptional quality ${product.category.toLowerCase()} with authentic Arabian heritage.`;
+./src/lib/seo.ts:        'sheikh shop',
+./src/lib/seo.ts:    title: `${categoryNames[category as keyof typeof categoryNames]} Collection | Crypto Vault`,
+./src/lib/seo.ts:      'sheikh shop',
+./src/lib/seo.ts:    title: `${article.title} | Crypto Vault Blog`,
+./src/lib/seo.ts:      'sheikh shop',
+./src/lib/checkAccess.ts:                                issuer: 'sheikh-shop',
+./src/lib/checkAccess.ts:                                audience: 'sheikh-shop-users',
+./src/lib/auth/jwt.ts:  issuer: 'sheikh-shop',
+./src/lib/auth/jwt.ts:  audience: 'sheikh-shop-users',
+./src/lib/auth/jwt.ts:export async function verifyJwtToken(token: string, audience: string = 'sheikh-shop-users'): Promise<JWTPayload | null> {
+./src/lib/auth/jwt.ts:                issuer: 'sheikh-shop',
+./src/lib/auth/jwt.ts:  return signJwtToken(payload, expiresIn, 'sheikh-shop-users');
+./src/lib/auth/jwt.ts:  return signJwtToken(payload, expiresIn, 'sheikh-shop-refresh');
+./src/lib/auth/jwt.ts:  return verifyJwtToken(token, 'sheikh-shop-users');
+./src/lib/auth/jwt.ts:  return verifyJwtToken(token, 'sheikh-shop-refresh');
+./src/lib/auth/server-auth.ts:              issuer: 'sheikh-shop',
+./src/lib/auth/server-auth.ts:              audience: 'sheikh-shop-users',
+./src/lib/auth/server-auth.ts:              issuer: 'sheikh-shop',
+./src/lib/auth/server-auth.ts:              audience: 'sheikh-shop-refresh',
+./src/i18n.config.ts:// Internationalization configuration for Crypto-Vault
+./src/i18n.config.ts:    hreflang[code] = `${process.env.NEXT_PUBLIC_APP_URL || 'https://sheikhshops.com'}${localizedPath}`;
+./PHASE5_ADVANCED_FEATURES.md:Phase 5 successfully implemented advanced personalization, comprehensive analytics tracking, security enhancements, performance optimizations, internationalization, and A/B testing capabilities. This phase transformed the Crypto Vault into a modern, scalable e-commerce platform with enterprise-grade features.
+./PHASE5_ADVANCED_FEATURES.md:Phase 5 successfully delivered a comprehensive suite of advanced features that transformed Crypto Vault into a modern, scalable e-commerce platform. The implementation includes:
+./AI_CONTENT_ASSISTANT_DOCUMENTATION.md:The AI Content Assistant is a comprehensive module that integrates OpenAI's GPT-4 API into the Crypto Vault article creation system. It provides automated content generation with SEO optimization, helping authorized users (SUPERADMIN, ADMIN, EDITOR) create high-quality, SEO-optimized articles efficiently.
+./AI_CONTENT_ASSISTANT_DOCUMENTATION.md:The AI Content Assistant provides a powerful, user-friendly way to generate high-quality, SEO-optimized content for the Crypto Vault platform. With its comprehensive feature set, robust security measures, and excellent user experience, it significantly enhances the content creation workflow while maintaining the highest standards of quality and reliability.
+./ENV_TEMPLATE.md:# SHEIKH SHOP - COMPLETE ENVIRONMENT CONFIGURATION
+./ENV_TEMPLATE.md:# SHEIKH SHOP - COMPLETE ENVIRONMENT CONFIGURATION
+./ENV_TEMPLATE.md:DATABASE_URL="postgresql://postgres:password@localhost:5432/sheikh_shop"
+./ENV_TEMPLATE.md:EMAIL_FROM="noreply@sheikhshop.com"
+./docs/auth.md:The Crypto Vault application uses a JWT-based authentication system with multiple token types for enhanced security and flexibility. This document describes the authentication flow, token handling, cookie behavior, and session lifecycle.
+./docs/auth.md:- **Audience**: `sheikh-shop-users`
+./docs/auth.md:- **Audience**: `sheikh-shop-refresh`
+./docs/auth.md:- **Audience**: `sheikh-shop-users`
+./docs/auth.md:4. **Issuer/Audience Check**: Verify `iss: 'sheikh-shop'` and `aud: 'sheikh-shop-users'`
+./docs/SYSTEM_USER_GUIDE.md:- **Email**: System user email (e.g., `system@sheikhshop.com`)
+./docs/SYSTEM_USER_GUIDE.md:  "email": "new-system@sheikhshop.com",
+./docs/cart_system.md:The Crypto Vault cart system provides a complete shopping cart experience with real-time updates, quantity management, and seamless checkout integration. The system uses React Query for state management, optimistic updates for instant UI feedback, and JWT-based authentication for secure cart operations.
+./SEO_UX_PERFORMANCE_IMPROVEMENTS.md:# SEO, UX & Performance Improvements - Crypto Vault
+./SEO_UX_PERFORMANCE_IMPROVEMENTS.md:This document outlines the comprehensive improvements made to the Crypto Vault e-commerce platform to enhance SEO, user experience, performance, and internationalization while preserving the 3D palm tree section.
+./SEO_UX_PERFORMANCE_IMPROVEMENTS.md:The Crypto Vault platform has been significantly enhanced with:
+./scripts/backup-migrations.sh:# Crypto-Vault Migration Backup Script
+./scripts/backup-migrations.sh:  --file="$BACKUP_DIR/sheikh-shop-full-backup-$TIMESTAMP.sql"
+./scripts/backup-migrations.sh:  --file="$BACKUP_DIR/sheikh-shop-schema-backup-$TIMESTAMP.sql"
+./scripts/backup-migrations.sh:echo "📊 Full backup: sheikh-shop-full-backup-$TIMESTAMP.sql"
+./scripts/backup-migrations.sh:echo "📋 Schema backup: sheikh-shop-schema-backup-$TIMESTAMP.sql"
+./scripts/backup-migrations.sh:echo "   psql \"\$DATABASE_URL\" -f $BACKUP_DIR/sheikh-shop-full-backup-$TIMESTAMP.sql"
+./DEPLOYMENT_STRATEGY.md:This document outlines the strategy for deploying new versions of the Crypto Vault application to production, including canary releases, smoke testing, and rollback procedures.
+./SHEIKH_SHOP_ARTICLE_SYSTEM_ANALYSIS.md:# 🧠 Crypto-Vault Full-Stack Article System Deep Analysis
+./SHEIKH_SHOP_ARTICLE_SYSTEM_ANALYSIS.md:The Crypto-Vault article management system is built on a modern Next.js 15 architecture with comprehensive AI integration, SEO optimization, and enterprise-grade security.
+./SHEIKH_SHOP_ARTICLE_SYSTEM_ANALYSIS.md:The Crypto-Vault article system demonstrates a solid foundation with comprehensive SEO, AI integration, and security features. The proposed enhancements will transform it into an enterprise-grade content management platform capable of competing with industry leaders like Medium, WordPress, and Contentful.
+./PRODUCT_SEO_QUICK_FIXES.md:    title: 'Premium Products Collection | Crypto Vault',
+./PRODUCT_SEO_QUICK_FIXES.md:      'sheikh shop',
+./PRODUCT_SEO_QUICK_FIXES.md:      title: 'Premium Products Collection | Crypto Vault',
+./PRODUCT_SEO_QUICK_FIXES.md:      siteName: 'Crypto Vault',
+./PRODUCT_SEO_QUICK_FIXES.md:          alt: 'Premium Products Collection - Crypto Vault',
+./PRODUCT_SEO_QUICK_FIXES.md:      title: 'Premium Products Collection | Crypto Vault',
+./PRODUCT_SEO_QUICK_FIXES.md:alt={`${product?.name} - Premium ${product?.category} from Crypto Vault`}
+./PRODUCT_SEO_QUICK_FIXES.md:alt={`${product?.name || 'Product'} - Premium ${product?.category || 'product'} from Crypto Vault`}
+./PRODUCT_SEO_QUICK_FIXES.md:alt={`${product?.name || 'Product'} - Premium ${product?.category || 'product'} from Crypto Vault`}
+./next-sitemap.config.js:const siteUrl = 'https://sheikhshops.com';
+./next-sitemap.config.js:  '/referral/dashboard',
+./package.json:  "author": "Crypto Vault Team",
+./CURRENCY_SYSTEM_DOCUMENTATION.md:The Crypto Vault currency system has been updated to use **USD as the sole currency**. All product prices in the database are stored in USD, and all transactions are processed in USD. The multi-currency functionality, including support for EUR and AED, has been removed to simplify the system and ensure consistency.
+./tests/admin/AdminReferral ProgramsDashboard.test.tsx:import AdminReferral ProgramsDashboard from '@/components/admin/AdminReferral ProgramsDashboard';
+./tests/admin/AdminReferral ProgramsDashboard.test.tsx:describe('AdminReferral ProgramsDashboard', () => {
+./tests/admin/AdminReferral ProgramsDashboard.test.tsx:    render(<AdminReferral ProgramsDashboard />);
+./tests/admin/AdminReferral ProgramsDashboard.test.tsx:      expect(screen.getByText('Admin - Referral Programs')).toBeInTheDocument();
+./PRISMA_MIGRATIONS_AUDIT.md:## Crypto-Vault Project - Database Migration Analysis
+./PRISMA_MIGRATIONS_AUDIT.md:**Project Path**: `/home/parkas/Crypto-Vault`
+./PRISMA_MIGRATIONS_AUDIT.md:| `20250715064439` | new_sheikh                           | Update ProductCategory enum values                   | ✅ Applied | Low        |
+./PRISMA_MIGRATIONS_AUDIT.md:  --file="sheikh-shop-backup-$(date +%Y%m%d-%H%M%S).sql"
+./PRISMA_MIGRATIONS_AUDIT.md:  --file="sheikh-shop-schema-backup-$(date +%Y%m%d-%H%M%S).sql"

@@ -14,7 +14,7 @@ const getBaseUrl = () => {
 export const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'Sheikh Shop',
+  name: 'Crypto Vault',
   url: getBaseUrl(),
   logo: `${getBaseUrl()}/logo.png`,
   description: 'Premium luxury e-commerce platform specializing in authentic dates, saffron, honey, and Middle Eastern delicacies.',
@@ -49,12 +49,12 @@ export const organizationSchema = {
 export const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'Sheikh Shop',
+  name: 'Crypto Vault',
   url: getBaseUrl(),
   description: 'Premium luxury e-commerce platform for authentic Middle Eastern products',
   publisher: {
     '@type': 'Organization',
-    name: 'Sheikh Shop',
+    name: 'Crypto Vault',
     logo: `${getBaseUrl()}/logo.png`,
   },
   potentialAction: {
@@ -85,7 +85,7 @@ export function generateProductSchema(product: Product & { images?: any[]; slug?
     availability: product.status === 'ACTIVE' ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
     seller: {
       '@type': 'Organization',
-      name: 'Sheikh Shop',
+      name: 'Crypto Vault',
     },
     priceValidUntil: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
   }));
@@ -96,13 +96,13 @@ export function generateProductSchema(product: Product & { images?: any[]; slug?
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
-    description: product.description || `Premium ${product.category.toLowerCase()} from Sheikh Shop`,
+    description: product.description || `Premium ${product.category.toLowerCase()} from Crypto Vault`,
     image: product.images?.map(img => `${baseUrl}${img.image}`) || [`${baseUrl}/noImage.jpg`],
     url: productUrl,
     sku: product.id,
     brand: {
       '@type': 'Brand',
-      name: 'Sheikh Shop',
+      name: 'Crypto Vault',
     },
     category: product.category,
     offers: offers,
@@ -153,11 +153,11 @@ export function generateArticleSchema(article: Article & { author?: User }) {
       '@type': 'Person',
       name: article.author?.firstName && article.author?.lastName 
         ? `${article.author.firstName} ${article.author.lastName}`
-        : 'Sheikh Shop Team',
+        : 'Crypto Vault Team',
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Sheikh Shop',
+      name: 'Crypto Vault',
       logo: {
         '@type': 'ImageObject',
         url: `${baseUrl}/logo.png`,
@@ -206,7 +206,7 @@ export function generateFAQSchema(faqs: Array<{ question: string; answer: string
 export const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
-  name: 'Sheikh Shop',
+  name: 'Crypto Vault',
   description: 'Premium luxury e-commerce platform specializing in authentic Middle Eastern products',
   url: getBaseUrl(),
   telephone: '+971-XX-XXX-XXXX',

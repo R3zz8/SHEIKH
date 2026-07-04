@@ -248,7 +248,7 @@ export class SocialManager {
       case 'facebook':
         return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(productUrl)}`;
       case 'twitter':
-        return `https://twitter.com/intent/tweet?url=${encodeURIComponent(productUrl)}&text=Check out this amazing product from Sheikh Shop!`;
+        return `https://twitter.com/intent/tweet?url=${encodeURIComponent(productUrl)}&text=Check out this amazing product from Crypto Vault!`;
       case 'instagram':
         return `https://www.instagram.com/`;
       case 'linkedin':
@@ -256,7 +256,7 @@ export class SocialManager {
       case 'whatsapp':
         return `https://wa.me/?text=${encodeURIComponent(`Check out this product: ${productUrl}`)}`;
       case 'telegram':
-        return `https://t.me/share/url?url=${encodeURIComponent(productUrl)}&text=Check out this amazing product from Sheikh Shop!`;
+        return `https://t.me/share/url?url=${encodeURIComponent(productUrl)}&text=Check out this amazing product from Crypto Vault!`;
       default:
         return productUrl;
     }

@@ -22,7 +22,7 @@ export function generateArticleSchema(
   const {
     baseUrl = 'https://sheikhshops.com',
     logoUrl = 'https://sheikhshops.com/logo.png',
-    organizationName = 'Sheikh Shop'
+    organizationName = 'Crypto Vault'
   } = options;
 
   // Format author name
@@ -155,7 +155,7 @@ export function generateWebPageSchema(
 ): Record<string, any> {
   const {
     baseUrl = 'https://sheikhshops.com',
-    organizationName = 'Sheikh Shop'
+    organizationName = 'Crypto Vault'
   } = options;
 
   const articleUrl = `${baseUrl}/article/${article.slug}`;

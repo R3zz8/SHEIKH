@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
     const refreshToken = req.cookies.get('refresh-token')?.value;
 
     // Helper to verify using jose directly (matches middleware expectations)
-    async function verifyJose(token: string, audience: 'sheikh-shop-users' | 'sheikh-shop-refresh') {
+    async function verifyJose(token: string, audience: 'crypto-vault-users' | 'crypto-vault-refresh') {
       const secretsEnv = process.env.JWT_SECRETS || process.env.JWT_SECRET || '';
       const secrets = secretsEnv.split(',').map(s => s.trim()).filter(Boolean);
 
@@ -29,7 +29,7 @@ export async function GET(req: NextRequest) {
             new TextEncoder().encode(secret),
             {
               algorithms: ['HS256'],
-              issuer: 'sheikh-shop',
+              issuer: 'crypto-vault',
               audience,
             },
           );
@@ -44,12 +44,12 @@ export async function GET(req: NextRequest) {
     // 1) Prefer access-token → fastest path
     let payload: { id: string; email: string; role: string; sessionId?: string } | null = null;
     if (accessToken && validateToken(accessToken)) {
-      payload = await verifyJose(accessToken, 'sheikh-shop-users');
+      payload = await verifyJose(accessToken, 'crypto-vault-users');
     }
 
     // 2) Fallback to refresh-token (validate only)
     if (!payload && refreshToken && validateToken(refreshToken)) {
-      payload = await verifyJose(refreshToken, 'sheikh-shop-refresh');
+      payload = await verifyJose(refreshToken, 'crypto-vault-refresh');
     }
 
     // 3) Legacy: session-token via shared verifier (kept for compatibility)

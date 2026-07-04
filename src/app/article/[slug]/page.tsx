@@ -144,7 +144,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         breadcrumbs,
         baseUrl: 'https://sheikhshops.com',
         logoUrl: 'https://sheikhshops.com/logo.png',
-        organizationName: 'Sheikh Shop'
+        organizationName: 'Crypto Vault'
     });
 
     const processedContent = manageHeadings(article.content);
