@@ -178,8 +178,8 @@ export async function proxy(request: NextRequest) {
           new TextEncoder().encode(secret),
           {
             algorithms: ['HS256'],
-            issuer: 'sheikh-shop',
-            audience: 'sheikh-shop-users',
+            issuer: 'crypto-vault',
+            audience: 'crypto-vault-users',
           },
         );
         const cached = payload.sessionId ? await getCachedSession(String(payload.sessionId)) : null;
@@ -201,8 +201,8 @@ export async function proxy(request: NextRequest) {
           new TextEncoder().encode(secret),
           {
             algorithms: ['HS256'],
-            issuer: 'sheikh-shop',
-            audience: 'sheikh-shop-refresh',
+            issuer: 'crypto-vault',
+            audience: 'crypto-vault-refresh',
           },
         );
         const cached = payload.sessionId ? await getCachedSession(String(payload.sessionId)) : null;
@@ -266,13 +266,13 @@ export async function proxy(request: NextRequest) {
   response.headers.set('x-session-id', user.sessionId);
   setCurrencyCookieIfNeeded(request, response);
 
-  // Handle affiliate referral tracking
+  // Handle referral referral tracking
   await handleReferralTracking(request, response);
   
   return addSecurityHeaders(response);
 }
 
-// Affiliate referral tracking
+// ReferralProgram referral tracking
 async function handleReferralTracking(request: NextRequest, response: NextResponse) {
   const refCode = request.nextUrl.searchParams.get('ref');
 
@@ -295,20 +295,20 @@ async function handleReferralTracking(request: NextRequest, response: NextRespon
       (async () => {
         try {
           const { prisma } = await import('@/lib/prisma');
-          const affiliate = await prisma.affiliate.findUnique({ where: { referralCode: refCode } });
+          const referral = await prisma.referralProgram.findUnique({ where: { referralCode: refCode } });
 
-          if (affiliate) {
+          if (referral) {
             await prisma.referral.create({
               data: {
-                affiliateId: affiliate.id,
+                referralId: referral.id,
                 ipAddress: ip,
                 userAgent: userAgent,
               },
             });
 
             // Increment total clicks
-            await prisma.affiliate.update({
-              where: { id: affiliate.id },
+            await prisma.referralProgram.update({
+              where: { id: referral.id },
               data: { totalClicks: { increment: 1 } },
             });
 
@@ -316,10 +316,10 @@ async function handleReferralTracking(request: NextRequest, response: NextRespon
             const today = new Date();
             today.setUTCHours(0, 0, 0, 0);
 
-            await prisma.affiliateDailyStat.upsert({
+            await prisma.referralDailyStat.upsert({
               where: {
-                affiliateId_date: {
-                  affiliateId: affiliate.id,
+                referralId_date: {
+                  referralId: referral.id,
                   date: today,
                 },
               },
@@ -327,7 +327,7 @@ async function handleReferralTracking(request: NextRequest, response: NextRespon
                 clicks: { increment: 1 },
               },
               create: {
-                affiliateId: affiliate.id,
+                referralId: referral.id,
                 date: today,
                 clicks: 1,
                 sales: 0, // Sales are tracked separately

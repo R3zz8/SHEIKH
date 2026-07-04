@@ -1,5 +1,5 @@
 export const metadata = {
-	title: 'FAQ - Sheikh Shop',
+	title: 'FAQ - Crypto Vault',
 	description: 'Frequently asked questions about shipping, payment, and returns.'
 };
 

@@ -107,7 +107,7 @@ export async function generateContentWithAI(request: ContentAssistantRequest): P
   }
 
   try {
-    const systemPrompt = `You are an expert SEO content writer and digital marketing specialist. Your task is to create comprehensive, SEO-optimized article content for Sheikh Shop, a premium e-commerce platform specializing in luxury food products like honey, saffron, dates, and other Middle Eastern delicacies.
+    const systemPrompt = `You are an expert SEO content writer and digital marketing specialist. Your task is to create comprehensive, SEO-optimized article content for Crypto Vault, a premium e-commerce platform specializing in luxury food products like honey, saffron, dates, and other Middle Eastern delicacies.
 
 CRITICAL REQUIREMENTS:
 1. Generate content in ${request.language === 'en' ? 'English' : 'Arabic'}
@@ -148,13 +148,13 @@ SEO GUIDELINES:
 - Meta title: 50-60 characters, include primary keyword
 - Meta description: 150-155 characters, compelling call-to-action
 - Keywords: Mix of primary, secondary, and long-tail keywords
-- Internal links: Link to relevant Sheikh Shop products and pages
+- Internal links: Link to relevant Crypto Vault products and pages
 - External links: Only use trusted domains (Wikipedia, WHO, FAO, PubMed, etc.)
 - Outline: Create 3-10 comprehensive sections with 2-5 subpoints each
 
 CONTENT FOCUS:
 - Emphasize health benefits, nutritional value, and quality
-- Include product recommendations from Sheikh Shop
+- Include product recommendations from Crypto Vault
 - Provide educational content about Middle Eastern foods
 - Use data-driven insights and scientific references
 - Maintain premium brand positioning
@@ -218,8 +218,8 @@ Please generate the complete JSON response following the exact structure specifi
     // Return a fallback response structure
     const fallbackResponse: ContentAssistantResponse = {
       title: `Complete Guide to ${request.topic}`,
-      metaTitle: `${request.topic} - Expert Guide | Sheikh Shop`,
-      metaDescription: `Discover everything about ${request.topic}. Expert insights, health benefits, and premium product recommendations from Sheikh Shop.`,
+      metaTitle: `${request.topic} - Expert Guide | Crypto Vault`,
+      metaDescription: `Discover everything about ${request.topic}. Expert insights, health benefits, and premium product recommendations from Crypto Vault.`,
       outline: [
         {
           heading: 'Introduction',

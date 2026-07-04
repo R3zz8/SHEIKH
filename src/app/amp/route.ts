@@ -12,7 +12,7 @@ export async function GET() {
   <script async custom-element="amp-img" src="https://cdn.ampproject.org/v0/amp-img-0.1.js"></script>
   <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
   <link rel="canonical" href="${baseUrl}/">
-  <title>Sheikh Shop - Premium Natural Products</title>
+  <title>Crypto Vault - Premium Natural Products</title>
   <style amp-custom>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -35,7 +35,7 @@ export async function GET() {
 </head>
 <body>
   <div class="container">
-    <h1>Welcome to Sheikh Shop</h1>
+    <h1>Welcome to Crypto Vault</h1>
     <p style="text-align: center; font-size: 1.1rem; margin-bottom: 40px;">
       Experience luxury redefined with our curated collection of premium products,
       inspired by the elegance of Arabian heritage.

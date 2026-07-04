@@ -26,7 +26,7 @@ export const GET = withPermission('system:health')(async () => {
           _sum: { amount: true }
       }),
       prisma.balanceLedger.aggregate({
-          where: { type: { in: ['COMMISSION', 'AFFILIATE_COMMISSION'] } },
+          where: { type: { in: ['COMMISSION', 'REFERRAL_COMMISSION'] } },
           _sum: { amount: true }
       }),
       prisma.user.count(),

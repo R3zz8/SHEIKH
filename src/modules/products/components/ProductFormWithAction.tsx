@@ -187,14 +187,14 @@ const ProductForm = (props: { product: Product | null }) => {
               <Label htmlFor="categoryType">Store Category *</Label>
               <Select
                 name="categoryType"
-                defaultValue={data?.categoryType || 'SheikhFood'}
+                defaultValue={data?.categoryType || 'CryptoFood'}
               >
                 <SelectTrigger>
                   <SelectValue placeholder="Select a store category" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="SheikhFood">Sheikh Food</SelectItem>
-                  <SelectItem value="SheikhTech">Sheikh Tech</SelectItem>
+                  <SelectItem value="CryptoFood">Crypto Food</SelectItem>
+                  <SelectItem value="CryptoTech">Crypto Tech</SelectItem>
                 </SelectContent>
               </Select>
               {error?.categoryType && (

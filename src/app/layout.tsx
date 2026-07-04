@@ -12,7 +12,7 @@ import { CurrencyProvider } from '@/providers/CurrencyProvider';
 import { OrganizationJsonLd, WebsiteJsonLd } from '@/components/seo/JsonLd';
 import { generatePageSEO } from '@/lib/seo/core';
 import AccessibilityEnhancements from '@/components/accessibility/AccessibilityEnhancements';
-import { EnhancedAISearch, SheikhScene } from '@/components/DynamicClientComponents';
+import { EnhancedAISearch, CryptoScene } from '@/components/DynamicClientComponents';
 import PWAInstall from '@/components/PWAInstall';
 import AMPHead from '@/components/seo/AMPHead';
 import ConditionalLayout from '@/components/layout/ConditionalLayout';

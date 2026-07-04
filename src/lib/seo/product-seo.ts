@@ -187,7 +187,7 @@ export function getProductSEO(
           name: product.brand,
         } : {
           '@type': 'Brand',
-          name: 'Sheikh Shop',
+          name: 'Crypto Vault',
         },
         category: product.category,
         sku: product.sku || product.id,
@@ -201,7 +201,7 @@ export function getProductSEO(
             : 'https://schema.org/OutOfStock',
           seller: {
             '@type': 'Organization',
-            name: 'Sheikh Shop',
+            name: 'Crypto Vault',
           },
           url: canonicalUrl,
         },

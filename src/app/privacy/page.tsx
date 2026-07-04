@@ -302,7 +302,7 @@ We encourage you to review this Privacy Policy periodically to stay informed abo
       content: `If you have any questions about this Privacy Policy or our data practices, please contact us:
 
 **Privacy Officer:**
-Sheikh Shop Privacy Team
+Crypto Vault Privacy Team
 Email: privacy@sheikhshops.com
 Phone: +1 (555) 123-4567
 Address: 123 Luxury Lane, Premium District, CA 90210
@@ -443,7 +443,7 @@ We are committed to addressing your privacy concerns promptly and professionally
         >
           <div className="container mx-auto px-4 text-center">
             <p className="text-black font-semibold text-lg">
-          Sheikh Shop © 2025 | All Rights Reserved
+          Crypto Vault © 2025 | All Rights Reserved
             </p>
             <p className="text-black/80 text-sm mt-2">
               Protecting your privacy is our commitment

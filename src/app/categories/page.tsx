@@ -1,7 +1,7 @@
 import CategoriesWrapper from './CategoriesWrapper';
 
 export const metadata = {
-    title: 'Product Categories - Sheikh Shop',
+    title: 'Product Categories - Crypto Vault',
     description: 'Explore our premium collection of authentic products organized by categories.',
 };
 

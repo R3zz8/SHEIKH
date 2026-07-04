@@ -26,7 +26,7 @@ export async function GET(
   <script async custom-element="amp-img" src="https://cdn.ampproject.org/v0/amp-img-0.1.js"></script>
   <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
   <link rel="canonical" href="${baseUrl}/products/${product.slug || product.id}">
-  <title>${product.name} - Premium ${product.category} | Sheikh Shop</title>
+  <title>${product.name} - Premium ${product.category} | Crypto Vault</title>
   <style amp-custom>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -99,7 +99,7 @@ export async function GET(
       <div class="product-image">
         <amp-img
           src="${product.images?.[0]?.image || `${baseUrl}/og-image.jpg`}"
-          alt="${product.name} - Premium ${product.category} from Sheikh Shop"
+          alt="${product.name} - Premium ${product.category} from Crypto Vault"
           width="500"
           height="500"
           layout="responsive"

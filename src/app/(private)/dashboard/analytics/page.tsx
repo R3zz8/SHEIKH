@@ -7,7 +7,7 @@ import AnalyticsDashboard from './_components/AnalyticsDashboard';
 import AnalyticsLoadingSkeleton from './_components/AnalyticsLoadingSkeleton';
 
 export const metadata: Metadata = {
-  title: 'Analytics Dashboard - Sheikh Shop Admin',
+  title: 'Analytics Dashboard - Crypto Vault Admin',
   description: 'Real-time analytics and performance metrics for articles and content.',
 };
 

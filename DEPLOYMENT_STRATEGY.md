@@ -1,6 +1,6 @@
 # Deployment and Rollback Strategy
 
-This document outlines the strategy for deploying new versions of the Sheikh Shop application to production, including canary releases, smoke testing, and rollback procedures.
+This document outlines the strategy for deploying new versions of the Crypto Vault application to production, including canary releases, smoke testing, and rollback procedures.
 
 ## 1. CI/CD Pipeline Overview
 

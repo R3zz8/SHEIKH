@@ -8,7 +8,7 @@
 import type { Metadata } from 'next';
 import { getBaseUrl } from './hreflang';
 
-const BRAND_NAME = 'Sheikh Shop';
+const BRAND_NAME = 'Crypto Vault';
 const TITLE_SEPARATOR = '|';
 const MAX_TITLE_LENGTH = 60;
 const MAX_DESCRIPTION_LENGTH = 160;

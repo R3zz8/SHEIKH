@@ -1,4 +1,4 @@
-// Internationalization configuration for Sheikh-Shop
+// Internationalization configuration for Crypto-Vault
 export const supportedLanguages = [
   { code: 'en', name: 'English', nativeName: 'English', dir: 'ltr', locale: 'en_US' },
   { code: 'ar', name: 'Arabic', nativeName: 'العربية', dir: 'rtl', locale: 'ar_SA' },

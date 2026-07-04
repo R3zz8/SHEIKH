@@ -21,7 +21,7 @@ export class MultilingualShoppingAssistant {
     const enTranslations = new Map([
       // Greetings
       ['greeting', 'Hello! I\'m your AI shopping assistant. How can I help you today?'],
-      ['welcome', 'Welcome to Sheikh Shop! I can help you find products, make recommendations, and answer questions.'],
+      ['welcome', 'Welcome to Crypto Vault! I can help you find products, make recommendations, and answer questions.'],
       
       // Search responses
       ['search_found', 'I found {count} products matching your search:'],

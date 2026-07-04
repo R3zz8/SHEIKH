@@ -1,4 +1,4 @@
-// Design System Tokens for Sheikh Shop
+// Design System Tokens for Crypto Vault
 export const designTokens = {
   colors: {
     // Primary Brand Colors

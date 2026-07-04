@@ -18,7 +18,7 @@ export const OptimizedCryptoCore = dynamic(() => import('@/components/3d/Optimiz
     loading: () => <div className="w-full h-full bg-gray-900 rounded-lg animate-pulse" />,
 });
 
-export const SheikhScene = dynamic(() => import('@/components/sheikhui/SheikhScene'), {
+export const CryptoScene = dynamic(() => import('@/components/cryptoui/CryptoScene'), {
     ssr: false,
     loading: () => <div className="w-full h-64 bg-gray-900 animate-pulse" />,
 } as any);

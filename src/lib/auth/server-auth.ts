@@ -47,8 +47,8 @@ export async function getServerUser(): Promise<AuthenticatedUser | null> {
             new TextEncoder().encode(secret),
             {
               algorithms: ['HS256'],
-              issuer: 'sheikh-shop',
-              audience: 'sheikh-shop-users',
+              issuer: 'crypto-vault',
+              audience: 'crypto-vault-users',
             }
           );
           payload = accessPayload;
@@ -69,8 +69,8 @@ export async function getServerUser(): Promise<AuthenticatedUser | null> {
             new TextEncoder().encode(secret),
             {
               algorithms: ['HS256'],
-              issuer: 'sheikh-shop',
-              audience: 'sheikh-shop-refresh',
+              issuer: 'crypto-vault',
+              audience: 'crypto-vault-refresh',
             }
           );
           payload = refreshPayload;

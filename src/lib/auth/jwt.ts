@@ -60,8 +60,8 @@ export interface JWTPayload {
 // Security: JWT options with proper configuration
 const JWT_OPTIONS: jwt.SignOptions = {
   algorithm: 'HS256',
-  issuer: 'sheikh-shop',
-  audience: 'sheikh-shop-users',
+  issuer: 'crypto-vault',
+  audience: 'crypto-vault-users',
   expiresIn: '7d',
 };
 
@@ -84,7 +84,7 @@ export function signJwtToken(
 }
 
 // Security: Enhanced JWT verification with secret rotation support
-export async function verifyJwtToken(token: string, audience: string = 'sheikh-shop-users'): Promise<JWTPayload | null> {
+export async function verifyJwtToken(token: string, audience: string = 'crypto-vault-users'): Promise<JWTPayload | null> {
     const secrets = getJwtSecrets();
 
     // Security: Check if token is blacklisted first
@@ -99,7 +99,7 @@ export async function verifyJwtToken(token: string, audience: string = 'sheikh-s
         try {
             const decoded = jwt.verify(token, secret, {
                 algorithms: ['HS256'],
-                issuer: 'sheikh-shop',
+                issuer: 'crypto-vault',
                 audience,
             }) as unknown as JWTPayload;
             return decoded; // Return decoded payload on first successful verification
@@ -236,19 +236,19 @@ if (typeof window === 'undefined' && process.env.NEXT_PHASE !== 'phase-productio
 
 // Add missing functions that are being imported
 export function signAccessToken(payload: Omit<JWTPayload, 'iat' | 'exp' | 'iss' | 'aud'>, expiresIn: StringValue | number = '15m'): string {
-  return signJwtToken(payload, expiresIn, 'sheikh-shop-users');
+  return signJwtToken(payload, expiresIn, 'crypto-vault-users');
 }
 
 export function signRefreshToken(payload: Omit<JWTPayload, 'iat' | 'exp' | 'iss' | 'aud'>, expiresIn: StringValue | number = '7d'): string {
-  return signJwtToken(payload, expiresIn, 'sheikh-shop-refresh');
+  return signJwtToken(payload, expiresIn, 'crypto-vault-refresh');
 }
 
 export function verifyAccessToken(token: string): Promise<JWTPayload | null> {
-  return verifyJwtToken(token, 'sheikh-shop-users');
+  return verifyJwtToken(token, 'crypto-vault-users');
 }
 
 export function verifyRefreshToken(token: string): Promise<JWTPayload | null> {
-  return verifyJwtToken(token, 'sheikh-shop-refresh');
+  return verifyJwtToken(token, 'crypto-vault-refresh');
 }
 
 export function generateSessionId(): string {

@@ -262,7 +262,7 @@ export default function ContactPage() {
         >
           <div className="container mx-auto px-4 text-center">
             <p className="text-black font-semibold text-lg">
-              Sheikh Shop © 2025 | All Rights Reserved
+              Crypto Vault © 2025 | All Rights Reserved
             </p>
             <p className="text-black/80 text-sm mt-2">
               Committed to connecting with our customers.

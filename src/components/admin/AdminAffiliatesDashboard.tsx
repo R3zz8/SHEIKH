@@ -1,9 +1,9 @@
-// src/components/admin/AdminAffiliatesDashboard.tsx
+// src/components/admin/AdminReferralProgramsDashboard.tsx
 'use client';
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
-interface Affiliate {
+interface ReferralProgram {
   id: string;
   balance: number;
   commissionEarned: number;
@@ -19,30 +19,30 @@ interface PayoutLog {
     amount: number;
     status: string;
     createdAt: string;
-    affiliate: Affiliate;
+    referral: ReferralProgram;
 }
 
 interface AdminDashboardData {
-  totalAffiliates: number;
+  totalReferralPrograms: number;
   totalUnpaidBalances: number;
-  topPerformers: Affiliate[];
+  topPerformers: ReferralProgram[];
   payoutLogs: PayoutLog[];
 }
 
-const AdminAffiliatesDashboard = () => {
-  const [affiliates, setAffiliates] = useState<Affiliate[]>([]);
+const AdminReferralProgramsDashboard = () => {
+  const [referrals, setReferralPrograms] = useState<ReferralProgram[]>([]);
   const [dashboardData, setDashboardData] = useState<AdminDashboardData | null>(null);
 
   useEffect(() => {
     const fetchAdminData = async () => {
       try {
-        const [affiliatesRes, dashboardRes] = await Promise.all([
-          fetch('/api/admin/affiliates'),
+        const [referralsRes, dashboardRes] = await Promise.all([
+          fetch('/api/admin/referrals'),
           fetch('/api/admin/dashboard'),
         ]);
-        const affiliatesData = await affiliatesRes.json();
+        const referralsData = await referralsRes.json();
         const dashboardData = await dashboardRes.json();
-        setAffiliates(affiliatesData);
+        setReferralPrograms(referralsData);
         setDashboardData(dashboardData);
       } catch (error) {
         console.error(error);
@@ -52,21 +52,21 @@ const AdminAffiliatesDashboard = () => {
     fetchAdminData();
   }, []);
 
-  const handlePayout = async (affiliateId: string, amount: number) => {
+  const handlePayout = async (referralId: string, amount: number) => {
     try {
-      await fetch('/api/affiliate/payout', {
+      await fetch('/api/referral/payout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ affiliateId, amount }),
+        body: JSON.stringify({ referralId, amount }),
       });
       // Refresh the data after payout
-      const [affiliatesRes, dashboardRes] = await Promise.all([
-        fetch('/api/admin/affiliates'),
+      const [referralsRes, dashboardRes] = await Promise.all([
+        fetch('/api/admin/referrals'),
         fetch('/api/admin/dashboard'),
       ]);
-      const affiliatesData = await affiliatesRes.json();
+      const referralsData = await referralsRes.json();
       const dashboardData = await dashboardRes.json();
-      setAffiliates(affiliatesData);
+      setReferralPrograms(referralsData);
       setDashboardData(dashboardData);
     } catch (error) {
       console.error(error);
@@ -81,12 +81,12 @@ const AdminAffiliatesDashboard = () => {
       transition={{ duration: 0.5 }}
     >
       <div className="max-w-7xl mx-auto">
-        <h1 className="text-4xl font-bold mb-8 text-white">Admin - Affiliates</h1>
+        <h1 className="text-4xl font-bold mb-8 text-white">Admin - ReferralPrograms</h1>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
           <div className="bg-gray-800 p-6 rounded-lg">
-            <h2 className="text-2xl font-bold mb-2 text-gray-300">Total Affiliates</h2>
-            <p className="text-4xl font-bold text-white">{dashboardData?.totalAffiliates}</p>
+            <h2 className="text-2xl font-bold mb-2 text-gray-300">Total ReferralPrograms</h2>
+            <p className="text-4xl font-bold text-white">{dashboardData?.totalReferralPrograms}</p>
           </div>
           <div className="bg-gray-800 p-6 rounded-lg">
             <h2 className="text-2xl font-bold mb-2 text-gray-300">Total Unpaid Balances</h2>
@@ -98,10 +98,10 @@ const AdminAffiliatesDashboard = () => {
             <div className="bg-gray-800 p-6 rounded-lg">
                 <h2 className="text-2xl font-bold mb-4 text-gray-300">Top Performers</h2>
                 <ul>
-                    {dashboardData?.topPerformers?.map((affiliate) => (
-                        <li key={affiliate.id} className="flex justify-between items-center py-2 border-b border-gray-700">
-                            <span>{affiliate.user.firstName} {affiliate.user.lastName}</span>
-                            <span>${affiliate.commissionEarned}</span>
+                    {dashboardData?.topPerformers?.map((referral) => (
+                        <li key={referral.id} className="flex justify-between items-center py-2 border-b border-gray-700">
+                            <span>{referral.user.firstName} {referral.user.lastName}</span>
+                            <span>${referral.commissionEarned}</span>
                         </li>
                     ))}
                 </ul>
@@ -111,7 +111,7 @@ const AdminAffiliatesDashboard = () => {
                 <ul>
                     {dashboardData?.payoutLogs?.map((log) => (
                         <li key={log.id} className="flex justify-between items-center py-2 border-b border-gray-700">
-                            <span>{log.affiliate.user.firstName} {log.affiliate.user.lastName}</span>
+                            <span>{log.referral.user.firstName} {log.referral.user.lastName}</span>
                             <span>${log.amount}</span>
                         </li>
                     ))}
@@ -120,7 +120,7 @@ const AdminAffiliatesDashboard = () => {
         </div>
 
         <div className="bg-gray-800 p-6 rounded-lg shadow-lg">
-          <h2 className="text-2xl font-bold mb-4 text-gray-300">All Affiliates</h2>
+          <h2 className="text-2xl font-bold mb-4 text-gray-300">All ReferralPrograms</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
@@ -132,16 +132,16 @@ const AdminAffiliatesDashboard = () => {
                 </tr>
               </thead>
               <tbody>
-                {Array.isArray(affiliates) && affiliates.map((affiliate) => (
-                  <tr key={affiliate.id}>
-                    <td className="py-2 px-4 border-b border-gray-700">{affiliate.user.firstName} {affiliate.user.lastName}</td>
-                    <td className="py-2 px-4 border-b border-gray-700">{affiliate.user.email}</td>
-                    <td className="py-2 px-4 border-b border-gray-700">${affiliate.balance}</td>
+                {Array.isArray(referrals) && referrals.map((referral) => (
+                  <tr key={referral.id}>
+                    <td className="py-2 px-4 border-b border-gray-700">{referral.user.firstName} {referral.user.lastName}</td>
+                    <td className="py-2 px-4 border-b border-gray-700">{referral.user.email}</td>
+                    <td className="py-2 px-4 border-b border-gray-700">${referral.balance}</td>
                     <td className="py-2 px-4 border-b border-gray-700">
                       <button
-                        onClick={() => handlePayout(affiliate.id, affiliate.balance)}
+                        onClick={() => handlePayout(referral.id, referral.balance)}
                         className="bg-green-500 text-white font-bold py-2 px-4 rounded-md hover:bg-green-600 transition-colors"
-                        disabled={affiliate.balance <= 0}
+                        disabled={referral.balance <= 0}
                       >
                         Pay
                       </button>
@@ -157,4 +157,4 @@ const AdminAffiliatesDashboard = () => {
   );
 };
 
-export default AdminAffiliatesDashboard;
+export default AdminReferralProgramsDashboard;

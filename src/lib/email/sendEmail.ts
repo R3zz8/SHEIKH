@@ -33,7 +33,7 @@ export function generateVerificationEmailTemplate(
   verificationCode: string,
   expiryMinutes: number = 15
 ): EmailTemplate {
-  const subject = 'Verify Your Email - Sheikh Shop';
+  const subject = 'Verify Your Email - Crypto Vault';
   
   const html = `
     <!DOCTYPE html>
@@ -117,13 +117,13 @@ export function generateVerificationEmailTemplate(
     <body>
       <div class="container">
         <div class="header">
-          <div class="logo">🛒 Sheikh Shop</div>
+          <div class="logo">🛒 Crypto Vault</div>
           <h1 class="title">Verify Your Email Address</h1>
         </div>
         
         <p class="greeting">Hello ${userFirstName || 'there'},</p>
         
-        <p>Thank you for creating an account with Sheikh Shop! To complete your registration and start shopping, please verify your email address.</p>
+        <p>Thank you for creating an account with Crypto Vault! To complete your registration and start shopping, please verify your email address.</p>
         
         <div class="verification-code">
           ${verificationCode}
@@ -133,7 +133,7 @@ export function generateVerificationEmailTemplate(
           <strong>How to verify your email:</strong>
           <ol>
             <li>Copy the 6-digit verification code above</li>
-            <li>Return to Sheikh Shop and enter the code</li>
+            <li>Return to Crypto Vault and enter the code</li>
             <li>Click "Verify Email" to complete the process</li>
           </ol>
         </div>
@@ -142,10 +142,10 @@ export function generateVerificationEmailTemplate(
           <strong>⚠️ Important:</strong> This verification code will expire in ${expiryMinutes} minutes for security reasons. If you don't verify your email within this time, you'll need to request a new code.
         </div>
         
-        <p>If you didn't create an account with Sheikh Shop, you can safely ignore this email.</p>
+        <p>If you didn't create an account with Crypto Vault, you can safely ignore this email.</p>
         
         <div class="footer">
-          <p>This email was sent by Sheikh Shop</p>
+          <p>This email was sent by Crypto Vault</p>
           <p>If you have any questions, please contact our support team</p>
         </div>
       </div>
@@ -154,24 +154,24 @@ export function generateVerificationEmailTemplate(
   `;
   
   const text = `
-    Verify Your Email - Sheikh Shop
+    Verify Your Email - Crypto Vault
     
     Hello ${userFirstName || 'there'},
     
-    Thank you for creating an account with Sheikh Shop! To complete your registration and start shopping, please verify your email address.
+    Thank you for creating an account with Crypto Vault! To complete your registration and start shopping, please verify your email address.
     
     Your verification code is: ${verificationCode}
     
     How to verify your email:
     1. Copy the 6-digit verification code above
-    2. Return to Sheikh Shop and enter the code
+    2. Return to Crypto Vault and enter the code
     3. Click "Verify Email" to complete the process
     
     Important: This verification code will expire in ${expiryMinutes} minutes for security reasons.
     
-    If you didn't create an account with Sheikh Shop, you can safely ignore this email.
+    If you didn't create an account with Crypto Vault, you can safely ignore this email.
     
-    This email was sent by Sheikh Shop
+    This email was sent by Crypto Vault
   `;
   
   return { subject, html, text };
@@ -239,7 +239,7 @@ export function generatePasswordResetEmailTemplate(
   resetUrl: string,
   expiryHours: number = 1
 ): EmailTemplate {
-  const subject = 'Reset Your Password - Sheikh Shop';
+  const subject = 'Reset Your Password - Crypto Vault';
 
   const html = `
     <!DOCTYPE html>
@@ -259,27 +259,27 @@ export function generatePasswordResetEmailTemplate(
       <div class="container">
         <h2>Reset Your Password</h2>
         <p>Hello ${userFirstName || 'there'},</p>
-        <p>We received a request to reset your password for your Sheikh Shop account. Click the button below to set a new password:</p>
+        <p>We received a request to reset your password for your Crypto Vault account. Click the button below to set a new password:</p>
         <div style="text-align: center;">
           <a href="${resetUrl}" class="button">Reset Password</a>
         </div>
         <p>If you didn't request a password reset, you can safely ignore this email. Your password will remain unchanged.</p>
         <p>This link will expire in ${expiryHours} hour.</p>
-        <p>Best regards,<br>The Sheikh Shop Team</p>
+        <p>Best regards,<br>The Crypto Vault Team</p>
       </div>
       <div class="footer">
-        <p>&copy; ${new Date().getFullYear()} Sheikh Shop. All rights reserved.</p>
+        <p>&copy; ${new Date().getFullYear()} Crypto Vault. All rights reserved.</p>
       </div>
     </body>
     </html>
   `;
 
   const text = `
-    Reset Your Password - Sheikh Shop
+    Reset Your Password - Crypto Vault
 
     Hello ${userFirstName || 'there'},
 
-    We received a request to reset your password for your Sheikh Shop account. Please use the following link to set a new password:
+    We received a request to reset your password for your Crypto Vault account. Please use the following link to set a new password:
 
     ${resetUrl}
 
@@ -288,7 +288,7 @@ export function generatePasswordResetEmailTemplate(
     This link will expire in ${expiryHours} hour.
 
     Best regards,
-    The Sheikh Shop Team
+    The Crypto Vault Team
   `;
 
   return { subject, html, text };

@@ -42,19 +42,19 @@ export async function POST(req: NextRequest) {
       const commissionId = `comm_${nanoid()}`;
 
       await prisma.$transaction(async (tx) => {
-        await tx.affiliateCommission.create({
+        await tx.referralCommission.create({
           data: {
-            affiliateId: user.referredById as string,
+            referralId: user.referredById as string,
             referredUserId: userId,
             amount: commission,
           },
         });
 
-        // Update legacy affiliateEarning field
+        // Update legacy referralEarnings field
         await tx.user.update({
           where: { id: user.referredById as string },
           data: {
-            affiliateEarning: {
+            referralEarnings: {
               increment: commission,
             },
           },
@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
           commission,
           'COMMISSION',
           commissionId,
-          `Affiliate commission from user ${userId}`,
+          `ReferralProgram commission from user ${userId}`,
           undefined,
           tx
         );

@@ -25,7 +25,7 @@ function serializeProducts(products: any[]) {
 export default async function TechProducts() {
   try {
     const [data, units] = await Promise.all([
-      getProductsByCategory(ProductCategoryType.SheikhTech),
+      getProductsByCategory(ProductCategoryType.CryptoTech),
       prisma.unit.findMany({
         where: {
           isActive: true,
@@ -49,7 +49,7 @@ export default async function TechProducts() {
         <ProductListView
           products={serializedProducts}
           units={units}
-          title="Sheikh Tech"
+          title="Crypto Tech"
           subtitle="Discover an exclusive collection of stylish gadgets, elegant decorative pieces, and visually striking tech accessories."
         />
       </div>

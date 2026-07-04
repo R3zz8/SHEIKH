@@ -197,7 +197,7 @@ export class VRManager {
     
     return {
       id: 'sheikh_shop_vr',
-      name: 'Sheikh Shop VR Store',
+      name: 'Crypto Vault VR Store',
       description: 'Immersive VR shopping experience for premium products',
       categories,
       products: vrProducts,

@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Sheikh Shop application uses a JWT-based authentication system with multiple token types for enhanced security and flexibility. This document describes the authentication flow, token handling, cookie behavior, and session lifecycle.
+The Crypto Vault application uses a JWT-based authentication system with multiple token types for enhanced security and flexibility. This document describes the authentication flow, token handling, cookie behavior, and session lifecycle.
 
 ## Table of Contents
 

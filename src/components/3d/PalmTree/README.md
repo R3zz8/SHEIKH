@@ -149,7 +149,7 @@ All animations can be customized by modifying:
 - Material properties and factors
 - Particle counts and effects
 
-## 🚀 Integration with Sheikh Shop
+## 🚀 Integration with Crypto Vault
 
 The component is designed to complement your existing design:
 - Matches the warm amber/gold color scheme
@@ -181,4 +181,4 @@ Add `debug` prop to enable Three.js debugger:
 
 ## 📄 License
 
-This component is part of the Sheikh Shop project and follows the same licensing terms. 
+This component is part of the Crypto Vault project and follows the same licensing terms.

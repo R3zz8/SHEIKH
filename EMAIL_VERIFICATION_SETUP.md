@@ -1,7 +1,7 @@
 # Email Verification System Setup Guide
 
 ## Overview
-This guide covers the implementation of a professional email verification system using Resend API for the Sheikh Shop Next.js application. The system includes secure code generation, rate limiting, audit logging, and automatic cleanup.
+This guide covers the implementation of a professional email verification system using Resend API for the Crypto Vault Next.js application. The system includes secure code generation, rate limiting, audit logging, and automatic cleanup.
 
 ## Features
 - ✅ Secure 6-digit numeric verification codes

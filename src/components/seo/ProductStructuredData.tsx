@@ -34,7 +34,7 @@ export default function ProductStructuredData({ product, selectedUnit }: Product
                 "itemCondition": "https://schema.org/NewCondition",
                 "seller": {
                     "@type": "Organization",
-                    "name": "Sheikh Shop"
+                    "name": "Crypto Vault"
                 }
             }];
         }
@@ -50,7 +50,7 @@ export default function ProductStructuredData({ product, selectedUnit }: Product
                 "itemCondition": "https://schema.org/NewCondition",
                 "seller": {
                     "@type": "Organization",
-                    "name": "Sheikh Shop"
+                    "name": "Crypto Vault"
                 },
                 "description": `${product.name} in ${unit.name} size`
             }));
@@ -64,7 +64,7 @@ export default function ProductStructuredData({ product, selectedUnit }: Product
         "image": product.images?.map(img => img.image) || [],
         "brand": {
             "@type": "Brand",
-            "name": "Sheikh Shop"
+            "name": "Crypto Vault"
         },
         "category": product.category,
         "sku": product.id,

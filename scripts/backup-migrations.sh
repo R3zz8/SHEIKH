@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Sheikh-Shop Migration Backup Script
+# Crypto-Vault Migration Backup Script
 # Creates comprehensive backups before any migration operations
 
 set -e
