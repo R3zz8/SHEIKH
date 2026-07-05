@@ -3,6 +3,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import { ArrowRight, Zap, Shield, Users } from 'lucide-react';
+import { useAuth } from '@/hooks/useAuth';
+import Link from 'next/link';
 
 const Referral3DScene = dynamic(() => import('./Referral3DScene'), {
   ssr: false,
@@ -10,6 +12,9 @@ const Referral3DScene = dynamic(() => import('./Referral3DScene'), {
 });
 
 export default function ReferralHero() {
+  const { user } = useAuth();
+  const target = user ? '/referral-program/dashboard' : '/referral-program';
+
   return (
     <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden py-20">
       <Referral3DScene />
@@ -28,6 +33,14 @@ export default function ReferralHero() {
           <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-12">
             Join our premium network. Earn up to <span className="text-white font-bold">10% commission</span> on every successful deposit from your referrals.
           </p>
+
+          <Link
+            href={target}
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#ff060a] text-white font-black uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-[0_20px_50px_rgba(255,6,10,0.3)]"
+          >
+            <span>Start Earning Now</span>
+            <ArrowRight className="w-5 h-5" />
+          </Link>
         </motion.div>
       </div>
     </section>

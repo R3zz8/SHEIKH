@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Gift, ArrowRight, Users, Trophy } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import { useAuth } from '@/hooks/useAuth';
 
 interface ReferralMobileCardProps {
   className?: string;
@@ -15,6 +16,9 @@ interface ReferralMobileCardProps {
  * ReferralMobileCard - Premium glassmorphism card for mobile viewports.
  */
 export default function ReferralMobileCard({ className, onClose }: ReferralMobileCardProps) {
+  const { user } = useAuth();
+  const target = user ? '/referral-program/dashboard' : '/referral-program';
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -58,7 +62,7 @@ export default function ReferralMobileCard({ className, onClose }: ReferralMobil
         </div>
 
         <Link
-          href="/referral-program"
+          href={target}
           onClick={onClose}
           className="relative group/btn w-full h-12 rounded-xl bg-white text-black flex items-center justify-center gap-2 font-black text-xs uppercase tracking-[0.2em] transition-all duration-300 active:scale-95 shadow-[0_10px_20px_rgba(255,255,255,0.1)]"
         >
