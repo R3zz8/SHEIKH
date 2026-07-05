@@ -5,9 +5,10 @@ import { motion, AnimatePresence, useScroll, useSpring, useTransform } from 'fra
 import { Canvas } from '@react-three/fiber';
 import { Bloom, EffectComposer } from '@react-three/postprocessing';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, Gift, Users, Trophy } from 'lucide-react';
+import { ArrowRight, Gift, Users, Trophy, Zap } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import BeaconScene from './BeaconScene';
+import { useAuth } from '@/hooks/useAuth';
 
 /**
  * ReferralBeacon - Premium floating CTA component.
@@ -16,6 +17,8 @@ export default function ReferralBeacon() {
   const [isHovered, setIsHovered] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isExploding, setIsExploding] = useState(false);
+  const [badgeIndex, setBadgeIndex] = useState(0);
+  const { user } = useAuth();
   const router = useRouter();
   const { scrollY } = useScroll();
 
@@ -23,10 +26,20 @@ export default function ReferralBeacon() {
   const yRange = useTransform(scrollY, [0, 1000], [0, 50]);
   const ySpring = useSpring(yRange, { stiffness: 100, damping: 30 });
 
+  const badges = ["NEW", "10% Monthly", "Earn Together", "Exclusive"];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setBadgeIndex((prev) => (prev + 1) % badges.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [badges.length]);
+
   const handleOpenReferral = () => {
     setIsExploding(true);
+    const target = user ? '/referral-program/dashboard' : '/referral-program';
     setTimeout(() => {
-      router.push('/referral-program');
+      router.push(target);
     }, 800);
   };
 
@@ -52,7 +65,7 @@ export default function ReferralBeacon() {
 
       <motion.div
         style={{ y: ySpring }}
-        className="fixed top-24 right-8 z-[60] hidden lg:block"
+        className="fixed top-12 md:top-24 right-4 md:right-8 z-[60] hidden sm:block"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => {
           setIsHovered(false);
@@ -78,19 +91,35 @@ export default function ReferralBeacon() {
                       <Gift className="w-5 h-5 text-[#ff060a]" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-black text-white uppercase tracking-wider">Referral Reward</h4>
-                      <p className="text-[10px] text-gray-400 font-bold uppercase tracking-tight">Earn up to 10% Monthly</p>
+                      <h4 className="text-sm font-black text-white uppercase tracking-wider leading-none mb-1">Grow Your Crypto Network</h4>
+                      <div className="h-4 overflow-hidden">
+                        <AnimatePresence mode="wait">
+                          <motion.p
+                            key={badgeIndex}
+                            initial={{ y: 10, opacity: 0 }}
+                            animate={{ y: 0, opacity: 1 }}
+                            exit={{ y: -10, opacity: 0 }}
+                            className="text-[10px] text-[#ff060a] font-black uppercase tracking-widest"
+                          >
+                            {badges[badgeIndex]}
+                          </motion.p>
+                        </AnimatePresence>
+                      </div>
                     </div>
                   </div>
 
                   <div className="space-y-2">
                     <div className="flex items-center gap-3 text-[10px] font-bold text-gray-300 uppercase tracking-tighter">
                       <Users className="w-3 h-3 text-[#ff060a]" />
-                      Invite Friends & Family
+                      Invite Friends
                     </div>
                     <div className="flex items-center gap-3 text-[10px] font-bold text-gray-300 uppercase tracking-tighter">
                       <Trophy className="w-3 h-3 text-[#ff060a]" />
-                      Unlock Exclusive Tiers
+                      Earn Monthly Rewards
+                    </div>
+                    <div className="flex items-center gap-3 text-[10px] font-bold text-gray-300 uppercase tracking-tighter">
+                      <Zap className="w-3 h-3 text-[#ff060a]" />
+                      Unlock Exclusive Bonuses
                     </div>
                   </div>
 
@@ -119,21 +148,21 @@ export default function ReferralBeacon() {
           {/* 3D BEACON CONTAINER */}
           <motion.div
             animate={{
-              scale: isHovered ? 1.1 : 1,
+              scale: isHovered ? 1.1 : 0.8,
               filter: isHovered ? 'drop-shadow(0 0 30px rgba(255,6,10,0.4))' : 'drop-shadow(0 0 10px rgba(0,0,0,0.5))',
             }}
-            className="w-24 h-24 cursor-pointer relative"
+            className="w-20 h-20 md:w-24 md:h-24 cursor-pointer relative transition-all duration-500"
             onClick={() => setIsExpanded(!isExpanded)}
           >
             <div className="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent rounded-full border border-white/10 pointer-events-none" />
 
             <Suspense fallback={<div className="w-full h-full rounded-full bg-gray-900 animate-pulse" />}>
               <Canvas className="w-full h-full pointer-events-none">
-                <BeaconScene isHovered={isHovered} />
+                <BeaconScene isHovered={isHovered} isExploding={isExploding} />
                 <EffectComposer multisampling={0}>
                   <Bloom
-                    intensity={1.5}
-                    luminanceThreshold={0.4}
+                    intensity={isHovered ? 2.5 : 1.5}
+                    luminanceThreshold={0.2}
                     luminanceSmoothing={0.9}
                     mipmapBlur
                   />
