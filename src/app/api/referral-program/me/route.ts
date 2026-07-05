@@ -1,4 +1,4 @@
-// src/app/api/referral/me/route.ts
+// src/app/api/referral-program/me/route.ts
 import { NextResponse } from 'next/server';
 import { prisma } from '@/utils/prisma';
 import { getServerSession } from 'next-auth';
@@ -17,7 +17,7 @@ export async function GET() {
     });
 
     if (!referral) {
-      return NextResponse.json({ message: 'ReferralProgram not found' }, { status: 404 });
+      return NextResponse.json({ message: 'Referral Program not found' }, { status: 404 });
     }
 
     // In a real application, you would also fetch performance and progress data.

@@ -1,4 +1,4 @@
-// src/app/api/referral/payout/route.ts
+// src/app/api/referral-program/payout/route.ts
 import { NextResponse } from 'next/server';
 import { prisma } from '@/utils/prisma';
 import { getServerSession } from 'next-auth';
@@ -34,7 +34,7 @@ export async function POST(req: Request) {
     });
 
     if (!referral) {
-      return NextResponse.json({ message: 'ReferralProgram not found' }, { status: 404 });
+      return NextResponse.json({ message: 'Referral Program not found' }, { status: 404 });
     }
 
     // 1. Create a payout with the PayPal client

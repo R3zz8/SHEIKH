@@ -1,4 +1,4 @@
-// src/components/admin/AdminReferralProgramsDashboard.tsx
+// src/components/admin/AdminReferralDashboard.tsx
 'use client';
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
@@ -29,7 +29,7 @@ interface AdminDashboardData {
   payoutLogs: PayoutLog[];
 }
 
-const AdminReferralProgramsDashboard = () => {
+const AdminReferralDashboard = () => {
   const [referrals, setReferralPrograms] = useState<ReferralProgram[]>([]);
   const [dashboardData, setDashboardData] = useState<AdminDashboardData | null>(null);
 
@@ -54,7 +54,7 @@ const AdminReferralProgramsDashboard = () => {
 
   const handlePayout = async (referralId: string, amount: number) => {
     try {
-      await fetch('/api/referral/payout', {
+      await fetch('/api/referral-program/payout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ referralId, amount }),
@@ -81,11 +81,11 @@ const AdminReferralProgramsDashboard = () => {
       transition={{ duration: 0.5 }}
     >
       <div className="max-w-7xl mx-auto">
-        <h1 className="text-4xl font-bold mb-8 text-white">Admin - ReferralPrograms</h1>
+        <h1 className="text-4xl font-bold mb-8 text-white">Admin - Referral Program</h1>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
           <div className="bg-gray-800 p-6 rounded-lg">
-            <h2 className="text-2xl font-bold mb-2 text-gray-300">Total ReferralPrograms</h2>
+            <h2 className="text-2xl font-bold mb-2 text-gray-300">Total Referral Programs</h2>
             <p className="text-4xl font-bold text-white">{dashboardData?.totalReferralPrograms}</p>
           </div>
           <div className="bg-gray-800 p-6 rounded-lg">
@@ -120,7 +120,7 @@ const AdminReferralProgramsDashboard = () => {
         </div>
 
         <div className="bg-gray-800 p-6 rounded-lg shadow-lg">
-          <h2 className="text-2xl font-bold mb-4 text-gray-300">All ReferralPrograms</h2>
+          <h2 className="text-2xl font-bold mb-4 text-gray-300">All Referral Programs</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
@@ -157,4 +157,4 @@ const AdminReferralProgramsDashboard = () => {
   );
 };
 
-export default AdminReferralProgramsDashboard;
+export default AdminReferralDashboard;

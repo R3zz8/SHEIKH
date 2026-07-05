@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import AdminAffiliatesDashboard from '@/components/admin/AdminAffiliatesDashboard';
+import AdminReferralDashboard from '@/components/admin/AdminReferralDashboard';
 
 // Mock framer-motion
 jest.mock('framer-motion', () => ({
@@ -10,7 +10,7 @@ jest.mock('framer-motion', () => ({
   },
 }));
 
-describe('AdminAffiliatesDashboard', () => {
+describe('AdminReferralDashboard', () => {
   it('renders the main heading', async () => {
     // Mock fetch to prevent network errors
     global.fetch = jest.fn(() =>
@@ -19,11 +19,11 @@ describe('AdminAffiliatesDashboard', () => {
       } as Response)
     );
 
-    render(<AdminAffiliatesDashboard />);
+    render(<AdminReferralDashboard />);
 
     // Wait for the main heading to appear
     await waitFor(() => {
-      expect(screen.getByText(/Admin - ReferralPrograms/)).toBeInTheDocument();
+      expect(screen.getByText(/Admin - Referral Program/)).toBeInTheDocument();
     });
   });
 });

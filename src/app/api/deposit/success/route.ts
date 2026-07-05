@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
           commission,
           'COMMISSION',
           commissionId,
-          `ReferralProgram commission from user ${userId}`,
+          `Referral Program commission from user ${userId}`,
           undefined,
           tx
         );

@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
     });
 
     if (!referral) {
-      return NextResponse.json({ error: 'ReferralProgram account not found' }, { status: 404 });
+      return NextResponse.json({ error: 'Referral Program account not found' }, { status: 404 });
     }
 
     const { searchParams } = new URL(req.url);

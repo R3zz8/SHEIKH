@@ -10,6 +10,7 @@ import {
   Heart,
   User,
   Zap,
+  Handshake,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import CryptoVaultLogo from './brand/CryptoVaultLogo';

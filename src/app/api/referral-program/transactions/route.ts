@@ -1,4 +1,4 @@
-// src/app/api/referral/transactions/route.ts
+// src/app/api/referral-program/transactions/route.ts
 import { NextResponse } from 'next/server';
 import { prisma } from '@/utils/prisma';
 import { getServerSession } from 'next-auth';
@@ -17,7 +17,7 @@ export async function GET() {
     });
 
     if (!referral) {
-      return NextResponse.json({ message: 'ReferralProgram not found' }, { status: 404 });
+      return NextResponse.json({ message: 'Referral Program not found' }, { status: 404 });
     }
 
     const transactions = await prisma.referralTransaction.findMany({
