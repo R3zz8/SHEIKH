@@ -15,6 +15,7 @@ import TronHeroClient from '@/components/hero/TronHeroClient';
 import GlobalSearch from '@/components/search/GlobalSearch';
 import ShortcutGrid from '@/components/ShortcutGrid';
 import PortfolioSummary from '@/components/home/PortfolioSummary';
+import ReferralMobileCard from '@/components/referral/ReferralMobileCard';
 import { cn } from '@/lib/utils';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -73,7 +74,8 @@ export default function Home() {
         </div>
 
         {/* 2. Mobile Shortcuts (Connected to 3D Mining) */}
-        <div className="lg:hidden pb-4">
+        <div className="lg:hidden px-4 pb-4 space-y-4">
+            <ReferralMobileCard />
             <ShortcutGrid />
         </div>
 

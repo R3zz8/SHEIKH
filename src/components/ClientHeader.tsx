@@ -108,8 +108,7 @@ export default function ClientHeader() {
         { name: 'Contact Us', href: '/contact' },
       ],
     },
-    { name: 'Article', href: '/article', icon: FileText },
-    { name: 'Referral', href: '/referral-program', icon: Handshake },
+    { name: 'Articles', href: '/article', icon: FileText },
   ];
 
   const isActive = (href: string) => {
