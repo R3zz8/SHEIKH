@@ -94,8 +94,8 @@ export default function ClientHeader() {
   const navigation = [
     { name: 'Home', href: '/', icon: Home },
     {
-      name: 'Investments',
-      href: '/investments',
+      name: 'Mining',
+      href: '/mining',
       icon: ShoppingBag,
     },
     {

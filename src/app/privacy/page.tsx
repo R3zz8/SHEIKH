@@ -303,13 +303,13 @@ We encourage you to review this Privacy Policy periodically to stay informed abo
 
 **Privacy Officer:**
 Crypto Vault Privacy Team
-Email: privacy@sheikhshops.com
+Email: privacy@cryptovault.com
 Phone: +1 (555) 123-4567
 Address: 123 Luxury Lane, Premium District, CA 90210
 
 **Data Protection Officer:**
 For EU residents and GDPR-related inquiries
-Email: dpo@sheikhshops.com
+Email: dpo@cryptovault.com
 Phone: +1 (555) 123-4568
 
 **Response Times:**

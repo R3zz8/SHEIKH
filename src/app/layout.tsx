@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
   // are not duplicated or incorrectly applied globally.
   return generatePageSEO({
     title: 'Crypto Vault | Invest in TRON, USDT, Dogecoin & Shiba Inu',
-    description: 'Crypto Vault provides secure investment opportunities in TRON, USDT, Dogecoin, and Shiba Inu. Join the future of digital finance.',
+    description: 'Crypto Vault provides secure mining opportunities in TRON, USDT, Dogecoin, and Shiba Inu. Join the future of digital finance.',
   });
 }
 

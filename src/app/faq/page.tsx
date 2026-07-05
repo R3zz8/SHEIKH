@@ -9,7 +9,7 @@ export default function FAQPage() {
 	const faqs = [
 		{ question: 'Do you ship internationally?', answer: 'Yes, we ship worldwide with tracked delivery.' },
 		{ question: 'What is your return policy?', answer: 'Returns are accepted within 14 days for unopened items.' },
-		{ question: 'How can I contact support?', answer: 'Email us at sheikhshops.com@gmail.com.' },
+		{ question: 'How can I contact support?', answer: 'Email us at cryptovault.com@gmail.com.' },
 	];
 
 	return (

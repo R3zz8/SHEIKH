@@ -59,7 +59,7 @@ export default function PremiumMobileMenu({ isOpen, onClose, user, onLogout }: P
   const mobileNavigation: NavigationItem[] = [
     { name: 'Home', href: '/', icon: Home },
     {
-      name: 'Investments', href: '/investments', icon: ShoppingBag,
+      name: 'Mining', href: '/mining', icon: ShoppingBag,
     },
     { name: 'About Us', href: '/about-us', icon: Users },
     { name: 'Articles', href: '/article', icon: FileText },

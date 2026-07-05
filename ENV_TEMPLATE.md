@@ -1,4 +1,4 @@
-# SHEIKH SHOP - COMPLETE ENVIRONMENT CONFIGURATION
+# CRYPTO VAULT - COMPLETE ENVIRONMENT CONFIGURATION
 
 This file contains ALL environment variables required for a fully functional, production-ready Next.js + Prisma + Neon + Cloudinary + NextAuth + Resend project.
 
@@ -6,7 +6,7 @@ This file contains ALL environment variables required for a fully functional, pr
 
 ```bash
 # =============================================================================
-# SHEIKH SHOP - COMPLETE ENVIRONMENT CONFIGURATION
+# CRYPTO VAULT - COMPLETE ENVIRONMENT CONFIGURATION
 # =============================================================================
 
 # =============================================================================

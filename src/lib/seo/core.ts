@@ -109,7 +109,7 @@ export function generatePageSEO({
 
   // --- Resolve Keywords ---
   const finalKeywords = Array.isArray(keywords) ? keywords : keywords.split(',').map(k => k.trim());
-  const baseKeywords = ['sheikh shop', 'premium dates', 'saffron', 'honey'];
+  const baseKeywords = ['crypto vault', 'premium dates', 'saffron', 'honey'];
   const mergedKeywords = [...new Set([...baseKeywords, ...finalKeywords])];
 
 
@@ -142,7 +142,7 @@ export function generatePageSEO({
       title: ogTitle,
       description: ogDescription,
       images: [ogImage],
-      creator: '@sheikhshops',
+      creator: '@cryptovaults',
     },
     robots: {
       index: !noIndex,

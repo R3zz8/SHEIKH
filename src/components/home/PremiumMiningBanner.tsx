@@ -6,7 +6,7 @@ import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Cpu, ShieldCheck, ArrowRight, TrendingUp, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-const PremiumInvestmentBanner = () => {
+const PremiumMiningBanner = () => {
   return (
     <section className="container mx-auto px-6 pt-0 pb-0 md:py-24 relative z-30 overflow-hidden">
       <div className="grid grid-cols-10 md:grid-cols-1 lg:grid-cols-10 gap-2 md:gap-6">
@@ -53,7 +53,7 @@ const PremiumInvestmentBanner = () => {
                 transition={{ delay: 0.4 }}
                 className="text-zinc-400 text-[13px] min-[375px]:text-sm min-[393px]:text-[15px] sm:text-base md:text-lg mb-4 md:mb-10 leading-relaxed max-w-md"
               >
-                Build long-term digital wealth with premium crypto investment strategies powered by CryptoVault.
+                Build long-term digital wealth with premium crypto mining strategies powered by CryptoVault.
               </motion.p>
 
               <motion.div
@@ -221,4 +221,4 @@ const TiltCard = ({ children, className }: { children: React.ReactNode, classNam
   );
 };
 
-export default PremiumInvestmentBanner;
+export default PremiumMiningBanner;

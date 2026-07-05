@@ -68,12 +68,12 @@ const createArticleSchema = z.object({
             return links.every(link => {
                 try {
                     const url = new URL(link);
-                    return url.hostname === 'sheikhshops.com' || url.hostname === 'localhost';
+                    return url.hostname === 'cryptovault.com' || url.hostname === 'localhost';
                 } catch {
                     return false;
                 }
             });
-        }, 'All internal links must be from sheikhshops.com domain'),
+        }, 'All internal links must be from cryptovault.com domain'),
     
     externalLinks: z.array(z.string().url('Invalid external URL'))
         .default([])
@@ -113,7 +113,7 @@ function validateInternalLinks(links: string[]): boolean {
     return links.every(link => {
         try {
             const url = new URL(link);
-            return url.hostname === 'sheikhshops.com' || 
+            return url.hostname === 'cryptovault.com' ||
                    url.hostname === 'localhost' ||
                    url.pathname.startsWith('/');
         } catch {

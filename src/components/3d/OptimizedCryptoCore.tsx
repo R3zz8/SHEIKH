@@ -13,7 +13,7 @@ const CryptoCore3D = dynamic<CryptoCoreProps>(() => import('./CryptoCore'), {
       <div className="text-center">
         <div className="w-14 h-14 border-4 border-emerald-400 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
         <p className="text-emerald-700 font-medium">
-          Loading Secure Investment Core...
+          Loading Secure Mining Core...
         </p>
       </div>
     </div>
@@ -80,7 +80,7 @@ export default function OptimizedCryptoCore({
         <div className="absolute inset-0 rounded-2xl overflow-hidden shadow-2xl">
           <Image
             src={posterImage}
-            alt="Secure Crypto Investment Core"
+            alt="Secure Crypto Mining Core"
             fill
             className="object-cover"
             priority

@@ -142,8 +142,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     const structuredData = generateCompleteArticleSchema(article, {
         faqs: faqs.length > 0 ? faqs : undefined,
         breadcrumbs,
-        baseUrl: 'https://sheikhshops.com',
-        logoUrl: 'https://sheikhshops.com/logo.png',
+        baseUrl: 'https://cryptovault.com',
+        logoUrl: 'https://cryptovault.com/logo.png',
         organizationName: 'Crypto Vault'
     });
 
@@ -337,7 +337,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                                             </div>
                                             <SocialSharing
                                                 title={article.title}
-                                                url={`https://sheikhshops.com/article/${article.slug}`}
+                                                url={`https://cryptovault.com/article/${article.slug}`}
                                                 summary={article.summary}
                                             />
                                         </div>

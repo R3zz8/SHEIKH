@@ -5,7 +5,7 @@ import type { CurrencyCode } from '../currencyConfig';
 // Base URL configuration
 const getBaseUrl = () => {
   if (process.env.NODE_ENV === 'production') {
-    return 'https://sheikhshops.com';
+    return 'https://cryptovault.com';
   }
   return process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 };
@@ -28,12 +28,12 @@ export const organizationSchema = {
     '@type': 'ContactPoint',
     telephone: '+971-XX-XXX-XXXX',
     contactType: 'customer service',
-    email: 'support@sheikhshops.com',
+    email: 'support@cryptovault.com',
   },
   sameAs: [
-    'https://www.instagram.com/sheikhshops',
-    'https://www.facebook.com/sheikhshops',
-    'https://twitter.com/sheikhshops',
+    'https://www.instagram.com/cryptovaults',
+    'https://www.facebook.com/cryptovaults',
+    'https://twitter.com/cryptovaults',
   ],
   potentialAction: {
     '@type': 'SearchAction',
@@ -210,7 +210,7 @@ export const localBusinessSchema = {
   description: 'Premium luxury e-commerce platform specializing in authentic Middle Eastern products',
   url: getBaseUrl(),
   telephone: '+971-XX-XXX-XXXX',
-  email: 'support@sheikhshops.com',
+  email: 'support@cryptovault.com',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Business Bay',

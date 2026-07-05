@@ -16,9 +16,9 @@ import Link from 'next/link';
 
 const SHORTCUTS = [
   { icon: Wallet, label: 'Vault', href: '/user' },
-  { icon: Zap, label: 'Mining', href: '/investments' },
+  { icon: Zap, label: 'Mining', href: '/mining' },
   { icon: Shield, label: 'Secure', href: '/privacy' },
-  { icon: Terminal, label: 'Terminal', href: '/investments' },
+  { icon: Terminal, label: 'Terminal', href: '/mining' },
   { icon: Cpu, label: 'Node', href: '/tech-products' },
   { icon: BarChart3, label: 'Stats', href: '/dashboard/analytics' },
   { icon: Lock, label: 'Cold', href: '/user' },

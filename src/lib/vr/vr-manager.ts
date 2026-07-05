@@ -196,7 +196,7 @@ export class VRManager {
     const vrProducts = this.generateVRProducts(products);
     
     return {
-      id: 'sheikh_shop_vr',
+      id: 'cryptovault_shop_vr',
       name: 'Crypto Vault VR Store',
       description: 'Immersive VR shopping experience for premium products',
       categories,

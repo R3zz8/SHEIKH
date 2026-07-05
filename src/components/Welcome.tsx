@@ -28,7 +28,7 @@ function Welcome() {
           {
             icon: Zap,
             title: 'Institutional Grade',
-            description: 'High-performance infrastructure for professional crypto investments.',
+            description: 'High-performance infrastructure for professional crypto mining.',
           },
           {
             icon: Sparkles,
@@ -81,7 +81,7 @@ function Welcome() {
             'transform hover:-translate-y-0.5',
           )}
         >
-          <Link href="/investments">Launch Vault</Link>
+          <Link href="/mining">Launch Vault</Link>
         </Button>
         <Button
           asChild

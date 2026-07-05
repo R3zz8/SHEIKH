@@ -1,6 +1,6 @@
 export function getBaseUrl(): string {
   if (process.env.NODE_ENV === 'production') {
-    return 'https://sheikhshops.com';
+    return 'https://cryptovault.com';
   }
   return process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 }

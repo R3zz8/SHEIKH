@@ -157,7 +157,7 @@ export function getProductSEO(
         product.category.toLowerCase(),
         'premium',
         'luxury',
-        'sheikh shop',
+        'crypto vault',
         'arabian',
         'heritage',
         'quality',

@@ -675,7 +675,7 @@ const ProductForm = (props: { product: Product | null }) => {
                   {...register('canonicalUrl')}
                   id="canonicalUrl"
                   type="url"
-                  placeholder="https://sheikhshops.com/products/product-slug"
+                  placeholder="https://cryptovault.com/products/product-slug"
                   defaultValue={product?.canonicalUrl || ''}
                 />
                 <p className="text-xs text-gray-500 mt-1">

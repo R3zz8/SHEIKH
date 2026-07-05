@@ -265,6 +265,7 @@ model User {
   analyticsEvents               AnalyticsEvent[]
   userAnalytics                 UserAnalytics?
   leaderboardEntries            LeaderboardEntry[]
+  miningContracts               MiningContract[]
 
   @@index([role])
   @@index([email])
@@ -457,6 +458,32 @@ model Wallet {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model MiningContract {
+  id              String         @id @default(cuid())
+  userId          String
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planName        String
+  amount          Decimal        @db.Decimal(24, 18)
+  rewardRate      Decimal        @db.Decimal(10, 4) // e.g. 0.05 for 5%
+  status          ContractStatus @default(ACTIVE)
+  durationDays    Int
+  startDate       DateTime       @default(now())
+  endDate         DateTime
+  lastRewardAt    DateTime       @default(now())
+  totalRewards    Decimal        @default(0) @db.Decimal(24, 18)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@index([userId])
+  @@index([status])
+}
+
+enum ContractStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
 }
 
 model UserProfile {

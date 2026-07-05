@@ -44,7 +44,7 @@ export async function generateMetadata({
         console.error('Error generating metadata:', error);
         return {
             title: 'Digital Asset | Crypto Vault',
-            description: 'Explore secure digital asset investments.',
+            description: 'Explore secure digital asset minings.',
         };
     }
 }

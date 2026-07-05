@@ -31,10 +31,10 @@ export default function Footer() {
 
   const footerLinks = {
     invest: [
-      { name: 'Mining Reactor', href: '/investments' },
-      { name: 'TRON Ecosystem', href: '/investments' },
-      { name: 'Digital Assets', href: '/investments' },
-      { name: 'Hashrate Stats', href: '/investments' },
+      { name: 'Mining Reactor', href: '/mining' },
+      { name: 'TRON Ecosystem', href: '/mining' },
+      { name: 'Digital Assets', href: '/mining' },
+      { name: 'Hashrate Stats', href: '/mining' },
     ],
     support: [
       { name: 'Customer Service', href: '#' },
@@ -63,7 +63,7 @@ export default function Footer() {
               <div className="text-left">
                 <div className="flex items-center justify-start gap-2 mb-2">
                   <Sparkles className="w-5 h-5 text-primary" />
-                  <h3 className="text-xl font-semibold text-foreground">Need Investment Consultation?</h3>
+                  <h3 className="text-xl font-semibold text-foreground">Need Mining Consultation?</h3>
                 </div>
                 <p className="text-muted-foreground text-sm">
                   Experience personalized guidance from our cryptocurrency experts
@@ -95,11 +95,11 @@ export default function Footer() {
                 </h3>
               </div>
               <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                Your trusted partner for secure cryptocurrency investments. Join the future of digital finance with Crypto Vault.
+                Your trusted partner for secure cryptocurrency mining. Join the future of digital finance with Crypto Vault.
               </p>
               <div className="flex items-center gap-2 text-primary text-sm">
                 <Shield className="w-4 h-4" />
-                <span>Secure Investments Guaranteed</span>
+                <span>Secure Mining Guaranteed</span>
               </div>
             </div>
 

@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   
   return {
     title: 'Digital Assets | Crypto Vault',
-    description: 'Explore a curated selection of leading digital assets. Securely manage your investments in USDT, TRON, and more with Crypto Vault.',
+    description: 'Explore a curated selection of leading digital assets. Securely manage your minings in USDT, TRON, and more with Crypto Vault.',
     keywords: ['digital assets', 'cryptocurrency', 'USDT', 'TRON', 'invest', 'crypto portfolio'],
     openGraph: {
       title: 'Digital Assets | Crypto Vault',

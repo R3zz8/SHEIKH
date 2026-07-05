@@ -76,12 +76,12 @@ export default function ContactPage() {
     },
     {
       name: 'Instagram',
-      href: 'https://www.instagram.com/sheikh._.shops?igsh=cnZ2b3owZTUxYng1',
+      href: 'https://www.instagram.com/cryptovault._.shops?igsh=cnZ2b3owZTUxYng1',
       Icon: InstagramIcon,
     },
     {
       name: 'TikTok',
-      href: 'https://tiktok.com/@sheikh_shop2025',
+      href: 'https://tiktok.com/@cryptovault_shop2025',
       Icon: TiktokIcon,
     },
   ];
@@ -175,8 +175,8 @@ export default function ContactPage() {
                   asChild
                   className="bg-gradient-to-r from-amber-500 via-yellow-500 to-orange-500 hover:from-amber-600 hover:via-yellow-600 hover:to-orange-600 text-black font-semibold shadow-lg hover:shadow-amber-500/25 transition-all duration-300"
                 >
-                  <a href="mailto:sheikhshops.com@gmail.com">
-                    sheikhshops.com@gmail.com
+                  <a href="mailto:cryptovault.com@gmail.com">
+                    cryptovault.com@gmail.com
                   </a>
                 </Button>
               </div>
