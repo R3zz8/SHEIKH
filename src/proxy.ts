@@ -130,7 +130,7 @@ export async function proxy(request: NextRequest) {
     '/privacy',
     '/article',
     '/checkout', // Allow checkout for guest users
-    '/investments',
+    '/mining',
     '/login',
     '/register',
     '/forgot-password',
@@ -368,7 +368,7 @@ export const config = {
     '/privacy',
     '/article/:path*',
     '/checkout',
-    '/investments',
+    '/mining',
     '/ar/:path*',
   ],
 };

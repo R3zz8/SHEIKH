@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: CategoryPageProps) {
         console.error('Error generating category metadata:', error);
         return {
             title: 'Categories | Crypto Vault',
-            description: 'Explore our wide range of digital assets and investment opportunities.'
+            description: 'Explore our wide range of digital assets and mining opportunities.'
         };
     }
 }

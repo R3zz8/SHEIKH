@@ -59,7 +59,7 @@ export default function AboutUsPage() {
             <div className="inline-flex items-center gap-3 px-6 py-3 bg-card rounded-full border border-border">
               <Shield className="w-5 h-5 text-primary" />
               <h2 className="text-xl md:text-2xl font-semibold text-foreground">
-                Your Trusted Partner in Digital Asset Investment
+                Your Trusted Partner in Digital Asset Mining
               </h2>
             </div>
           </motion.div>
@@ -70,7 +70,7 @@ export default function AboutUsPage() {
             variants={itemVariants}
           >
             <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-              Crypto Vault was founded with a simple mission: to make cryptocurrency investment secure, accessible, and straightforward for everyone. We believe in the future of digital finance and are dedicated to building the tools and platforms that empower our users to invest with confidence.
+              Crypto Vault was founded with a simple mission: to make cryptocurrency mining secure, accessible, and straightforward for everyone. We believe in the future of digital finance and are dedicated to building the tools and platforms that empower our users to invest with confidence.
             </p>
             <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
               Our team of experts in blockchain technology, cybersecurity, and financial markets works tirelessly to ensure the highest level of security and performance for our platform.
@@ -104,7 +104,7 @@ export default function AboutUsPage() {
               </div>
               <h3 className="text-xl font-semibold text-foreground mb-2">User Empowerment</h3>
               <p className="text-muted-foreground text-sm">
-                We provide the tools and insights to help you make informed investment decisions.
+                We provide the tools and insights to help you make informed mining decisions.
               </p>
             </motion.div>
             <motion.div className="bg-card p-8 rounded-lg text-center border border-border" variants={itemVariants}>

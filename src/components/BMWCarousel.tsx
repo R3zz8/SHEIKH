@@ -81,7 +81,7 @@ export default function BMWCarousel() {
                       {slide.title}
                     </h2>
                     <a
-                      href="/investments"
+                      href="/mining"
                       className="inline-block px-10 py-4 bg-[#ff060a] text-white font-bold text-xs uppercase rounded-sm hover:bg-[#ff4500] transition-all shadow-[0_0_20px_rgba(255,6,10,0.4)]"
                     >
                       Analyze Asset

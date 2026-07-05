@@ -42,12 +42,12 @@ export const generateOrganizationSchema = () => ({
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'customer service',
-    email: 'support@sheikhshop.com',
+    email: 'support@cryptovault.com',
   },
   sameAs: [
-    'https://www.facebook.com/sheikhshop',
-    'https://www.instagram.com/sheikhshop',
-    'https://www.twitter.com/sheikhshop',
+    'https://www.facebook.com/cryptovault',
+    'https://www.instagram.com/cryptovault',
+    'https://www.twitter.com/cryptovault',
   ],
   address: {
     '@type': 'PostalAddress',
@@ -271,7 +271,7 @@ export const generateProductMetadata = (
         product.category.toLowerCase(),
         'premium',
         'luxury',
-        'sheikh shop',
+        'crypto vault',
         'arabian',
         'heritage',
         'quality',
@@ -319,7 +319,7 @@ export const generateCategoryMetadata = (category: string) => {
       category.toLowerCase(),
       'premium',
       'luxury',
-      'sheikh shop',
+      'crypto vault',
       'arabian',
       'heritage',
       'quality',
@@ -335,7 +335,7 @@ export const generateArticleMetadata = (article: Article & { author?: User }) =>
     title: `${article.title} | Crypto Vault Blog`,
     description: article.summary,
     keywords: [
-      'sheikh shop',
+      'crypto vault',
       'blog',
       'arabian heritage',
       'luxury products',

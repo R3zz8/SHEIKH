@@ -36,14 +36,14 @@ const createArticleSchema = z.object({
       return links.every(link => {
         try {
           const url = new URL(link);
-          return url.hostname === 'sheikhshops.com' || 
+          return url.hostname === 'cryptovault.com' ||
                  url.hostname === 'localhost' ||
                  url.pathname.startsWith('/');
         } catch {
           return false;
         }
       });
-    }, 'All internal links must be from sheikhshops.com domain'),
+    }, 'All internal links must be from cryptovault.com domain'),
   
   externalLinks: z.array(z.string().url('Invalid external URL'))
     .default([])

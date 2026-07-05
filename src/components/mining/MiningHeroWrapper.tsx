@@ -4,11 +4,11 @@ import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 
 // Use dynamic with ssr: false but in a more controlled way
-const InvestmentsHero = dynamic(() => import('@/components/investments/InvestmentsHero'), {
+const MiningHero = dynamic(() => import('@/components/mining/MiningHero'), {
   ssr: false,
 });
 
-export default function InvestmentsHeroWrapper() {
+export default function MiningHeroWrapper() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -26,5 +26,5 @@ export default function InvestmentsHeroWrapper() {
     );
   }
 
-  return <InvestmentsHero />;
+  return <MiningHero />;
 }

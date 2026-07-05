@@ -80,7 +80,7 @@ export async function generateMetadata({
     console.error('Error generating product metadata:', error);
     return generatePageSEO({
         title: 'Digital Asset | Crypto Vault',
-        description: 'Secure digital asset investment platform.',
+        description: 'Secure digital asset mining platform.',
     });
   }
 }

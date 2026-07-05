@@ -355,7 +355,7 @@ export default function EnhancedArticleForm() {
               </div>
               <div className="flex gap-2">
                 <Input
-                  placeholder="https://sheikhshops.com/products/..."
+                  placeholder="https://cryptovault.com/products/..."
                   value={newInternalLink}
                   onChange={(e) => setNewInternalLink(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addInternalLink())}

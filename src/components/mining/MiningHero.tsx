@@ -2,14 +2,15 @@
 
 import React, { useEffect, useState, Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { motion } from 'framer-motion';
-import * as THREE from 'three';
+import { motion, AnimatePresence } from 'framer-motion';
 import { PerformanceMonitor } from '@react-three/drei';
 import MiningScene from './MiningScene';
+import { WorldTreeExperience } from './WorldTreeExperience';
 
-export const InvestmentsHero = () => {
+export const MiningHero = () => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [dpr, setDpr] = useState(1.5);
+  const [showExperience, setShowExperience] = useState(false);
 
   useEffect(() => {
     setIsLoaded(true);
@@ -17,6 +18,12 @@ export const InvestmentsHero = () => {
 
   return (
     <section className="relative w-full h-screen bg-[#050505] overflow-hidden">
+      <AnimatePresence>
+        {showExperience && (
+          <WorldTreeExperience onClose={() => setShowExperience(false)} />
+        )}
+      </AnimatePresence>
+
       {/* 3D Scene Container */}
       <div className="absolute inset-0 z-0">
         {isLoaded && (
@@ -99,7 +106,10 @@ export const InvestmentsHero = () => {
             </div>
 
             <div className="flex flex-wrap gap-4 pointer-events-auto">
-              <button className="group relative px-6 md:px-8 py-3 md:py-4 bg-[#ff060a] text-white font-black text-[10px] md:text-xs uppercase tracking-[0.2em] rounded-sm overflow-hidden transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(255,6,10,0.4)]">
+              <button
+                onClick={() => setShowExperience(true)}
+                className="group relative px-6 md:px-8 py-3 md:py-4 bg-[#ff060a] text-white font-black text-[10px] md:text-xs uppercase tracking-[0.2em] rounded-sm overflow-hidden transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(255,6,10,0.4)]"
+              >
                 <div className="absolute inset-0 bg-white/10 translate-y-full transition-transform duration-300 group-hover:translate-y-0" />
                 <span className="relative flex items-center gap-2">
                   Start Mining Now
@@ -123,4 +133,4 @@ export const InvestmentsHero = () => {
   );
 };
 
-export default InvestmentsHero;
+export default MiningHero;

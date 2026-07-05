@@ -18,7 +18,7 @@ import { cn } from '@/lib/utils';
 
 const DEFAULT_FLAGS = [
   { name: 'mining_enabled', description: 'Enable the 3D Mining operational core' },
-  { name: 'investments_enabled', description: 'Enable liquidity pool and asset placement' },
+  { name: 'mining_enabled', description: 'Enable liquidity pool and asset placement' },
   { name: 'withdrawals_enabled', description: 'Allow external liquidation of available assets' },
   { name: 'referral_enabled', description: 'Activate the network expansion reward protocol' },
   { name: 'registration_enabled', description: 'Permit new entity entry into the system' },

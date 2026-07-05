@@ -10,7 +10,7 @@ import {
   CarouselMobile,
 } from '@/components/DynamicClientComponents';
 import BMWCarousel from '@/components/BMWCarousel';
-import PremiumInvestmentBanner from '@/components/home/PremiumInvestmentBanner';
+import PremiumMiningBanner from '@/components/home/PremiumMiningBanner';
 import TronHeroClient from '@/components/hero/TronHeroClient';
 import GlobalSearch from '@/components/search/GlobalSearch';
 import ShortcutGrid from '@/components/ShortcutGrid';
@@ -27,8 +27,8 @@ export async function generateMetadata(): Promise<Metadata> {
   
   return {
     title: 'Crypto Vault | Luxury Cinematic Crypto Ecosystem',
-    description: 'Crypto Vault provides secure investment opportunities in TRON, USDT, Dogecoin, and Shiba Inu. Join the future of digital finance.',
-    keywords: ['crypto', 'cryptocurrency', 'investment', 'TRON', 'USDT', 'Dogecoin', 'Shiba Inu', 'blockchain'],
+    description: 'Crypto Vault provides secure mining opportunities in TRON, USDT, Dogecoin, and Shiba Inu. Join the future of digital finance.',
+    keywords: ['crypto', 'cryptocurrency', 'mining', 'TRON', 'USDT', 'Dogecoin', 'Shiba Inu', 'blockchain'],
     alternates: {
       canonical: canonicalUrl,
       languages: buildLanguageAlternates(canonicalPath),
@@ -38,14 +38,14 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: 'en_US',
       url: canonicalUrl,
       title: 'Crypto Vault | Invest in TRON, USDT, Dogecoin & Shiba Inu',
-      description: 'Crypto Vault provides secure investment opportunities in TRON, USDT, Dogecoin, and Shiba Inu. Join the future of digital finance.',
+      description: 'Crypto Vault provides secure mining opportunities in TRON, USDT, Dogecoin, and Shiba Inu. Join the future of digital finance.',
       siteName: 'Crypto Vault',
       images: [
         {
           url: `${baseUrl}/og-image-crypto.jpg`,
           width: 1200,
           height: 630,
-          alt: 'Crypto Vault - Cryptocurrency Investment Platform',
+          alt: 'Crypto Vault - Cryptocurrency Mining Platform',
         },
       ],
     },
@@ -82,14 +82,14 @@ export default function Home() {
             <TronHeroClient />
         </div>
 
-        {/* 4. Portfolio Summary (Connected gap to Investment) */}
+        {/* 4. Portfolio Summary (Connected gap to Mining) */}
         <div className="pb-4">
             <PortfolioSummary />
         </div>
 
-        {/* 5. Investment Plans (Standard gap to Terminal) */}
+        {/* 5. Mining Plans (Standard gap to Terminal) */}
         <div className="pb-12">
-            <PremiumInvestmentBanner />
+            <PremiumMiningBanner />
         </div>
 
         {/* 6. Desktop Shortcut Grid (Visible only on desktop, below Hero) */}
@@ -188,7 +188,7 @@ export default function Home() {
               </div>
               <h3 className="text-[clamp(10px,2.5vw,18px)] md:text-xl font-black text-white tracking-tighter md:tracking-widest uppercase mb-1.5 md:mb-4 leading-[1.1] md:leading-tight">Exclusive Vault</h3>
               <p className="text-gray-500 text-[clamp(9px,2.2vw,13px)] md:text-sm leading-[1.2] md:leading-relaxed">
-                Gain access to premium investment opportunities.
+                Gain access to premium mining opportunities.
               </p>
             </div>
           </div>
@@ -224,7 +224,7 @@ export default function Home() {
       <FAQSchema
         faqs={[
           { question: 'What cryptocurrencies can I invest in?', answer: 'We currently support TRON, USDT, Dogecoin, and Shiba Inu, with more assets coming soon.' },
-          { question: 'What are the investment fees?', answer: 'Crypto Vault offers competitive and transparent fees. Please visit our pricing page for detailed information.' },
+          { question: 'What are the mining fees?', answer: 'Crypto Vault offers competitive and transparent fees. Please visit our pricing page for detailed information.' },
           { question: 'How do I start investing?', answer: 'Getting started is simple. Click the "Get Started" button, create an account, and you can begin investing in minutes.' },
         ]}
       />

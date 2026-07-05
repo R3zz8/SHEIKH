@@ -172,7 +172,7 @@ export default function CartDropdown() {
             <Button asChild className="w-full bg-[#ff060a] text-white font-bold uppercase tracking-widest hover:bg-[#ff4500] transition-all duration-300 rounded-sm shadow-[0_0_15px_rgba(255,6,10,0.4)]">
               <Link href="/checkout">
                 <Sparkles className="w-4 h-4 mr-2" />
-                Finalize Investment
+                Finalize Mining
               </Link>
             </Button>
           </motion.div>

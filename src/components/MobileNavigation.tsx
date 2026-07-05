@@ -28,7 +28,7 @@ import CryptoVaultLogo from './brand/CryptoVaultLogo';
 const NAV_ITEMS = [
   { href: '/', label: 'Home', icon: Home, key: 'home' },
   { href: '/categories', label: 'Market', icon: Grid, key: 'market' },
-  { href: '/investments', label: 'Invest', icon: null, key: 'invest' }, // Center logo
+  { href: '/mining', label: 'Mining', icon: null, key: 'mining' }, // Center logo
   { href: '/wishlist', label: 'Watchlist', icon: Heart, key: 'watchlist' },
   { href: '/register', label: 'Vault', icon: User, key: 'vault' },
 ];
@@ -226,7 +226,7 @@ export default function MobileNavigation() {
     if (!pathname) return 'home';
     if (pathname === '/') return 'home';
     if (pathname.startsWith('/categories')) return 'market';
-    if (pathname.startsWith('/investments')) return 'invest';
+    if (pathname.startsWith('/mining')) return 'mining';
     if (pathname.startsWith('/wishlist')) return 'watchlist';
     if (pathname.startsWith('/register') || pathname.startsWith('/user') || pathname.startsWith('/login')) return 'vault';
     return '';
