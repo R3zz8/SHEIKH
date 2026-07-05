@@ -131,6 +131,7 @@ export async function proxy(request: NextRequest) {
     '/article',
     '/checkout', // Allow checkout for guest users
     '/mining',
+    '/referral-program',
     '/login',
     '/register',
     '/forgot-password',
@@ -155,6 +156,7 @@ export async function proxy(request: NextRequest) {
   const isProtectedRoute = pathname.startsWith('/dashboard') || 
                           pathname.startsWith('/admin') || 
                           pathname.startsWith('/user') ||
+                          pathname.startsWith('/referral-program/dashboard') ||
                           (isApiRoute && !pathname.startsWith('/api/auth') && !pathname.startsWith('/api/login') && !pathname.startsWith('/api/register') && !pathname.startsWith('/api/csrf'));
 
   if (isProtectedRoute && !accessToken && !refreshToken) {
@@ -272,7 +274,7 @@ export async function proxy(request: NextRequest) {
   return addSecurityHeaders(response);
 }
 
-// ReferralProgram referral tracking
+// Referral Program referral tracking
 async function handleReferralTracking(request: NextRequest, response: NextResponse) {
   const refCode = request.nextUrl.searchParams.get('ref');
 
@@ -369,6 +371,7 @@ export const config = {
     '/article/:path*',
     '/checkout',
     '/mining',
+    '/referral-program/:path*',
     '/ar/:path*',
   ],
 };

@@ -18,7 +18,8 @@ import {
   BarChart3,
   ShieldAlert,
   Zap,
-  Database
+  Database,
+  Handshake
 } from 'lucide-react';
 import CryptoVaultLogo from '@/components/brand/CryptoVaultLogo';
 import { cn } from '@/lib/utils';
@@ -26,6 +27,7 @@ import { cn } from '@/lib/utils';
 const navItems = [
   { label: 'Overview', icon: LayoutDashboard, href: '/admin/overview' },
   { label: 'Users', icon: Users, href: '/admin/users' },
+  { label: 'Referrals', icon: Handshake, href: '/admin/referrals' },
   { label: 'KYC Registry', icon: ShieldCheck, href: '/admin/kyc' },
   { label: 'Financials', icon: Wallet, href: '/admin/financials' },
   { label: 'Withdrawals', icon: ArrowUpRight, href: '/admin/withdrawals' },

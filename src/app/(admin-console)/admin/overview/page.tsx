@@ -57,7 +57,7 @@ export default function OverviewPage() {
     { label: 'Total Platform Equity', value: `$${Number(stats?.totalAssets).toLocaleString()}`, sub: 'Aggregate Ledger Value', icon: Wallet, color: 'text-white' },
     { label: 'Settled Deposits', value: `$${Number(stats?.totalDeposits).toLocaleString()}`, sub: 'Lifetime Inbound Flow', icon: ArrowDownLeft, color: 'text-emerald-500' },
     { label: 'Authorized Payouts', value: `$${Number(stats?.totalWithdrawals).toLocaleString()}`, sub: 'Lifetime Liquidation', icon: ArrowUpRight, color: 'text-primary' },
-    { label: 'ReferralProgram Yield', value: `$${Number(stats?.totalRewards).toLocaleString()}`, sub: 'Network Distribution', icon: Gift, color: 'text-blue-500' },
+    { label: 'Referral Program Yield', value: `$${Number(stats?.totalRewards).toLocaleString()}`, sub: 'Network Distribution', icon: Gift, color: 'text-blue-500' },
   ];
 
   return (

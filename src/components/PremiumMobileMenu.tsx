@@ -64,7 +64,7 @@ export default function PremiumMobileMenu({ isOpen, onClose, user, onLogout }: P
     { name: 'About Us', href: '/about-us', icon: Users },
     { name: 'Articles', href: '/article', icon: FileText },
     { name: 'FAQ', href: '/faq', icon: HelpCircle },
-    { name: 'ReferralProgram', href: '/referral', icon: Handshake },
+    { name: 'Referral', href: '/referral-program', icon: Handshake },
     { name: 'Privacy', href: '/privacy', icon: Shield },
     { name: 'Support', href: '/support', icon: HelpCircle },
   ];

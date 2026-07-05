@@ -10,6 +10,7 @@ import {
   Menu,
   X,
   ChevronDown,
+  Handshake,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
@@ -108,6 +109,7 @@ export default function ClientHeader() {
       ],
     },
     { name: 'Article', href: '/article', icon: FileText },
+    { name: 'Referral', href: '/referral-program', icon: Handshake },
   ];
 
   const isActive = (href: string) => {

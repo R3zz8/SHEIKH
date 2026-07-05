@@ -134,7 +134,7 @@ export async function POST(req: NextRequest) {
                     data: { status: 'COMPLETED' }
                 });
 
-                // 7. Handle ReferralProgram Commission (10%)
+                // 7. Handle Referral Program Commission (10%)
                 const user = await tx.user.findUnique({
                     where: { id: session.userId },
                     select: { referredById: true }
@@ -166,7 +166,7 @@ export async function POST(req: NextRequest) {
                         commission,
                         'COMMISSION',
                         commissionRef,
-                        `ReferralProgram commission from user deposit: ${session.userId} (Payment: ${payment_id})`,
+                        `Referral Program commission from user deposit: ${session.userId} (Payment: ${payment_id})`,
                         body,
                         tx
                     );

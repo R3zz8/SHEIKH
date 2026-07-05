@@ -1,4 +1,4 @@
-// src/app/api/referral/performance/route.ts
+// src/app/api/referral-program/performance/route.ts
 import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
