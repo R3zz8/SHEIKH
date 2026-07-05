@@ -91,6 +91,7 @@ const config: Config = {
         'morph': 'morph 8s ease-in-out infinite',
         'particle-float': 'particle-float 6s ease-in-out infinite',
         'shimmer': 'shimmer 2s linear infinite',
+        'shine': 'shine 2s linear infinite',
         'gradient': 'gradient 3s ease infinite',
         'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
         'bounce-in': 'bounce-in 0.6s ease-out forwards',
@@ -112,6 +113,10 @@ const config: Config = {
         shimmer: {
           '0%': { transform: 'translateX(-100%)' },
           '100%': { transform: 'translateX(100%)' },
+        },
+        shine: {
+          '0%': { left: '-100%' },
+          '100%': { left: '100%' },
         },
         gradient: {
           '0%, 100%': {

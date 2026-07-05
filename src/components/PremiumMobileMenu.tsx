@@ -13,6 +13,7 @@ import {
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui';
 import BrandIdentity from '@/components/brand/BrandIdentity';
+import ReferralMobileCard from '@/components/referral/ReferralMobileCard';
 
 interface SubMenuItem {
   name: string;
@@ -64,7 +65,6 @@ export default function PremiumMobileMenu({ isOpen, onClose, user, onLogout }: P
     { name: 'About Us', href: '/about-us', icon: Users },
     { name: 'Articles', href: '/article', icon: FileText },
     { name: 'FAQ', href: '/faq', icon: HelpCircle },
-    { name: 'Referral', href: '/referral-program', icon: Handshake },
     { name: 'Privacy', href: '/privacy', icon: Shield },
     { name: 'Support', href: '/support', icon: HelpCircle },
   ];
@@ -89,7 +89,9 @@ export default function PremiumMobileMenu({ isOpen, onClose, user, onLogout }: P
               </Button>
             </div>
 
-            <nav className="flex-1 px-4 py-6 overflow-y-auto">
+            <nav className="flex-1 px-4 py-6 overflow-y-auto space-y-6">
+              <ReferralMobileCard onClose={onClose} />
+
               <div className="space-y-2">
                 {mobileNavigation.map((item) => {
                   const Icon = item.icon;
