@@ -152,7 +152,7 @@ export default function ReferralBeacon() {
               filter: isHovered ? 'drop-shadow(0 0 30px rgba(255,6,10,0.4))' : 'drop-shadow(0 0 10px rgba(0,0,0,0.5))',
             }}
             className="w-20 h-20 md:w-24 md:h-24 cursor-pointer relative transition-all duration-500"
-            onClick={() => setIsExpanded(!isExpanded)}
+            onClick={handleOpenReferral}
           >
             <div className="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent rounded-full border border-white/10 pointer-events-none" />
 
