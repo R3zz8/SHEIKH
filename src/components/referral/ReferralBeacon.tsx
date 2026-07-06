@@ -9,6 +9,7 @@ import { ArrowRight, Gift, Users, Trophy, Zap } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import BeaconScene from './BeaconScene';
 import { useAuth } from '@/hooks/useAuth';
+import ErrorBoundary from '@/components/ErrorBoundary';
 
 /**
  * ReferralBeacon - Premium floating CTA component.
@@ -157,17 +158,19 @@ export default function ReferralBeacon() {
             <div className="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent rounded-full border border-white/10 pointer-events-none" />
 
             <Suspense fallback={<div className="w-full h-full rounded-full bg-gray-900 animate-pulse" />}>
-              <Canvas className="w-full h-full pointer-events-none">
-                <BeaconScene isHovered={isHovered} isExploding={isExploding} />
-                <EffectComposer multisampling={0}>
-                  <Bloom
-                    intensity={isHovered ? 2.5 : 1.5}
-                    luminanceThreshold={0.2}
-                    luminanceSmoothing={0.9}
-                    mipmapBlur
-                  />
-                </EffectComposer>
-              </Canvas>
+              <ErrorBoundary fallback={<div className="w-full h-full rounded-full bg-gray-900 border border-[#ff060a]/20 flex items-center justify-center text-[#ff060a] text-[10px] font-black">CV</div>}>
+                <Canvas className="w-full h-full pointer-events-none">
+                  <BeaconScene isHovered={isHovered} isExploding={isExploding} />
+                  <EffectComposer multisampling={0}>
+                    <Bloom
+                      intensity={isHovered ? 2.5 : 1.5}
+                      luminanceThreshold={0.2}
+                      luminanceSmoothing={0.9}
+                      mipmapBlur
+                    />
+                  </EffectComposer>
+                </Canvas>
+              </ErrorBoundary>
             </Suspense>
 
             {/* Micro-interaction Overlay */}
