@@ -6,7 +6,7 @@ import {
   Sparkles,
   PerspectiveCamera,
   Environment,
-  Text,
+  Text3D,
   Line
 } from '@react-three/drei';
 import * as THREE from 'three';
@@ -41,27 +41,27 @@ function CVCoin({ isHovered, isExploding }: { isHovered: boolean; isExploding: b
       <mesh ref={meshRef} geometry={COIN_GEOM}>
         <meshStandardMaterial color="#ff060a" metalness={0.7} roughness={0.2} />
         {/* Monogram on front */}
-        <Text
-          position={[0, 0.11, 0]}
+        <Text3D
+          font="/fonts/helvetiker_bold.typeface.json"
+          size={0.4}
+          height={0.05}
+          position={[-0.35, 0.11, 0.2]}
           rotation={[-Math.PI / 2, 0, 0]}
-          fontSize={0.5}
-          color="white"
-          anchorX="center"
-          anchorY="middle"
         >
           CV
-        </Text>
+          <meshStandardMaterial color="white" metalness={0.8} roughness={0.1} />
+        </Text3D>
         {/* Monogram on back */}
-        <Text
-          position={[0, -0.11, 0]}
+        <Text3D
+          font="/fonts/helvetiker_bold.typeface.json"
+          size={0.4}
+          height={0.05}
+          position={[0.35, -0.11, 0.2]}
           rotation={[Math.PI / 2, 0, Math.PI]}
-          fontSize={0.5}
-          color="white"
-          anchorX="center"
-          anchorY="middle"
         >
           CV
-        </Text>
+          <meshStandardMaterial color="white" metalness={0.8} roughness={0.1} />
+        </Text3D>
       </mesh>
       <pointLight color="#ff060a" intensity={20} distance={4} />
     </group>

@@ -34,7 +34,7 @@ export default function ConditionalLayout({ children }: ConditionalLayoutProps) 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <ClientHeader />
-      <ReferralBeacon />
+      {/* <ReferralBeacon /> */}
       <main id="main-content" className="flex-1">
         {children}
       </main>

@@ -30,6 +30,14 @@ class ErrorBoundary extends Component<Props, State> {
 
   public override render() {
     if (this.state.hasError) {
+      if (process.env.NODE_ENV === 'development') {
+        return (
+          <div className="p-4 bg-red-900/20 border border-red-500 rounded-lg text-white m-4">
+            <h2 className="text-xl font-bold mb-2">Something went wrong (ErrorBoundary)</h2>
+            <p className="text-sm opacity-80">Check the console for more details.</p>
+          </div>
+        );
+      }
       return this.props.fallback;
     }
 
