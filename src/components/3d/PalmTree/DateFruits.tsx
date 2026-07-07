@@ -17,7 +17,7 @@ export function DateFruits() {
 
   // Generate date fruit clusters
   const dateClusters = useMemo(() => {
-    return [...Array(8)].map((_, i) => {
+    return [...Array(8)].map( (unused, i) => {
       const angle = (i / 8) * Math.PI * 2;
       const radius = 0.6;
       const x = Math.cos(angle) * radius;
@@ -62,7 +62,7 @@ export function DateFruits() {
       </group>
 
       {/* Additional smaller dates scattered around */}
-      {[...Array(12)].map((_, i) => (
+      {[...Array(12)].map( (unused, i) => (
         <Float
           key={`small-${i}`}
           speed={1.5}

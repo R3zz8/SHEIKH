@@ -17,7 +17,7 @@ export function PalmLeaves() {
 
   // Generate multiple palm fronds
   const fronds = useMemo(() => {
-    return [...Array(12)].map((_, i) => {
+    return [...Array(12)].map( (unused, i) => {
       const angle = (i / 12) * Math.PI * 2;
       const radius = 0.8;
       const x = Math.cos(angle) * radius;
@@ -65,7 +65,7 @@ export function PalmLeaves() {
 
       {/* Center cluster of smaller leaves */}
       <group position={[0, 0.5, 0]}>
-        {[...Array(6)].map((_, i) => (
+        {[...Array(6)].map( (unused, i) => (
           <Cylinder
             key={`center-${i}`}
             args={[0.05, 0.02, 1.5, 4]}

@@ -32,7 +32,7 @@ function StaticPalmTree() {
           <div className="w-24 h-24 bg-gradient-to-b from-green-600 to-green-800 rounded-full mx-auto mb-4 relative">
             {/* Palm leaves */}
             <div className="absolute inset-0 flex items-center justify-center">
-              {[...Array(8)].map((_, i) => (
+              {[...Array(8)].map( (unused, i) => (
                 <div
                   key={i}
                   className="absolute w-1 h-8 bg-green-600 rounded-full origin-bottom"
@@ -50,7 +50,7 @@ function StaticPalmTree() {
 
       {/* Ambient sparkles */}
       <div className="absolute inset-0 pointer-events-none">
-        {[...Array(6)].map((_, i) => (
+        {[...Array(6)].map( (unused, i) => (
           <div
             key={i}
             className="absolute w-2 h-2 bg-amber-300 rounded-full animate-pulse"
