@@ -153,7 +153,7 @@ export default function LiveEvents({ userId, className = '' }: LiveEventsProps) 
         <div className="animate-pulse">
           <div className="h-8 bg-gray-200 rounded mb-4"></div>
           <div className="space-y-3">
-            {[...Array(3)].map((_, i) => (
+            {[...Array(3)].map( (unused, i) => (
               <div key={i} className="h-24 bg-gray-200 rounded"></div>
             ))}
           </div>

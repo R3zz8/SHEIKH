@@ -32,7 +32,7 @@ class ErrorBoundary extends Component<Props, State> {
             <div className="w-16 h-16 bg-gradient-to-b from-green-600 to-green-800 rounded-full mx-auto mb-4 relative">
               {/* Static palm tree */}
               <div className="absolute inset-0 flex items-center justify-center">
-                {[...Array(8)].map((_, i) => (
+                {[...Array(8)].map( (unused, i) => (
                   <div
                     key={i}
                     className="absolute w-1 h-8 bg-green-600 rounded-full origin-bottom"

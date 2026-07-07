@@ -190,7 +190,7 @@ const Banner = () => {
                         {/* Rating */}
                         <div className="flex items-center gap-2 mb-4">
                           <div className="flex items-center gap-1">
-                            {[...Array(5)].map((_, i) => (
+                            {[...Array(5)].map( (unused, i) => (
                               <Star
                                 key={i}
                                 className={cn(

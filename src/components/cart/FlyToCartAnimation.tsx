@@ -83,7 +83,7 @@ export default function FlyToCartAnimation({
                     />
 
                     {/* Sparkle effects */}
-                    {[...Array(3)].map((_, i) => (
+                    {[...Array(3)].map( (unused, i) => (
                         <motion.div
                             key={i}
                             className="absolute w-2 h-2 bg-amber-300 rounded-full"

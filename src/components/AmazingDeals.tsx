@@ -61,7 +61,7 @@ export default function AmazingDeals() {
           <div className="h-8 bg-secondary rounded w-64 mx-auto mb-4"></div>
           <div className="h-4 bg-secondary rounded w-96 mx-auto mb-12"></div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[...Array(4)].map((_, i) => (
+            {[...Array(4)].map( (unused, i) => (
               <div key={i} className="bg-card p-4 rounded-lg border border-border">
                 <div className="aspect-square bg-secondary rounded-md mb-4"></div>
                 <div className="h-4 bg-secondary rounded w-3/4 mb-2"></div>

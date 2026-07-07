@@ -39,7 +39,7 @@ export function PalmTrunk({ position = [0, 0, 0] }: PalmTrunkProps) {
       </Cylinder>
 
       {/* Trunk texture details - bark rings */}
-      {[...Array(8)].map((_, i) => (
+      {[...Array(8)].map( (unused, i) => (
         <Cylinder
           key={i}
           args={[0.31, 0.31, 0.1, 8]}
