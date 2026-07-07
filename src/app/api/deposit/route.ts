@@ -6,12 +6,34 @@ import { createPaymentSchema } from '@/lib/validations/crypto';
 import { ZodError } from 'zod';
 import { rateLimit } from '@/lib/rate-limit';
 import { env } from '@/lib/env';
+import { MINING_PLANS } from '@/lib/constants/mining-plans';
 
 export async function POST(req: NextRequest) {
     try {
         const userId = await getUserIdFromToken(req);
         if (!userId) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+        }
+
+        const body = await req.json();
+
+        // Optional Mining Plan Validation
+        const { miningPlanId } = body;
+        if (miningPlanId) {
+            const plan = MINING_PLANS.find(p => p.id === miningPlanId);
+            if (!plan) {
+                return NextResponse.json({ error: 'Invalid mining plan selected' }, { status: 400 });
+            }
+
+            const amount = Number(body.amount);
+            if (amount < plan.minInvestment || (plan.maxInvestment && amount > plan.maxInvestment)) {
+                const rangeMsg = plan.maxInvestment
+                    ? `between ${plan.minInvestment} and ${plan.maxInvestment} USDT`
+                    : `of at least ${plan.minInvestment} USDT`;
+                return NextResponse.json({
+                    error: `This plan accepts investments ${rangeMsg}.`
+                }, { status: 400 });
+            }
         }
 
         // Rate limiting: 5 requests per 10 minutes per user
@@ -27,7 +49,6 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: 'Too many requests. Please try again later.' }, { status: 429 });
         }
 
-        const body = await req.json();
         const validatedData = createPaymentSchema.parse(body);
 
         const { amount, currency, network } = validatedData;
@@ -67,7 +88,10 @@ export async function POST(req: NextRequest) {
                 currency: currency,
                 network: network,
                 status: 'PENDING',
-                metadata: invoice
+                metadata: {
+                    ...invoice,
+                    miningPlanId: miningPlanId || null,
+                }
             }
         });
 

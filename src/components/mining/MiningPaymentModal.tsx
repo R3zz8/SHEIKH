@@ -2,28 +2,31 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ShieldCheck, Zap, ArrowRight, Loader2 } from 'lucide-react';
+import { X, ShieldCheck, Zap, ArrowRight, Loader2, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
+import type { MiningPlan } from '@/lib/constants/mining-plans';
+import { cn } from '@/lib/utils';
 
 interface MiningPaymentModalProps {
-  plan: {
-    name: string;
-    rate: number;
-    duration: number;
-    minAmount: number;
-  };
+  plan: MiningPlan;
   onClose: () => void;
   onSuccess: () => void;
 }
 
 export const MiningPaymentModal = ({ plan, onClose, onSuccess }: MiningPaymentModalProps) => {
-  const [amount, setAmount] = useState<string>(plan.minAmount.toString());
+  const [amount, setAmount] = useState<string>(plan.minInvestment.toString());
   const [loading, setLoading] = useState(false);
 
+  const numAmount = parseFloat(amount) || 0;
+  const isOutOfRange = numAmount < plan.minInvestment || (plan.maxInvestment !== null && numAmount > plan.maxInvestment);
+
+  const rangeText = plan.maxInvestment
+    ? `between ${plan.minInvestment} and ${plan.maxInvestment} USDT`
+    : `of at least ${plan.minInvestment} USDT`;
+
   const handlePayment = async () => {
-    const numAmount = parseFloat(amount);
-    if (isNaN(numAmount) || numAmount < plan.minAmount) {
-      toast.error(`Minimum amount for this plan is ${plan.minAmount} USDT`);
+    if (isOutOfRange) {
+      toast.error(`This plan accepts investments ${rangeText}.`);
       return;
     }
 
@@ -36,7 +39,9 @@ export const MiningPaymentModal = ({ plan, onClose, onSuccess }: MiningPaymentMo
         body: JSON.stringify({
           amount: numAmount,
           currency: 'USDT_TRC20',
-          network: 'TRON'
+          network: 'TRON',
+          miningPlanId: plan.id,
+          miningDuration: plan.durationDays
         }),
       });
 
@@ -58,7 +63,7 @@ export const MiningPaymentModal = ({ plan, onClose, onSuccess }: MiningPaymentMo
     }
   };
 
-  const estimatedRewards = (parseFloat(amount) || 0) * plan.rate * (plan.duration / 30);
+  const estimatedRewards = numAmount * plan.monthlyRoi;
 
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center p-6 md:p-10">
@@ -95,25 +100,50 @@ export const MiningPaymentModal = ({ plan, onClose, onSuccess }: MiningPaymentMo
                   type="number"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-5 text-2xl font-black text-white focus:outline-none focus:border-[#ff060a]/50 transition-all"
+                  className={cn(
+                    "w-full bg-white/5 border rounded-2xl px-6 py-5 text-2xl font-black text-white focus:outline-none transition-all",
+                    isOutOfRange ? "border-red-500/50" : "border-white/10 focus:border-[#ff060a]/50"
+                  )}
                   placeholder="0.00"
                 />
                 <div className="absolute right-6 top-1/2 -translate-y-1/2 text-gray-500 font-mono text-sm">USDT</div>
               </div>
-              <p className="mt-4 text-[10px] text-gray-500 flex items-center gap-2">
-                <ShieldCheck className="w-3 h-3 text-green-500" />
-                Minimum threshold: {plan.minAmount} USDT
-              </p>
+
+              <AnimatePresence mode="wait">
+                {isOutOfRange ? (
+                  <motion.p
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    className="mt-4 text-[10px] text-red-500 font-bold flex items-center gap-2"
+                  >
+                    <AlertCircle className="w-3 h-3" />
+                    This plan accepts investments {rangeText}.
+                  </motion.p>
+                ) : (
+                  <motion.p
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    className="mt-4 text-[10px] text-gray-500 flex items-center gap-2"
+                  >
+                    <ShieldCheck className="w-3 h-3 text-green-500" />
+                    Valid investment range for {plan.name}
+                  </motion.p>
+                )}
+              </AnimatePresence>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5">
-                <div className="text-[8px] font-black text-gray-500 uppercase tracking-widest mb-2">Duration</div>
-                <div className="text-lg font-black text-white">{plan.duration} Days</div>
+                <div className="text-[8px] font-black text-gray-500 uppercase tracking-widest mb-2">Investment Range</div>
+                <div className="text-sm font-black text-white">
+                  {plan.minInvestment} - {plan.maxInvestment || '∞'} <span className="text-[8px] text-gray-500">USDT</span>
+                </div>
               </div>
               <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5">
-                <div className="text-[8px] font-black text-gray-500 uppercase tracking-widest mb-2">Reward Rate</div>
-                <div className="text-lg font-black text-green-500">{(plan.rate * 100).toFixed(1)}% / Mo</div>
+                <div className="text-[8px] font-black text-gray-500 uppercase tracking-widest mb-2">Monthly ROI</div>
+                <div className="text-lg font-black text-green-500">{(plan.monthlyRoi * 100).toFixed(0)}%</div>
               </div>
             </div>
 
@@ -121,7 +151,7 @@ export const MiningPaymentModal = ({ plan, onClose, onSuccess }: MiningPaymentMo
               <div className="flex items-center justify-between mb-4">
                 <span className="text-[10px] font-black text-white uppercase tracking-widest flex items-center gap-2">
                   <Zap className="w-3 h-3 text-[#ff060a]" />
-                  Estimated Total Rewards
+                  Estimated Monthly Profit
                 </span>
                 <span className="text-xl font-black text-[#ff060a]">{estimatedRewards.toFixed(2)} USDT</span>
               </div>
@@ -136,8 +166,13 @@ export const MiningPaymentModal = ({ plan, onClose, onSuccess }: MiningPaymentMo
 
             <button
               onClick={handlePayment}
-              disabled={loading}
-              className="w-full py-6 bg-white text-black font-black text-sm uppercase tracking-[0.2em] rounded-2xl hover:bg-[#ff060a] hover:text-white transition-all shadow-[0_10px_30px_rgba(255,255,255,0.1)] flex items-center justify-center gap-3 group"
+              disabled={loading || isOutOfRange}
+              className={cn(
+                "w-full py-6 font-black text-sm uppercase tracking-[0.2em] rounded-2xl transition-all shadow-[0_10px_30px_rgba(255,255,255,0.1)] flex items-center justify-center gap-3 group",
+                isOutOfRange
+                  ? "bg-gray-800 text-gray-500 cursor-not-allowed"
+                  : "bg-white text-black hover:bg-[#ff060a] hover:text-white"
+              )}
             >
               {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : (
                 <>

@@ -5,7 +5,7 @@ import { useFrame } from '@react-three/fiber';
 import { Float, Sphere, MeshDistortMaterial, MeshWobbleMaterial, Torus, Instances, Instance, Stars } from '@react-three/drei';
 import * as THREE from 'three';
 
-export type EvolutionState = 'Seed' | 'Bronze' | 'Silver' | 'Gold' | 'Diamond' | 'Obsidian' | 'Genesis';
+export type EvolutionState = 'Seed' | 'Bronze' | 'Silver' | 'Gold' | 'Diamond' | 'Obsidian' | 'Genesis' | 'Eternal';
 
 interface WorldTreeProps {
   state: EvolutionState;
@@ -24,6 +24,7 @@ const EVOLUTION_THEMES: Record<EvolutionState, {
   Diamond: { primary: '#b9f2ff', secondary: '#00ccff', glow: '#00ccff', complexity: 4 },
   Obsidian: { primary: '#1a1a1a', secondary: '#4b0082', glow: '#9d00ff', complexity: 5 },
   Genesis: { primary: '#ffffff', secondary: '#00ffcc', glow: '#00ffcc', complexity: 6 },
+  Eternal: { primary: '#ff0000', secondary: '#000000', glow: '#ff0000', complexity: 7 },
 };
 
 export const WorldTree = ({ state }: WorldTreeProps) => {
@@ -112,15 +113,30 @@ export const WorldTree = ({ state }: WorldTreeProps) => {
       {/* Crystal Leaves / Branches */}
       {branches}
 
-      {/* Genesis Rings */}
+      {/* Genesis & Eternal Rings */}
       {theme.complexity >= 6 && (
         <group ref={ringRef}>
           <Torus args={[4, 0.05, 16, 100]} rotation={[Math.PI / 2, 0, 0]}>
-            <meshStandardMaterial color="#00ffcc" emissive="#00ffcc" emissiveIntensity={10} />
+            <meshStandardMaterial
+              color={theme.complexity >= 7 ? theme.primary : "#00ffcc"}
+              emissive={theme.complexity >= 7 ? theme.glow : "#00ffcc"}
+              emissiveIntensity={10}
+            />
           </Torus>
           <Torus args={[4.5, 0.02, 16, 100]} rotation={[Math.PI / 2.2, 0.5, 0]}>
-            <meshStandardMaterial color="#ffffff" emissive="#ffffff" emissiveIntensity={5} transparent opacity={0.5} />
+            <meshStandardMaterial
+              color={theme.complexity >= 7 ? theme.primary : "#ffffff"}
+              emissive={theme.complexity >= 7 ? theme.glow : "#ffffff"}
+              emissiveIntensity={5}
+              transparent
+              opacity={0.5}
+            />
           </Torus>
+          {theme.complexity >= 7 && (
+            <Torus args={[5, 0.01, 16, 100]} rotation={[Math.PI / 4, 0.5, 0]}>
+              <meshStandardMaterial color={theme.glow} emissive={theme.glow} emissiveIntensity={15} />
+            </Torus>
+          )}
         </group>
       )}
 

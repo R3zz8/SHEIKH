@@ -1,21 +1,45 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Zap, TrendingUp, Shield, Clock, Award, Users, Wallet, ChevronRight } from 'lucide-react';
+import { Zap, TrendingUp, Shield, Clock, Award, Users, Wallet, ChevronRight, Loader2 } from 'lucide-react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
-const data = [
-  { name: 'Mon', mined: 400 },
-  { name: 'Tue', mined: 700 },
-  { name: 'Wed', mined: 600 },
-  { name: 'Thu', mined: 900 },
-  { name: 'Fri', mined: 1100 },
-  { name: 'Sat', mined: 1300 },
-  { name: 'Sun', mined: 1500 },
-];
-
 export default function MiningDashboard() {
+  const [stats, setStats] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        const res = await fetch('/api/mining/stats');
+        const data = await res.json();
+        if (res.ok) setStats(data);
+      } catch (err) {
+        console.error('Failed to fetch stats:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchStats();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#050505] flex items-center justify-center">
+        <Loader2 className="w-12 h-12 text-[#ff060a] animate-spin" />
+      </div>
+    );
+  }
+
+  const chartData = stats?.contracts?.slice(-7).map((c: any) => ({
+    name: new Date(c.startDate).toLocaleDateString('en-US', { weekday: 'short' }),
+    mined: parseFloat(c.totalRewards) || 0
+  })) || [];
+
+  const activeMining = parseFloat(stats?.activeMining || '0').toLocaleString();
+  const totalMined = parseFloat(stats?.totalMined || '0').toLocaleString();
+
   return (
     <div className="min-h-screen bg-[#050505] text-white pt-24 pb-20 px-6 md:px-10">
       <div className="max-w-7xl mx-auto">
@@ -44,9 +68,9 @@ export default function MiningDashboard() {
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           {[
-            { label: 'Total Mined', value: '24,318.77', unit: 'TRX', icon: Zap, color: '#ff060a' },
-            { label: 'Active Hashrate', value: '839.25', unit: 'TH/s', icon: TrendingUp, color: '#00ffff' },
-            { label: 'Pending Rewards', value: '142.50', unit: 'TRX', icon: Clock, color: '#ffae00' },
+            { label: 'Total Mined', value: totalMined, unit: 'USDT', icon: Zap, color: '#ff060a' },
+            { label: 'Active Mining', value: activeMining, unit: 'USDT', icon: TrendingUp, color: '#00ffff' },
+            { label: 'Active Contracts', value: stats?.activeContractsCount || 0, unit: 'PLANS', icon: Clock, color: '#ffae00' },
             { label: 'Vault Security', value: '99.9%', unit: 'SLA', icon: Shield, color: '#00ffcc' },
           ].map((stat, i) => (
             <motion.div
@@ -91,7 +115,15 @@ export default function MiningDashboard() {
             </div>
             <div className="h-[350px] w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={data}>
+                <AreaChart data={chartData.length > 0 ? chartData : [
+                  { name: 'Mon', mined: 0 },
+                  { name: 'Tue', mined: 0 },
+                  { name: 'Wed', mined: 0 },
+                  { name: 'Thu', mined: 0 },
+                  { name: 'Fri', mined: 0 },
+                  { name: 'Sat', mined: 0 },
+                  { name: 'Sun', mined: 0 },
+                ]}>
                   <defs>
                     <linearGradient id="colorMined" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor="#ff060a" stopOpacity={0.3}/>

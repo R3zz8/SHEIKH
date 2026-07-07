@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { NOWPaymentsService } from '@/lib/services/nowpayments-service';
 import { BalanceService } from '@/lib/services/balance-service';
+import { MiningService } from '@/lib/services/mining-service';
+import { MINING_PLANS } from '@/lib/constants/mining-plans';
 
 /**
  * NOWPayments IPN Webhook Handler
@@ -170,6 +172,21 @@ export async function POST(req: NextRequest) {
                         body,
                         tx
                     );
+                }
+
+                // 8. Auto-activate Mining Contract if applicable
+                const metadata = session.metadata as any;
+                if (metadata?.miningPlanId) {
+                    const plan = MINING_PLANS.find(p => p.id === metadata.miningPlanId);
+                    if (plan) {
+                        await MiningService.activateContract(
+                            session.userId,
+                            plan.name,
+                            receivedAmount,
+                            plan.durationDays,
+                            plan.monthlyRoi
+                        );
+                    }
                 }
 
                 // Finalize Webhook status
