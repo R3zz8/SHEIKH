@@ -8,6 +8,8 @@ export const createPaymentSchema = z.object({
     }),
   currency: z.enum(['USDT_TRC20', 'USDT_ERC20']).default('USDT_TRC20'),
   network: z.enum(['TRON', 'ETHEREUM']).default('TRON'),
+  miningPlanId: z.string().optional(),
+  miningDuration: z.number().optional(),
 });
 
 export type CreatePaymentInput = z.infer<typeof createPaymentSchema>;

@@ -10,31 +10,27 @@ import * as THREE from 'three';
 import { WorldTree, type EvolutionState } from './WorldTree/WorldTree';
 import { MiningPaymentModal } from './MiningPaymentModal';
 import Link from 'next/link';
+import { MINING_PLANS } from '@/lib/constants/mining-plans';
+import type { MiningPlan } from '@/lib/constants/mining-plans';
 
 interface WorldTreeExperienceProps {
   onClose: () => void;
 }
 
-const MINING_PLANS = [
-  { name: 'Seed', rate: 0.05, duration: 30, minAmount: 100 },
-  { name: 'Bronze', rate: 0.08, duration: 60, minAmount: 500 },
-  { name: 'Silver', rate: 0.12, duration: 90, minAmount: 1000 },
-  { name: 'Gold', rate: 0.18, duration: 180, minAmount: 5000 },
-  { name: 'Diamond', rate: 0.25, duration: 360, minAmount: 10000 },
-  { name: 'Obsidian', rate: 0.35, duration: 360, minAmount: 50000 },
-  { name: 'Genesis', rate: 0.50, duration: 720, minAmount: 100000 },
-];
-
 export const WorldTreeExperience = ({ onClose }: WorldTreeExperienceProps) => {
   const [activeState, setActiveState] = useState<EvolutionState>('Seed');
   const [showPlans, setShowPlans] = useState(false);
-  const [selectedPlan, setSelectedPlan] = useState<typeof MINING_PLANS[0] | null>(null);
+  const [selectedPlan, setSelectedPlan] = useState<MiningPlan | null>(null);
 
-  const states: EvolutionState[] = ['Seed', 'Bronze', 'Silver', 'Gold', 'Diamond', 'Obsidian', 'Genesis'];
+  const states: EvolutionState[] = ['Seed', 'Bronze', 'Silver', 'Gold', 'Diamond', 'Obsidian', 'Genesis', 'Eternal'];
 
-  const handlePlanClick = (plan: typeof MINING_PLANS[0]) => {
+  const handlePlanClick = (plan: MiningPlan) => {
     setSelectedPlan(plan);
-    setActiveState(plan.name as EvolutionState);
+    // Map Plan 1-8 to Evolution States
+    const planIndex = MINING_PLANS.findIndex(p => p.id === plan.id);
+    if (planIndex !== -1 && states[planIndex]) {
+      setActiveState(states[planIndex]);
+    }
   };
 
   return (
@@ -122,10 +118,16 @@ export const WorldTreeExperience = ({ onClose }: WorldTreeExperienceProps) => {
             </h1>
 
             <div className="grid grid-cols-4 gap-2 mb-12">
-              {states.map((s) => (
+              {states.map((s, idx) => (
                 <button
                   key={s}
-                  onClick={() => setActiveState(s)}
+                  onClick={() => {
+                    setActiveState(s);
+                    // Also select the corresponding plan if possible to show info
+                    if (MINING_PLANS[idx]) {
+                      // We don't necessarily want to open the modal, just highlight
+                    }
+                  }}
                   className={cn(
                     "px-3 py-2 text-[8px] font-bold uppercase tracking-widest border rounded transition-all",
                     activeState === s
@@ -181,23 +183,25 @@ export const WorldTreeExperience = ({ onClose }: WorldTreeExperienceProps) => {
             <div className="space-y-4">
               {MINING_PLANS.map((plan) => (
                 <button
-                  key={plan.name}
+                  key={plan.id}
                   onClick={() => handlePlanClick(plan)}
                   className="w-full p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-[#ff060a]/30 hover:bg-[#ff060a]/5 transition-all text-left group"
                 >
                   <div className="flex justify-between items-start mb-4">
                     <div>
-                      <div className="text-[#ff060a] text-[8px] font-black tracking-widest uppercase mb-1">{plan.duration} Days Lock</div>
+                      <div className="text-[#ff060a] text-[8px] font-black tracking-widest uppercase mb-1">{plan.durationDays} Days Lock</div>
                       <div className="text-lg font-black text-white group-hover:text-[#ff060a] transition-colors">{plan.name} Reactor</div>
                     </div>
                     <div className="text-right">
-                      <div className="text-green-500 text-sm font-black">+{(plan.rate * 100).toFixed(0)}%</div>
+                      <div className="text-green-500 text-sm font-black">+{(plan.monthlyRoi * 100).toFixed(0)}%</div>
                       <div className="text-[8px] text-gray-500 uppercase font-bold tracking-widest">Monthly</div>
                     </div>
                   </div>
                   <div className="flex justify-between items-center text-[10px]">
-                    <span className="text-gray-500 font-bold uppercase tracking-widest">Min. Amount</span>
-                    <span className="text-white font-black">{plan.minAmount} USDT</span>
+                    <span className="text-gray-500 font-bold uppercase tracking-widest">Range</span>
+                    <span className="text-white font-black">
+                      {plan.minInvestment} - {plan.maxInvestment || '∞'} USDT
+                    </span>
                   </div>
                 </button>
               ))}

@@ -40,7 +40,9 @@ export class MiningService {
     });
 
     for (const contract of activeContracts) {
-      const rewardAmount = new Decimal(contract.amount.toString()).mul(new Decimal(contract.rewardRate.toString()));
+      // Calculate daily reward: (Monthly Rate / 30) * amount
+      const dailyRate = new Decimal(contract.rewardRate.toString()).div(new Decimal(30));
+      const rewardAmount = new Decimal(contract.amount.toString()).mul(dailyRate);
 
       await prisma.$transaction([
         // Update contract stats
