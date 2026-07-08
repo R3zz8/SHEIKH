@@ -16,6 +16,7 @@ import GlobalSearch from '@/components/search/GlobalSearch';
 import ShortcutGrid from '@/components/ShortcutGrid';
 import PortfolioSummary from '@/components/home/PortfolioSummary';
 import ReferralMobileCard from '@/components/referral/ReferralMobileCard';
+import { MarketIntelligenceSystem } from '@/components/market/MarketIntelligenceSystem';
 import { cn } from '@/lib/utils';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -93,6 +94,9 @@ export default function Home() {
         <div className="pb-12">
             <PremiumMiningBanner />
         </div>
+
+        {/* 5.1 Market Intelligence System (Flagship Feature) */}
+        <MarketIntelligenceSystem />
 
         {/* 6. Desktop Shortcut Grid (Visible only on desktop, below Hero) */}
         <div className="hidden lg:block -mt-32">
