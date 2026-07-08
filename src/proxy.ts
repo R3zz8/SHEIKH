@@ -110,7 +110,8 @@ export async function proxy(request: NextRequest) {
       pathname.startsWith('/api/amazing-deals') ||
       pathname.startsWith('/api/units') ||
       pathname.startsWith('/api/og') ||
-      pathname.startsWith('/api/mobile-carousel')
+      pathname.startsWith('/api/mobile-carousel') ||
+      pathname.startsWith('/api/market')
     )
   ) {
     const response = NextResponse.next();
