@@ -20,8 +20,8 @@
   "scripts": {
     "dev": "next dev",
     "dev:turbo": "next dev --turbo",
-    "build": "pnpm generate && next build",
-    "build:turbo": "pnpm generate && next build --turbo",
+    "build": "next build",
+    "build:turbo": "next build --turbo",
     "start": "node .next/standalone/server.js",
     "start:next": "next start",
     "lint": "next lint",
