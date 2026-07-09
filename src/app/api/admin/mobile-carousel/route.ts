@@ -16,7 +16,7 @@ const carouselSchema = z.object({
 
 export async function GET(req: NextRequest) {
   if (process.env.NODE_ENV === 'development') {
-    console.log('Health-check log: GET /api/admin/mobile-carousel');
+    process.env.NODE_ENV === "development" && console.log('Health-check log: GET /api/admin/mobile-carousel');
   }
 
   try {
@@ -41,7 +41,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
    if (process.env.NODE_ENV === 'development') {
-    console.log('Health-check log: POST /api/admin/mobile-carousel');
+    process.env.NODE_ENV === "development" && console.log('Health-check log: POST /api/admin/mobile-carousel');
   }
 
   try {

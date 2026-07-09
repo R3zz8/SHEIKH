@@ -34,11 +34,11 @@ export const useCart = () => {
   } = useQuery({
     queryKey: ['cart', user?.id],
     queryFn: async () => {
-      console.log('🛒 Fetching cart data...');
-      console.log('👤 User:', user?.email);
+      process.env.NODE_ENV === "development" && console.log('🛒 Fetching cart data...');
+      process.env.NODE_ENV === "development" && console.log('👤 User:', user?.email);
 
       if (!user) {
-        console.log('❌ No user found, returning empty cart');
+        process.env.NODE_ENV === "development" && console.log('❌ No user found, returning empty cart');
         return [];
       }
 
@@ -48,11 +48,11 @@ export const useCart = () => {
         },
         credentials: 'include', // Include cookies in the request
       });
-      console.log('📡 Cart API response status:', res.status);
+      process.env.NODE_ENV === "development" && console.log('📡 Cart API response status:', res.status);
 
       if (!res.ok) {
         if (res.status === 401) {
-          console.log('❌ User not authenticated, returning empty cart');
+          process.env.NODE_ENV === "development" && console.log('❌ User not authenticated, returning empty cart');
           return [];
         }
         console.error('❌ Failed to fetch cart:', res.status, res.statusText);
@@ -60,7 +60,7 @@ export const useCart = () => {
       }
 
       const cartData = await res.json();
-      console.log('✅ Cart data fetched:', cartData);
+      process.env.NODE_ENV === "development" && console.log('✅ Cart data fetched:', cartData);
       return cartData;
     },
     staleTime: 30 * 1000, // Cache for 30 seconds (cart changes frequently)
@@ -73,7 +73,7 @@ export const useCart = () => {
   // Add to cart mutation with optimistic updates
   const addToCartMutation = useMutation({
     mutationFn: async ({ productId, unitId, quantity = 1 }: AddToCartParams) => {
-      console.log('🛒 Adding to cart:', { productId, unitId, quantity });
+      process.env.NODE_ENV === "development" && console.log('🛒 Adding to cart:', { productId, unitId, quantity });
 
       const res = await fetch('/api/cart', {
         method: 'POST',
@@ -82,7 +82,7 @@ export const useCart = () => {
         body: JSON.stringify({ productId, unitId, quantity }),
       });
 
-      console.log('📡 Add to cart API response status:', res.status);
+      process.env.NODE_ENV === "development" && console.log('📡 Add to cart API response status:', res.status);
 
       if (!res.ok) {
         const errorData = await res.json();
@@ -97,11 +97,11 @@ export const useCart = () => {
       }
 
       const result = await res.json();
-      console.log('✅ Add to cart successful:', result);
+      process.env.NODE_ENV === "development" && console.log('✅ Add to cart successful:', result);
       return result;
     },
     onMutate: async ({ productId, unitId, quantity = 1 }) => {
-      console.log('🔄 Optimistic update for:', { productId, unitId, quantity });
+      process.env.NODE_ENV === "development" && console.log('🔄 Optimistic update for:', { productId, unitId, quantity });
 
       // Cancel any outgoing refetches
       await queryClient.cancelQueries({ queryKey: ['cart'] });
@@ -125,11 +125,11 @@ export const useCart = () => {
             ...updatedCart[existingItemIndex],
             quantity: updatedCart[existingItemIndex].quantity + quantity,
           };
-          console.log('🔄 Updated existing item in cart');
+          process.env.NODE_ENV === "development" && console.log('🔄 Updated existing item in cart');
           return updatedCart;
         } else {
           // Add new item (we'll need to fetch the product data)
-          console.log('🔄 Adding new item to cart (will be updated with server response)');
+          process.env.NODE_ENV === "development" && console.log('🔄 Adding new item to cart (will be updated with server response)');
           return old;
         }
       });
@@ -168,7 +168,7 @@ export const useCart = () => {
       toast.error(error.message || 'Failed to add to cart');
     },
     onSuccess: (data) => {
-      console.log('✅ Add to cart mutation success:', data);
+      process.env.NODE_ENV === "development" && console.log('✅ Add to cart mutation success:', data);
       // Update cart with server response
       queryClient.setQueryData(['cart'], (old: any) => {
         if (!old) return [data];
@@ -181,11 +181,11 @@ export const useCart = () => {
           // Replace existing item
           const updatedCart = [...old];
           updatedCart[existingItemIndex] = data;
-          console.log('🔄 Replaced existing item in cart');
+          process.env.NODE_ENV === "development" && console.log('🔄 Replaced existing item in cart');
           return updatedCart;
         } else {
           // Add new item
-          console.log('🔄 Added new item to cart');
+          process.env.NODE_ENV === "development" && console.log('🔄 Added new item to cart');
           return [data, ...old];
         }
       });
@@ -193,7 +193,7 @@ export const useCart = () => {
       toast.success('Added to cart successfully!');
     },
     onSettled: () => {
-      console.log('🔄 Add to cart mutation settled, invalidating queries');
+      process.env.NODE_ENV === "development" && console.log('🔄 Add to cart mutation settled, invalidating queries');
       // Always refetch after error or success
       queryClient.invalidateQueries({ queryKey: ['cart'] });
     },
@@ -202,7 +202,7 @@ export const useCart = () => {
   // Update cart item quantity
   const updateCartItemMutation = useMutation({
     mutationFn: async ({ cartItemId, quantity }: UpdateCartItemParams) => {
-      console.log('🛒 Updating cart item:', { cartItemId, quantity });
+      process.env.NODE_ENV === "development" && console.log('🛒 Updating cart item:', { cartItemId, quantity });
 
       const res = await fetch('/api/cart', {
         method: 'PUT',
@@ -268,7 +268,7 @@ export const useCart = () => {
   // Remove from cart mutation
   const removeCartItemMutation = useMutation({
     mutationFn: async ({ cartItemId }: RemoveFromCartParams) => {
-      console.log('🛒 Removing cart item:', cartItemId);
+      process.env.NODE_ENV === "development" && console.log('🛒 Removing cart item:', cartItemId);
 
       const res = await fetch('/api/cart', {
         method: 'DELETE',
@@ -372,7 +372,7 @@ export const useCart = () => {
 
     // Log cart state for debugging (only in development)
     if (process.env.NODE_ENV === 'development') {
-      console.log('🛒 Cart state:', { cart, cartTotals, isLoading, error });
+      process.env.NODE_ENV === "development" && console.log('🛒 Cart state:', { cart, cartTotals, isLoading, error });
     }
 
   // Increment quantity helper

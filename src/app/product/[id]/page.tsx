@@ -153,7 +153,7 @@ async function page({ params }: { params: Promise<{ id: string }> }) {
         const data = await params;
         const { id } = data;
 
-        console.log('Product page: Fetching product with ID:', id);
+        process.env.NODE_ENV === "development" && console.log('Product page: Fetching product with ID:', id);
 
         const [product, allProducts] = await Promise.all([
             getProduct(id),

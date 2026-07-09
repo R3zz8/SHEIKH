@@ -17,10 +17,10 @@ export async function initializeWallet(): Promise<WalletConfig> {
 
   // Generate a new mnemonic. This should be done in a secure, offline environment.
   const mnemonic = generateMnemonic();
-  console.log('Generated Mnemonic:', mnemonic);
-  console.log('---');
-  console.log('IMPORTANT: Store this mnemonic in a secure, offline location. It will not be shown again.');
-  console.log('---');
+  process.env.NODE_ENV === "development" && console.log('Generated Mnemonic:', mnemonic);
+  process.env.NODE_ENV === "development" && console.log('---');
+  process.env.NODE_ENV === "development" && console.log('IMPORTANT: Store this mnemonic in a secure, offline location. It will not be shown again.');
+  process.env.NODE_ENV === "development" && console.log('---');
 
   // Get the master xpub from the mnemonic.
   const xpub = getMasterXpub(mnemonic, 0);

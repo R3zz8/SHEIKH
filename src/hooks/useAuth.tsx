@@ -91,7 +91,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     // Check authentication status on mount
     useEffect(() => {
-        console.log('[DEBUG] useAuth: Initial checkAuth');
+        process.env.NODE_ENV === "development" && console.log('[DEBUG] useAuth: Initial checkAuth');
         checkAuth();
     }, [checkAuth]);
 
@@ -297,9 +297,9 @@ export function useRequireAuth() {
     const router = useRouter();
 
     useEffect(() => {
-        console.log('[DEBUG] useRequireAuth hook state:', { loading, hasUser: !!user });
+        process.env.NODE_ENV === "development" && console.log('[DEBUG] useRequireAuth hook state:', { loading, hasUser: !!user });
         if (!loading && !user) {
-            console.log('[DEBUG] useRequireAuth: Redirecting to /login');
+            process.env.NODE_ENV === "development" && console.log('[DEBUG] useRequireAuth: Redirecting to /login');
             router.push('/login');
         }
     }, [user, loading, router]);

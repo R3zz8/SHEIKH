@@ -17,7 +17,7 @@ export async function cleanupExpiredVerificationCodes(): Promise<void> {
     });
 
     if (result.count > 0) {
-      console.log(`Cleaned up ${result.count} expired verification codes`);
+      process.env.NODE_ENV === "development" && console.log(`Cleaned up ${result.count} expired verification codes`);
     }
   } catch (error) {
     // Silently fail during build - database may not be available

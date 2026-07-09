@@ -21,7 +21,7 @@ export class MonitorEngine {
 
   public async runAll() {
     const startTime = new Date();
-    console.log(`[MonitorEngine] Starting run at ${startTime.toISOString()}`);
+    process.env.NODE_ENV === "development" && console.log(`[MonitorEngine] Starting run at ${startTime.toISOString()}`);
 
     await AuditLogger.log({
       action: 'MONITOR_RUN_STARTED',
@@ -32,7 +32,7 @@ export class MonitorEngine {
 
     for (const monitor of this.monitors) {
       try {
-        console.log(`[MonitorEngine] Running monitor for ${monitor.network}`);
+        process.env.NODE_ENV === "development" && console.log(`[MonitorEngine] Running monitor for ${monitor.network}`);
         await monitor.processPending();
         await monitor.processConfirming();
         results[monitor.network] = 'SUCCESS';
@@ -49,7 +49,7 @@ export class MonitorEngine {
 
     const endTime = new Date();
     const duration = endTime.getTime() - startTime.getTime();
-    console.log(`[MonitorEngine] Run finished at ${endTime.toISOString()}. Duration: ${duration}ms`);
+    process.env.NODE_ENV === "development" && console.log(`[MonitorEngine] Run finished at ${endTime.toISOString()}. Duration: ${duration}ms`);
 
     await AuditLogger.log({
       action: 'MONITOR_RUN_COMPLETED',

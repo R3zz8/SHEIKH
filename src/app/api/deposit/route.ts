@@ -26,12 +26,12 @@ export async function POST(req: NextRequest) {
             }
 
             const amount = Number(body.amount);
-            if (amount < plan.minInvestment || (plan.maxInvestment && amount > plan.maxInvestment)) {
-                const rangeMsg = plan.maxInvestment
-                    ? `between ${plan.minInvestment} and ${plan.maxInvestment} USDT`
-                    : `of at least ${plan.minInvestment} USDT`;
+            if (amount < plan.minAmount || (plan.maxAmount && amount > plan.maxAmount)) {
+                const rangeMsg = plan.maxAmount
+                    ? `between ${plan.minAmount} and ${plan.maxAmount} USDT`
+                    : `of at least ${plan.minAmount} USDT`;
                 return NextResponse.json({
-                    error: `This plan accepts investments ${rangeMsg}.`
+                    error: `This plan accepts mining amounts ${rangeMsg}.`
                 }, { status: 400 });
             }
         }

@@ -44,21 +44,21 @@ The system supports three token types for backward compatibility and enhanced se
 - **Lifetime**: 15 minutes
 - **Cookie Name**: `access-token`
 - **Purpose**: Primary authentication token for API requests
-- **Audience**: `sheikh-shop-users`
+- **Audience**: `crypto-vault-users`
 - **Usage**: Used first in authentication checks
 
 ### 2. Refresh Token (`refresh-token`)
 - **Lifetime**: 7 days
 - **Cookie Name**: `refresh-token`
 - **Purpose**: Long-lived token for refreshing access tokens
-- **Audience**: `sheikh-shop-refresh`
+- **Audience**: `crypto-vault-refresh`
 - **Usage**: Fallback when access token expires or is missing
 
 ### 3. Session Token (`session-token`) - Legacy
 - **Lifetime**: 7 days
 - **Cookie Name**: `session-token`
 - **Purpose**: Legacy token for backward compatibility
-- **Audience**: `sheikh-shop-users`
+- **Audience**: `crypto-vault-users`
 - **Usage**: Last fallback for legacy authentication
 
 ## Cookie Behavior
@@ -197,7 +197,7 @@ async function getUserIdFromToken(request: NextRequest): Promise<string | null> 
 1. **Blacklist Check**: Verify token is not blacklisted
 2. **Signature Verification**: Verify token signature with `JWT_SECRET`
 3. **Expiration Check**: Verify token has not expired
-4. **Issuer/Audience Check**: Verify `iss: 'sheikh-shop'` and `aud: 'sheikh-shop-users'`
+4. **Issuer/Audience Check**: Verify `iss: 'crypto-vault'` and `aud: 'crypto-vault-users'`
 
 ### Error Types
 

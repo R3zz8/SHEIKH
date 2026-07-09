@@ -139,7 +139,7 @@ export function generateHreflangPaths(pathname: string): Record<string, string> 
   
   supportedLanguages.forEach(({ code }) => {
     const localizedPath = getLocalizedPath(pathname, code);
-    hreflang[code] = `${process.env.NEXT_PUBLIC_APP_URL || 'https://cryptovault.com'}${localizedPath}`;
+    hreflang[code] = `${process.env.NEXT_PUBLIC_APP_URL || 'https://cryptovault.pro'}${localizedPath}`;
   });
   
   return hreflang;

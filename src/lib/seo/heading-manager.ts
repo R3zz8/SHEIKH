@@ -110,8 +110,8 @@ export function manageHeadings(htmlContent: string): string {
 
   // Development-only logging
   if (process.env.NODE_ENV === 'development') {
-    console.log('[Heading Manager] Processed content. Seen H2s:', seenH2s);
-    console.log('[Heading Manager] Processed content. Seen H3s:', seenH3s);
+    process.env.NODE_ENV === "development" && console.log('[Heading Manager] Processed content. Seen H2s:', seenH2s);
+    process.env.NODE_ENV === "development" && console.log('[Heading Manager] Processed content. Seen H3s:', seenH3s);
   }
 
   return processedHtml;
@@ -172,7 +172,7 @@ export function dedupeHeadings(
   }
 
   if (process.env.NODE_ENV === 'development') {
-    console.log(
+    process.env.NODE_ENV === "development" && console.log(
       `[Heading Manager] Deduplicated headings for slug "${pageSlug}".`,
       finalHeadings
     );

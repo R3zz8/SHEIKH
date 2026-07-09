@@ -107,9 +107,9 @@ export function getProductSEO(
   }
 
   if (process.env.NODE_ENV === 'development') {
-    console.log(`[SEO Debug] Product "${product.name}" metadata generated:`);
-    console.log(`  - Title: Using ${titleSource} layer.`);
-    console.log(`  - Description: Using ${descriptionSource} layer.`);
+    process.env.NODE_ENV === "development" && console.log(`[SEO Debug] Product "${product.name}" metadata generated:`);
+    process.env.NODE_ENV === "development" && console.log(`  - Title: Using ${titleSource} layer.`);
+    process.env.NODE_ENV === "development" && console.log(`  - Description: Using ${descriptionSource} layer.`);
   }
   
   // H1 Content: h1Override > seoTitle > product.name

@@ -13,12 +13,12 @@ export interface CryptoCoreProps {
 
 function Core() {
   const ref = useRef<THREE.Group>(null!);
-  console.log('[CryptoCore] Core component mounted');
+  process.env.NODE_ENV === "development" && console.log('[CryptoCore] Core component mounted');
 
   useFrame(() => {
     // This log is intentionally commented out as it's too noisy for production,
     // but is useful for debugging.
-    // console.log('[CryptoCore] useFrame tick');
+    // process.env.NODE_ENV === "development" && console.log('[CryptoCore] useFrame tick');
   });
 
   return (
@@ -65,12 +65,12 @@ export default function CryptoCore({
   intensity = 1,
   enableControls = false,
 }: CryptoCoreProps) {
-  console.log('[CryptoCore] CryptoCore component mounted');
+  process.env.NODE_ENV === "development" && console.log('[CryptoCore] CryptoCore component mounted');
 
   return (
     <Canvas
       onCreated={({ gl }) => {
-        console.log('[CryptoCore] Canvas created', gl);
+        process.env.NODE_ENV === "development" && console.log('[CryptoCore] Canvas created', gl);
       }}
       camera={{ position: [0, 0, 6], fov: 45 }}
       dpr={[1, 2]}

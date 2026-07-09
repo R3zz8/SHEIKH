@@ -111,6 +111,6 @@ export abstract class BaseMonitor {
       });
     });
 
-    console.log(`[BaseMonitor] Payment ${paymentId} finalized and credited.`);
+    process.env.NODE_ENV === "development" && console.log(`[BaseMonitor] Payment ${paymentId} finalized and credited.`);
   }
 }

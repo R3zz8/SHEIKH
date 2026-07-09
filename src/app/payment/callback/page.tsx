@@ -51,7 +51,7 @@ export default function PaymentCallbackPage() {
 
   const verifyPayment = async (authority: string, status: string | null) => {
     try {
-      console.log('[Payment Callback] Verifying payment:', { authority, status });
+      process.env.NODE_ENV === "development" && console.log('[Payment Callback] Verifying payment:', { authority, status });
 
       // Call verification API
       const verifyResponse = await fetch('/api/payment/verify', {
@@ -106,7 +106,7 @@ export default function PaymentCallbackPage() {
             });
             // Don't fail the whole flow if saving fails - payment is still verified
           } else {
-            console.log('[Payment Callback] Transaction saved successfully');
+            process.env.NODE_ENV === "development" && console.log('[Payment Callback] Transaction saved successfully');
             toast.success('Transaction saved to database', {
               duration: 3000,
             });

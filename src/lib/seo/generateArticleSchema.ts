@@ -20,8 +20,8 @@ export function generateArticleSchema(
   options: ArticleSchemaOptions = {}
 ): Record<string, any> {
   const {
-    baseUrl = 'https://cryptovault.com',
-    logoUrl = 'https://cryptovault.com/logo.png',
+    baseUrl = 'https://cryptovault.pro',
+    logoUrl = 'https://cryptovault.pro/logo.png',
     organizationName = 'Crypto Vault'
   } = options;
 
@@ -128,7 +128,7 @@ export function generateFAQSchema(faqs: Array<{ question: string; answer: string
  */
 export function generateBreadcrumbSchema(
   breadcrumbs: Array<{ name: string; url: string }>,
-  baseUrl: string = 'https://cryptovault.com'
+  baseUrl: string = 'https://cryptovault.pro'
 ): Record<string, any> {
   if (!breadcrumbs || breadcrumbs.length === 0) {
     return {};
@@ -154,7 +154,7 @@ export function generateWebPageSchema(
   options: ArticleSchemaOptions = {}
 ): Record<string, any> {
   const {
-    baseUrl = 'https://cryptovault.com',
+    baseUrl = 'https://cryptovault.pro',
     organizationName = 'Crypto Vault'
   } = options;
 

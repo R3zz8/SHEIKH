@@ -1,8 +1,8 @@
 {
-  "name": "digitalshop",
-  "version": "0.1.0",
+  "name": "crypto-vault",
+  "version": "1.0.0",
   "private": true,
-  "description": "Premium luxury e-commerce platform with advanced security and performance optimizations",
+  "description": "Crypto Vault - Premium Crypto Mining and Financial Platform",
   "keywords": [
     "ecommerce",
     "luxury",
@@ -20,10 +20,10 @@
   "scripts": {
     "dev": "next dev",
     "dev:turbo": "next dev --turbo",
-    "build": "pnpm generate && next build --turbo",
-    "build:webpack": "pnpm generate && next build",
-    "start": "next start",
-    "prod": "next build && next start",
+    "build": "pnpm generate && next build",
+    "build:turbo": "pnpm generate && next build --turbo",
+    "start": "node .next/standalone/server.js",
+    "start:next": "next start",
     "lint": "next lint",
     "lint:fix": "next lint --fix",
     "type-check": "tsc --noEmit --skipLibCheck",

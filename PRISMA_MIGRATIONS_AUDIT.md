@@ -29,7 +29,7 @@ Database schema is up to date!
 | `20250204184149` | test3                                | Create Image table with Product relation             | ✅ Applied | Low        |
 | `20250306150933` | test2                                | Modify Product name column type                      | ✅ Applied | Low        |
 | `20250314091755` | test4                                | Create CartItem table                                | ✅ Applied | Low        |
-| `20250715064439` | new_sheikh                           | Update ProductCategory enum values                   | ✅ Applied | Low        |
+| `20250715064439` | new_crypto_vault                           | Update ProductCategory enum values                   | ✅ Applied | Low        |
 | `20250721193002` | add_user_model                       | Create User table with basic auth                    | ✅ Applied | Low        |
 | `20250724132914` | add_email_verified                   | Add email verification fields to User                | ✅ Applied | Low        |
 | `20250726115258` | add_system_user_fields               | Add UserRole enum, enhance User table                | ✅ Applied | Low        |
@@ -179,13 +179,13 @@ pg_dump "$DATABASE_URL" \
   --clean \
   --no-owner \
   --no-privileges \
-  --file="sheikh-shop-backup-$(date +%Y%m%d-%H%M%S).sql"
+  --file="crypto-vault-backup-$(date +%Y%m%d-%H%M%S).sql"
 
 # Create schema-only backup
 pg_dump "$DATABASE_URL" \
   --schema-only \
   --verbose \
-  --file="sheikh-shop-schema-backup-$(date +%Y%m%d-%H%M%S).sql"
+  --file="crypto-vault-schema-backup-$(date +%Y%m%d-%H%M%S).sql"
 ```
 
 #### 2. Git Snapshot

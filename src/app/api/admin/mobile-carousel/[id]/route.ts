@@ -16,7 +16,7 @@ const carouselSchema = z.object({
 
 export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
   if (process.env.NODE_ENV === 'development') {
-    console.log(`Health-check log: PUT /api/admin/mobile-carousel/${params.id}`);
+    process.env.NODE_ENV === "development" && console.log(`Health-check log: PUT /api/admin/mobile-carousel/${params.id}`);
   }
 
   try {
@@ -55,7 +55,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 
 export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
   if (process.env.NODE_ENV === 'development') {
-    console.log(`Health-check log: DELETE /api/admin/mobile-carousel/${params.id}`);
+    process.env.NODE_ENV === "development" && console.log(`Health-check log: DELETE /api/admin/mobile-carousel/${params.id}`);
   }
 
   try {

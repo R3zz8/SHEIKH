@@ -118,7 +118,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Log the metric (in production, store in database)
-        console.log('Web Vital recorded:', { name, value, rating, delta, id, timestamp: new Date().toISOString() });
+        process.env.NODE_ENV === "development" && console.log('Web Vital recorded:', { name, value, rating, delta, id, timestamp: new Date().toISOString() });
 
         // Return success
         return NextResponse.json({

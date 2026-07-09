@@ -35,7 +35,7 @@ Disallow: /forgot-password
 Disallow: /test-userbadge
 
 # Host
-Host: https://sheikhshops.com
+Host: https://cryptovault.pro
 
 # Sitemaps
-Sitemap: https://sheikhshops.com/sitemap.xml
+Sitemap: https://cryptovault.pro/sitemap.xml

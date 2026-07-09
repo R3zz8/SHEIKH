@@ -42,7 +42,7 @@ export const generateOrganizationSchema = () => ({
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'customer service',
-    email: 'support@cryptovault.com',
+    email: 'support@cryptovault.pro',
   },
   sameAs: [
     'https://www.facebook.com/cryptovault',

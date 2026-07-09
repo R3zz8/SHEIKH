@@ -47,9 +47,9 @@ export async function generateMetadata({ params }: ArticlePageProps) {
     const keywords = article.keywords && article.keywords.length > 0 ? article.keywords : article.tags || [];
 
     if (process.env.NODE_ENV === 'development') {
-        console.log(`[SEO Debug] Generating metadata for article: "${article.title}"`);
-        if (!article.metaTitle) console.log(`  - Title: Fallback to article title.`);
-        if (!article.metaDescription) console.log(`  - Description: Fallback to summary or content.`);
+        process.env.NODE_ENV === "development" && console.log(`[SEO Debug] Generating metadata for article: "${article.title}"`);
+        if (!article.metaTitle) process.env.NODE_ENV === "development" && console.log(`  - Title: Fallback to article title.`);
+        if (!article.metaDescription) process.env.NODE_ENV === "development" && console.log(`  - Description: Fallback to summary or content.`);
     }
 
     const baseSEO = generatePageSEO({
@@ -142,8 +142,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     const structuredData = generateCompleteArticleSchema(article, {
         faqs: faqs.length > 0 ? faqs : undefined,
         breadcrumbs,
-        baseUrl: 'https://cryptovault.com',
-        logoUrl: 'https://cryptovault.com/logo.png',
+        baseUrl: 'https://cryptovault.pro',
+        logoUrl: 'https://cryptovault.pro/logo.png',
         organizationName: 'Crypto Vault'
     });
 
@@ -337,7 +337,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                                             </div>
                                             <SocialSharing
                                                 title={article.title}
-                                                url={`https://cryptovault.com/article/${article.slug}`}
+                                                url={`https://cryptovault.pro/article/${article.slug}`}
                                                 summary={article.summary}
                                             />
                                         </div>

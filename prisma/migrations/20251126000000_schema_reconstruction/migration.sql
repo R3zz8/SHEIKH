@@ -23,7 +23,7 @@ CREATE TYPE "CommentStatus" AS ENUM ('PENDING', 'APPROVED', 'REJECTED');
 CREATE TYPE "OrderStatus" AS ENUM ('PENDING', 'COMPLETED', 'CANCELLED');
 
 -- CreateEnum
-CREATE TYPE "ProductCategoryType" AS ENUM ('SheikhFood', 'SheikhTech');
+CREATE TYPE "ProductCategoryType" AS ENUM ('CryptoFood', 'CryptoTech');
 
 -- CreateEnum
 CREATE TYPE "DiscountType" AS ENUM ('PERCENTAGE', 'FIXED');
@@ -139,7 +139,7 @@ CREATE TABLE "Product" (
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
     "status" "ProductStatus" NOT NULL DEFAULT 'ACTIVE',
-    "categoryType" "ProductCategoryType" NOT NULL DEFAULT 'SheikhFood',
+    "categoryType" "ProductCategoryType" NOT NULL DEFAULT 'CryptoFood',
     "slug" TEXT,
     "seoTitle" VARCHAR(60),
     "seoDescription" VARCHAR(160),

@@ -28,7 +28,7 @@ RESEND_API_KEY=your_resend_api_key_here
 EMAIL_FROM=noreply@yourdomain.com
 
 # Database (existing)
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/sheikh_shop"
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/crypto_vault"
 ```
 
 ### 3. Resend API Setup

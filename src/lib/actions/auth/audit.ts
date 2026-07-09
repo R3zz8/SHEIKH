@@ -123,7 +123,7 @@ export async function logAudit(
       }
     })();
     if (process.env.NODE_ENV === 'development') {
-      console.log(`[AUDIT-ENQUEUE] ${action} - User: ${userId} - IP: ${metadata.ip}`);
+      process.env.NODE_ENV === "development" && console.log(`[AUDIT-ENQUEUE] ${action} - User: ${userId} - IP: ${metadata.ip}`);
     }
   } catch (error) {
     // Swallow errors to not block auth

@@ -48,14 +48,14 @@ const updateArticleSchema = z.object({
       return links.every(link => {
         try {
           const url = new URL(link);
-          return url.hostname === 'cryptovault.com' ||
+          return url.hostname === 'cryptovault.pro' ||
                  url.hostname === 'localhost' ||
                  url.pathname.startsWith('/');
         } catch {
           return false;
         }
       });
-    }, 'All internal links must be from cryptovault.com domain'),
+    }, 'All internal links must be from cryptovault.pro domain'),
   
   externalLinks: z.array(z.string().url('Invalid external URL'))
     .optional()
@@ -272,9 +272,9 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     // Log image source for tracking
     if (validatedFields.imageUrl) {
       if (validatedFields.imageUrl.startsWith('https://res.cloudinary.com/')) {
-        console.log('✅ Article updated with Cloudinary image:', validatedFields.imageUrl);
+        process.env.NODE_ENV === "development" && console.log('✅ Article updated with Cloudinary image:', validatedFields.imageUrl);
       } else {
-        console.log('📷 Article updated with legacy image URL:', validatedFields.imageUrl);
+        process.env.NODE_ENV === "development" && console.log('📷 Article updated with legacy image URL:', validatedFields.imageUrl);
       }
     }
 

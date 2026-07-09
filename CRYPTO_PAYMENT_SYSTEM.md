@@ -50,7 +50,7 @@ The system has been refactored from a basic on-chain monitor to an enterprise-gr
 | `NOWPAYMENTS_API_KEY` | Your NOWPayments API Key | `XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXX` |
 | `NOWPAYMENTS_IPN_SECRET` | Secret for IPN signature verification | Generate in NOWPayments Dashboard |
 | `NOWPAYMENTS_MODE` | API Endpoint selector | `sandbox` or `production` |
-| `NOWPAYMENTS_IPN_CALLBACK_URL` | Absolute URL for IPN | `https://api.cryptovault.com/api/webhooks/nowpayments` |
+| `NOWPAYMENTS_IPN_CALLBACK_URL` | Absolute URL for IPN | `https://api.cryptovault.pro/api/webhooks/nowpayments` |
 | `CRYPTO_MONITOR_SECRET` | Secret for internal monitor trigger | `min-32-character-random-string` |
 | `DATABASE_URL` | PostgreSQL Connection String | `postgresql://...` |
 

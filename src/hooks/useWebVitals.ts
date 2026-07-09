@@ -12,7 +12,7 @@ interface WebVitalsData {
 
 export function useWebVitals() {
     const sendToAnalytics = useCallback((metric: WebVitalsData) => {
-        // console.log('Web Vitals:', { /* ... */ }); // Commented out
+        // process.env.NODE_ENV === "development" && console.log('Web Vitals:', { /* ... */ }); // Commented out
         if (typeof window !== 'undefined' && (window as any).va) {
             (window as any).va('web-vitals', metric);
         }
@@ -162,7 +162,7 @@ export function useWebVitals() {
 export function usePerformanceMonitoring() {
     const logPerformance = useCallback((metric: string, value: number, context?: any) => {
         const performanceData = { /* ... */ };
-        // console.log('Performance Metric:', performanceData); // Commented out
+        // process.env.NODE_ENV === "development" && console.log('Performance Metric:', performanceData); // Commented out
         fetch('/api/analytics/performance', { /* ... */ }).catch(console.error);
     }, []);
 
@@ -188,7 +188,7 @@ export function usePerformanceMonitoring() {
 
 export function logServerPerformance(operation: string, duration: number, context?: any) {
     const performanceData = { /* ... */ };
-    // console.log('Server Performance:', performanceData); // Commented out
+    // process.env.NODE_ENV === "development" && console.log('Server Performance:', performanceData); // Commented out
     if (process.env.NODE_ENV === 'production') {
         // logToService(performanceData);
     }

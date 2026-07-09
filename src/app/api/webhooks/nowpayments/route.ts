@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
         });
 
         if (existingEvent && existingEvent.status === 'PROCESSED') {
-            console.log(`[INFO] Duplicate webhook received for payment_id: ${payment_id}`);
+            process.env.NODE_ENV === "development" && console.log(`[INFO] Duplicate webhook received for payment_id: ${payment_id}`);
             return NextResponse.json({ success: true, message: 'Already processed' });
         }
 

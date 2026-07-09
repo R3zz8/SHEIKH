@@ -171,7 +171,7 @@ export default function Footer() {
                 </div>
                 <div className="flex items-center gap-3 text-muted-foreground text-sm">
                   <Mail className="w-4 h-4 text-primary" />
-                  <span>support@cryptovault.com</span>
+                  <span>support@cryptovault.pro</span>
                 </div>
                 <div className="flex items-center gap-3 text-muted-foreground text-sm">
                   <MapPin className="w-4 h-4 text-primary" />
@@ -362,7 +362,7 @@ export default function Footer() {
                   </div>
                   <div className="flex items-center gap-3 text-muted-foreground text-xs">
                     <Mail className="w-3 h-3 text-primary" />
-                    <span>support@cryptovault.com</span>
+                    <span>support@cryptovault.pro</span>
                   </div>
                 </div>
               </AccordionContent>

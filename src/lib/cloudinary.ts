@@ -18,7 +18,7 @@ const validateCredentials = () => {
   if (missingCredentials.length > 0) {
     console.warn(`⚠️  Cloudinary credentials missing: ${missingCredentials.join(', ')}. Image uploads will not work.`);
   } else {
-    console.log('✅ Cloudinary credentials loaded successfully');
+    process.env.NODE_ENV === "development" && console.log('✅ Cloudinary credentials loaded successfully');
   }
 };
 
