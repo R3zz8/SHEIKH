@@ -20,8 +20,8 @@
   "scripts": {
     "dev": "next dev",
     "dev:turbo": "next dev --turbo",
-    "build": "next build",
-    "build:turbo": "next build --turbo",
+    "build": "next build && node scripts/copy-static-standalone.js",
+    "build:turbo": "next build --turbo && node scripts/copy-static-standalone.js",
     "start": "node .next/standalone/server.js",
     "start:next": "next start",
     "lint": "next lint",
