@@ -82,12 +82,12 @@ export default function ModelViewer({
     
     if (session) {
       // Send session data to backend
-      console.log('AR session ended:', session);
+      process.env.NODE_ENV === "development" && console.log('AR session ended:', session);
     }
   };
 
   const handleModelLoad = () => {
-    console.log('3D model loaded successfully');
+    process.env.NODE_ENV === "development" && console.log('3D model loaded successfully');
   };
 
   const handleModelError = () => {

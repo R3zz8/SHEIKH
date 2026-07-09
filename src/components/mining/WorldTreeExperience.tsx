@@ -200,7 +200,7 @@ export const WorldTreeExperience = ({ onClose }: WorldTreeExperienceProps) => {
                   <div className="flex justify-between items-center text-[10px]">
                     <span className="text-gray-500 font-bold uppercase tracking-widest">Range</span>
                     <span className="text-white font-black">
-                      {plan.minInvestment} - {plan.maxInvestment || '∞'} USDT
+                      {plan.minAmount} - {plan.maxAmount || '∞'} USDT
                     </span>
                   </div>
                 </button>

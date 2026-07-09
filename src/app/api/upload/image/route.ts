@@ -3,7 +3,7 @@ import cloudinary from '@/lib/cloudinary';
 
 export async function POST(request: NextRequest) {
   try {
-    console.log('📤 Starting image upload to Cloudinary...');
+    process.env.NODE_ENV === "development" && console.log('📤 Starting image upload to Cloudinary...');
     
     const formData = await request.formData();
     const file = formData.get('file') as File;
@@ -16,7 +16,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    console.log(`📁 File details: ${file.name}, ${file.size} bytes, ${file.type}`);
+    process.env.NODE_ENV === "development" && console.log(`📁 File details: ${file.name}, ${file.size} bytes, ${file.type}`);
 
     // Validate file type
     const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif'];
@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    console.log('☁️  Uploading to Cloudinary...');
+    process.env.NODE_ENV === "development" && console.log('☁️  Uploading to Cloudinary...');
 
     // Upload to Cloudinary
     const result = await new Promise((resolve, reject) => {
@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
             console.error('❌ Cloudinary upload error:', error);
             reject(error);
           } else {
-            console.log('✅ Cloudinary upload successful:', result?.public_id);
+            process.env.NODE_ENV === "development" && console.log('✅ Cloudinary upload successful:', result?.public_id);
             resolve(result);
           }
         }
@@ -69,8 +69,8 @@ export async function POST(request: NextRequest) {
 
     const uploadResult = result as any;
 
-    console.log('🎉 Upload completed successfully');
-    console.log('📊 Upload details:', {
+    process.env.NODE_ENV === "development" && console.log('🎉 Upload completed successfully');
+    process.env.NODE_ENV === "development" && console.log('📊 Upload details:', {
       url: uploadResult.secure_url,
       public_id: uploadResult.public_id,
       format: uploadResult.format,

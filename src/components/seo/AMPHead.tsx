@@ -11,7 +11,7 @@ export default function AMPHead() {
     // Add amphtml link tag to head
     const baseUrl = typeof window !== 'undefined' 
       ? window.location.origin 
-      : 'https://cryptovault.com';
+      : 'https://cryptovault.pro';
     
     // Determine AMP URL based on current path
     let ampUrl = '';

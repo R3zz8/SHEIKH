@@ -78,7 +78,7 @@ export async function POST(request: NextRequest) {
     // Call YekPay sandbox verification API
     const yekpayUrl = 'https://api.ypsapi.com/api/sandbox/verify';
 
-    console.log('[YekPay] Sending verification request:', {
+    process.env.NODE_ENV === "development" && console.log('[YekPay] Sending verification request:', {
       authority: payload.authority,
       status: payload.status,
     });
@@ -142,7 +142,7 @@ export async function POST(request: NextRequest) {
     // Check YekPay response code (100 = success)
     if (responseCode === 100) {
       // Payment verified successfully
-      console.log('[YekPay] Payment verification successful:', {
+      process.env.NODE_ENV === "development" && console.log('[YekPay] Payment verification successful:', {
         authority: responseAuthority,
         reference: responseReference,
         amount: responseAmount,

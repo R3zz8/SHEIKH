@@ -44,7 +44,7 @@ function VRScene({
       const script = document.createElement('script');
       script.src = 'https://aframe.io/releases/1.4.0/aframe.min.js';
       script.onload = () => {
-        console.log('A-Frame loaded');
+        process.env.NODE_ENV === "development" && console.log('A-Frame loaded');
       };
       document.head.appendChild(script);
     }
@@ -258,14 +258,14 @@ export default function VRStore({
       clearInterval(interval);
       if (isVRMode) {
         const visit = vrManager.endVRVisit();
-        console.log('VR visit ended:', visit);
+        process.env.NODE_ENV === "development" && console.log('VR visit ended:', visit);
       }
     };
   }, [isVRMode, vrManager]);
 
   const handleCategoryClick = (category: VRCategory) => {
     vrManager.trackCategoryVisit(category.id);
-    console.log('Category clicked:', category.name);
+    process.env.NODE_ENV === "development" && console.log('Category clicked:', category.name);
   };
 
   const handleProductClick = (product: VRProduct) => {

@@ -175,8 +175,8 @@ export default function ContactPage() {
                   asChild
                   className="bg-gradient-to-r from-amber-500 via-yellow-500 to-orange-500 hover:from-amber-600 hover:via-yellow-600 hover:to-orange-600 text-black font-semibold shadow-lg hover:shadow-amber-500/25 transition-all duration-300"
                 >
-                  <a href="mailto:cryptovault.com@gmail.com">
-                    cryptovault.com@gmail.com
+                  <a href="mailto:cryptovault.pro@gmail.com">
+                    cryptovault.pro@gmail.com
                   </a>
                 </Button>
               </div>
@@ -201,7 +201,7 @@ export default function ContactPage() {
                 onSubmit={(e) => {
                   e.preventDefault();
                   // For now, just log. Could integrate API later.
-                  console.log('Contact form submit', form);
+                  process.env.NODE_ENV === "development" && console.log('Contact form submit', form);
                 }}
                 className="grid grid-cols-1 md:grid-cols-2 gap-4"
               >

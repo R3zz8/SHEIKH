@@ -68,12 +68,12 @@ const createArticleSchema = z.object({
             return links.every(link => {
                 try {
                     const url = new URL(link);
-                    return url.hostname === 'cryptovault.com' || url.hostname === 'localhost';
+                    return url.hostname === 'cryptovault.pro' || url.hostname === 'localhost';
                 } catch {
                     return false;
                 }
             });
-        }, 'All internal links must be from cryptovault.com domain'),
+        }, 'All internal links must be from cryptovault.pro domain'),
     
     externalLinks: z.array(z.string().url('Invalid external URL'))
         .default([])
@@ -113,7 +113,7 @@ function validateInternalLinks(links: string[]): boolean {
     return links.every(link => {
         try {
             const url = new URL(link);
-            return url.hostname === 'cryptovault.com' ||
+            return url.hostname === 'cryptovault.pro' ||
                    url.hostname === 'localhost' ||
                    url.pathname.startsWith('/');
         } catch {
@@ -124,7 +124,7 @@ function validateInternalLinks(links: string[]): boolean {
 
 // Server action specific authentication - more robust than middleware
 async function getServerActionUser(): Promise<{ id: string; role: string; email: string }> {
-  console.log('[SERVER_ACTION_AUTH] Starting server action authentication');
+  process.env.NODE_ENV === "development" && console.log('[SERVER_ACTION_AUTH] Starting server action authentication');
   
   try {
     // Try multiple authentication methods for server actions
@@ -132,7 +132,7 @@ async function getServerActionUser(): Promise<{ id: string; role: string; email:
     const accessToken = cookieStore.get('access-token')?.value;
     const refreshToken = cookieStore.get('refresh-token')?.value;
     
-    console.log('[SERVER_ACTION_AUTH] Token check', {
+    process.env.NODE_ENV === "development" && console.log('[SERVER_ACTION_AUTH] Token check', {
       hasAccessToken: !!accessToken,
       hasRefreshToken: !!refreshToken,
       accessTokenLength: accessToken?.length || 0,
@@ -140,7 +140,7 @@ async function getServerActionUser(): Promise<{ id: string; role: string; email:
     });
 
     if (!accessToken && !refreshToken) {
-      console.log('[SERVER_ACTION_AUTH] No tokens found');
+      process.env.NODE_ENV === "development" && console.log('[SERVER_ACTION_AUTH] No tokens found');
       throw new Error('No authentication token found');
     }
 
@@ -148,26 +148,26 @@ async function getServerActionUser(): Promise<{ id: string; role: string; email:
 
     // Try access token first
     if (accessToken) {
-      console.log('[SERVER_ACTION_AUTH] Verifying access token');
+      process.env.NODE_ENV === "development" && console.log('[SERVER_ACTION_AUTH] Verifying access token');
       try {
         payload = await verifyAccessToken(accessToken);
-        console.log('[SERVER_ACTION_AUTH] Access token valid', { userId: payload?.id });
+        process.env.NODE_ENV === "development" && console.log('[SERVER_ACTION_AUTH] Access token valid', { userId: payload?.id });
       } catch (error) {
-        console.log('[SERVER_ACTION_AUTH] Access token invalid', { error: error instanceof Error ? error.message : 'Unknown error' });
+        process.env.NODE_ENV === "development" && console.log('[SERVER_ACTION_AUTH] Access token invalid', { error: error instanceof Error ? error.message : 'Unknown error' });
       }
     }
 
     // Try refresh token if access token failed
     if (!payload && refreshToken) {
-      console.log('[SERVER_ACTION_AUTH] Attempting refresh token');
+      process.env.NODE_ENV === "development" && console.log('[SERVER_ACTION_AUTH] Attempting refresh token');
       try {
         // IMPORTANT: Get cookie store BEFORE refreshing to ensure atomic operation
         const cookieStore = await cookies();
         
         const { accessToken: newAccessToken, refreshToken: newRefreshToken } = await refreshAccessToken(refreshToken);
-        console.log('[SERVER_ACTION_AUTH] Refresh successful, verifying new access token');
+        process.env.NODE_ENV === "development" && console.log('[SERVER_ACTION_AUTH] Refresh successful, verifying new access token');
         payload = await verifyAccessToken(newAccessToken);
-        console.log('[SERVER_ACTION_AUTH] New access token valid', { userId: payload?.id });
+        process.env.NODE_ENV === "development" && console.log('[SERVER_ACTION_AUTH] New access token valid', { userId: payload?.id });
         
         // CRITICAL: Set new tokens in cookies IMMEDIATELY after refresh
         // This must happen BEFORE any other async operations to prevent race conditions
@@ -185,27 +185,27 @@ async function getServerActionUser(): Promise<{ id: string; role: string; email:
           path: '/',
           maxAge: 7 * 24 * 60 * 60, // 7 days
         });
-        console.log('[SERVER_ACTION_AUTH] New tokens set in cookies immediately');
+        process.env.NODE_ENV === "development" && console.log('[SERVER_ACTION_AUTH] New tokens set in cookies immediately');
       } catch (error) {
-        console.log('[SERVER_ACTION_AUTH] Refresh token failed', { error: error instanceof Error ? error.message : 'Unknown error' });
+        process.env.NODE_ENV === "development" && console.log('[SERVER_ACTION_AUTH] Refresh token failed', { error: error instanceof Error ? error.message : 'Unknown error' });
         throw new Error('Invalid authentication token');
       }
     }
 
     if (!payload?.id) {
-      console.log('[SERVER_ACTION_AUTH] No valid payload found');
+      process.env.NODE_ENV === "development" && console.log('[SERVER_ACTION_AUTH] No valid payload found');
       throw new Error('Invalid authentication token');
     }
 
     // Get fresh user data from database
-    console.log('[SERVER_ACTION_AUTH] Fetching user from database', { userId: payload.id });
+    process.env.NODE_ENV === "development" && console.log('[SERVER_ACTION_AUTH] Fetching user from database', { userId: payload.id });
     const user = await prisma.user.findUnique({
       where: { id: payload.id },
       select: { id: true, role: true, email: true, canLogin: true, disabled: true },
     });
 
     if (!user || !user.canLogin || user.disabled) {
-      console.log('[SERVER_ACTION_AUTH] User not found or disabled', { 
+      process.env.NODE_ENV === "development" && console.log('[SERVER_ACTION_AUTH] User not found or disabled', {
         userFound: !!user, 
         canLogin: user?.canLogin, 
         disabled: user?.disabled 
@@ -213,14 +213,14 @@ async function getServerActionUser(): Promise<{ id: string; role: string; email:
       throw new Error('User not found or account disabled');
     }
 
-    console.log('[SERVER_ACTION_AUTH] Authentication successful', { 
+    process.env.NODE_ENV === "development" && console.log('[SERVER_ACTION_AUTH] Authentication successful', {
       userId: user.id, 
       role: user.role, 
       email: user.email 
     });
     return user;
   } catch (error) {
-    console.log('[SERVER_ACTION_AUTH] Authentication failed', { 
+    process.env.NODE_ENV === "development" && console.log('[SERVER_ACTION_AUTH] Authentication failed', {
       error: error instanceof Error ? error.message : 'Unknown error' 
     });
     throw error;
@@ -229,32 +229,32 @@ async function getServerActionUser(): Promise<{ id: string; role: string; email:
 
 // Security: RBAC function to check user permissions for article operations
 async function checkArticlePermissions(allowedRoles: string[] = ['SUPERADMIN', 'ADMIN', 'EDITOR', 'AUTHOR']) {
-  console.log('[ARTICLE_AUTH] checkArticlePermissions: Starting permission check', { allowedRoles });
+  process.env.NODE_ENV === "development" && console.log('[ARTICLE_AUTH] checkArticlePermissions: Starting permission check', { allowedRoles });
   
   try {
-    console.log('[ARTICLE_AUTH] checkArticlePermissions: Getting server action user');
+    process.env.NODE_ENV === "development" && console.log('[ARTICLE_AUTH] checkArticlePermissions: Getting server action user');
     const user = await getServerActionUser();
-    console.log('[ARTICLE_AUTH] checkArticlePermissions: User retrieved', { 
+    process.env.NODE_ENV === "development" && console.log('[ARTICLE_AUTH] checkArticlePermissions: User retrieved', {
       userId: user.id, 
       role: user.role, 
       email: user.email 
     });
 
     if (!allowedRoles.includes(user.role)) {
-      console.log('[ARTICLE_AUTH] checkArticlePermissions: Insufficient permissions', { 
+      process.env.NODE_ENV === "development" && console.log('[ARTICLE_AUTH] checkArticlePermissions: Insufficient permissions', {
         userRole: user.role, 
         allowedRoles 
       });
       throw new Error(`Insufficient permissions. Required roles: ${allowedRoles.join(', ')}. Your role: ${user.role}`);
     }
 
-    console.log('[ARTICLE_AUTH] checkArticlePermissions: Permission check successful', { 
+    process.env.NODE_ENV === "development" && console.log('[ARTICLE_AUTH] checkArticlePermissions: Permission check successful', {
       userId: user.id, 
       role: user.role 
     });
     return user;
   } catch (error) {
-    console.log('[ARTICLE_AUTH] checkArticlePermissions: Permission check failed', { 
+    process.env.NODE_ENV === "development" && console.log('[ARTICLE_AUTH] checkArticlePermissions: Permission check failed', {
       error: error instanceof Error ? error.message : 'Unknown error' 
     });
     
@@ -295,22 +295,22 @@ async function canModifyArticle(articleId: string, userId: string, userRole: str
 }
 
 export async function createArticle(formData: FormData) {
-    console.log('[ARTICLE_CREATE] createArticle: Starting article creation');
+    process.env.NODE_ENV === "development" && console.log('[ARTICLE_CREATE] createArticle: Starting article creation');
     
     // Security: Check user permissions first
-    console.log('[ARTICLE_CREATE] createArticle: Checking permissions');
+    process.env.NODE_ENV === "development" && console.log('[ARTICLE_CREATE] createArticle: Checking permissions');
     const user = await checkArticlePermissions(['SUPERADMIN', 'ADMIN', 'EDITOR', 'AUTHOR']);
     
     // Check if authentication failed
     if ('error' in user && user.error) {
-      console.log('[ARTICLE_CREATE] createArticle: Authentication failed', { error: user.error });
+      process.env.NODE_ENV === "development" && console.log('[ARTICLE_CREATE] createArticle: Authentication failed', { error: user.error });
       return { success: false, error: user.error };
     }
     
-    console.log('[ARTICLE_CREATE] createArticle: Permissions verified', { userId: user.id, role: user.role });
+    process.env.NODE_ENV === "development" && console.log('[ARTICLE_CREATE] createArticle: Permissions verified', { userId: user.id, role: user.role });
     
     // Parse form data with proper type handling
-    console.log('[ARTICLE_CREATE] createArticle: Parsing form data');
+    process.env.NODE_ENV === "development" && console.log('[ARTICLE_CREATE] createArticle: Parsing form data');
     const rawData = {
         title: formData.get('title') as string,
         slug: formData.get('slug') as string || generateSlug(formData.get('title') as string),
@@ -348,9 +348,9 @@ export async function createArticle(formData: FormData) {
         // Log image source for tracking
         if (validatedFields.data.imageUrl) {
             if (validatedFields.data.imageUrl.startsWith('https://res.cloudinary.com/')) {
-                console.log('✅ Article created with Cloudinary image:', validatedFields.data.imageUrl);
+                process.env.NODE_ENV === "development" && console.log('✅ Article created with Cloudinary image:', validatedFields.data.imageUrl);
             } else {
-                console.log('📷 Article created with legacy image URL:', validatedFields.data.imageUrl);
+                process.env.NODE_ENV === "development" && console.log('📷 Article created with legacy image URL:', validatedFields.data.imageUrl);
             }
         }
         
@@ -385,31 +385,31 @@ export async function createArticle(formData: FormData) {
 }
 
 export async function updateArticle(id: string, formData: FormData) {
-    console.log('[ARTICLE_UPDATE] updateArticle: Starting article update', { articleId: id });
+    process.env.NODE_ENV === "development" && console.log('[ARTICLE_UPDATE] updateArticle: Starting article update', { articleId: id });
     
     // Security: Check user permissions first
-    console.log('[ARTICLE_UPDATE] updateArticle: Checking permissions');
+    process.env.NODE_ENV === "development" && console.log('[ARTICLE_UPDATE] updateArticle: Checking permissions');
     const user = await checkArticlePermissions(['SUPERADMIN', 'ADMIN', 'EDITOR', 'AUTHOR']);
     
     // Check if authentication failed
     if ('error' in user && user.error) {
-      console.log('[ARTICLE_UPDATE] updateArticle: Authentication failed', { error: user.error });
+      process.env.NODE_ENV === "development" && console.log('[ARTICLE_UPDATE] updateArticle: Authentication failed', { error: user.error });
       return { success: false, error: user.error };
     }
     
-    console.log('[ARTICLE_UPDATE] updateArticle: Permissions verified', { userId: user.id, role: user.role });
+    process.env.NODE_ENV === "development" && console.log('[ARTICLE_UPDATE] updateArticle: Permissions verified', { userId: user.id, role: user.role });
     
     // Check if user can modify this specific article
-    console.log('[ARTICLE_UPDATE] updateArticle: Checking article modification rights');
+    process.env.NODE_ENV === "development" && console.log('[ARTICLE_UPDATE] updateArticle: Checking article modification rights');
     const canModify = await canModifyArticle(id, user.id, user.role);
     if (!canModify) {
-        console.log('[ARTICLE_UPDATE] updateArticle: User cannot modify this article');
+        process.env.NODE_ENV === "development" && console.log('[ARTICLE_UPDATE] updateArticle: User cannot modify this article');
         return { success: false, error: 'You can only modify your own articles' };
     }
-    console.log('[ARTICLE_UPDATE] updateArticle: Article modification rights verified');
+    process.env.NODE_ENV === "development" && console.log('[ARTICLE_UPDATE] updateArticle: Article modification rights verified');
     
     // Parse form data with proper type handling
-    console.log('[ARTICLE_UPDATE] updateArticle: Parsing form data');
+    process.env.NODE_ENV === "development" && console.log('[ARTICLE_UPDATE] updateArticle: Parsing form data');
     const rawData = {
         title: formData.get('title') as string,
         slug: formData.get('slug') as string,
@@ -444,9 +444,9 @@ export async function updateArticle(id: string, formData: FormData) {
         // Log image source for tracking
         if (validatedFields.data.imageUrl) {
             if (validatedFields.data.imageUrl.startsWith('https://res.cloudinary.com/')) {
-                console.log('✅ Article updated with Cloudinary image:', validatedFields.data.imageUrl);
+                process.env.NODE_ENV === "development" && console.log('✅ Article updated with Cloudinary image:', validatedFields.data.imageUrl);
             } else {
-                console.log('📷 Article updated with legacy image URL:', validatedFields.data.imageUrl);
+                process.env.NODE_ENV === "development" && console.log('📷 Article updated with legacy image URL:', validatedFields.data.imageUrl);
             }
         }
 

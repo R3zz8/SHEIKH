@@ -1,6 +1,6 @@
 /** @type {import('next-sitemap').IConfig} */
 
-const siteUrl = 'https://sheikhshops.com';
+const siteUrl = 'https://cryptovault.pro';
 
 // Define sensitive paths to be excluded from the sitemap and disallowed in robots.txt.
 // Using wildcards for exclusion and specific directory/page rules for robots.txt.

@@ -25,7 +25,7 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 
 # Primary Database Connection (REQUIRED)
 # Format: postgresql://username:password@host:port/database
-DATABASE_URL="postgresql://postgres:password@localhost:5432/sheikh_shop"
+DATABASE_URL="postgresql://postgres:password@localhost:5432/crypto_vault"
 
 # =============================================================================
 # AUTHENTICATION & SECURITY (JWT + NEXTAUTH)
@@ -76,7 +76,27 @@ RESEND_API_KEY="re_your_resend_api_key_here"
 
 # Email Configuration
 # The email address that will appear as the sender
-EMAIL_FROM="noreply@sheikhshop.com"
+EMAIL_FROM="noreply@cryptovault.pro"
+
+# =============================================================================
+# PAYMENT GATEWAY CONFIGURATION (NOWPAYMENTS)
+# =============================================================================
+
+# NOWPayments API Configuration (REQUIRED for mining/deposits)
+NOWPAYMENTS_API_KEY="your-nowpayments-api-key"
+NOWPAYMENTS_IPN_SECRET="your-nowpayments-ipn-secret"
+NOWPAYMENTS_MODE="production" # sandbox or production
+NOWPAYMENTS_IPN_CALLBACK_URL="https://cryptovault.pro/api/webhooks/nowpayments"
+
+# =============================================================================
+# BLOCKCHAIN CONFIGURATION (TRON/USDT)
+# =============================================================================
+
+# TronGrid API Key (OPTIONAL - recommended for better performance)
+TRONGRID_API_KEY="your-trongrid-api-key"
+
+# USDT Contract Address (TRC20)
+USDT_CONTRACT_ADDRESS="TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"
 
 # =============================================================================
 # REDIS CACHING (OPTIONAL - ENHANCES PERFORMANCE)
@@ -94,6 +114,16 @@ REDIS_URL="redis://username:password@host:port"
 REDIS_HOST="your-redis-host"
 REDIS_PORT="6379"
 REDIS_PASSWORD="your-redis-password"
+
+# =============================================================================
+# ERROR MONITORING (SENTRY)
+# =============================================================================
+
+# Sentry Configuration (OPTIONAL)
+NEXT_PUBLIC_SENTRY_DSN="your-sentry-dsn"
+SENTRY_ORG="your-sentry-org"
+SENTRY_PROJECT="your-sentry-project"
+SENTRY_AUTH_TOKEN="your-sentry-auth-token"
 
 # =============================================================================
 # AI INTEGRATION (PHASE 2 ENHANCEMENT)

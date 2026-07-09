@@ -21,7 +21,7 @@ export const paypalClient = {
         sender_item_id: string;
       }[];
     }) => {
-      console.log('Creating PayPal payout:', JSON.stringify(payout, null, 2));
+      process.env.NODE_ENV === "development" && console.log('Creating PayPal payout:', JSON.stringify(payout, null, 2));
 
       // Simulate a successful payout
       return {

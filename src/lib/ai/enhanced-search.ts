@@ -215,7 +215,7 @@ export class EnhancedAISearchEngine {
     try {
       // In a real implementation, you would load a pre-trained model
       // For now, we'll use our enhanced TF-IDF approach
-      console.log('Enhanced AI search engine initialized with TF-IDF embeddings');
+      process.env.NODE_ENV === "development" && console.log('Enhanced AI search engine initialized with TF-IDF embeddings');
     } catch (error) {
       console.warn('Could not load pre-trained model, using TF-IDF fallback');
     }

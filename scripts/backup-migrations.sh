@@ -30,14 +30,14 @@ pg_dump "$DB_URL" \
   --clean \
   --no-owner \
   --no-privileges \
-  --file="$BACKUP_DIR/sheikh-shop-full-backup-$TIMESTAMP.sql"
+  --file="$BACKUP_DIR/crypto-vault-full-backup-$TIMESTAMP.sql"
 
 # 2. Schema-only Backup
 echo "📋 Creating schema-only backup..."
 pg_dump "$DB_URL" \
   --schema-only \
   --verbose \
-  --file="$BACKUP_DIR/sheikh-shop-schema-backup-$TIMESTAMP.sql"
+  --file="$BACKUP_DIR/crypto-vault-schema-backup-$TIMESTAMP.sql"
 
 # 3. Migration Files Backup
 echo "📁 Backing up migration files..."
@@ -58,12 +58,12 @@ git checkout -b "migration-cleanup-$TIMESTAMP" || echo "Branch already exists"
 
 echo "✅ Backup completed successfully!"
 echo "📂 Backup location: $BACKUP_DIR/"
-echo "📊 Full backup: sheikh-shop-full-backup-$TIMESTAMP.sql"
-echo "📋 Schema backup: sheikh-shop-schema-backup-$TIMESTAMP.sql"
+echo "📊 Full backup: crypto-vault-full-backup-$TIMESTAMP.sql"
+echo "📋 Schema backup: crypto-vault-schema-backup-$TIMESTAMP.sql"
 echo "📁 Migration files: migrations-backup-$TIMESTAMP/"
 echo "🗜️  Archive: migration-backup-$TIMESTAMP.tar.gz"
 echo ""
 echo "🔄 To restore from backup:"
-echo "   psql \"\$DATABASE_URL\" -f $BACKUP_DIR/sheikh-shop-full-backup-$TIMESTAMP.sql"
+echo "   psql \"\$DATABASE_URL\" -f $BACKUP_DIR/crypto-vault-full-backup-$TIMESTAMP.sql"
 echo ""
 echo "⚠️  Remember to review the PRISMA_MIGRATIONS_AUDIT.md report before proceeding!"

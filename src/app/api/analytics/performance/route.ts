@@ -7,7 +7,7 @@ export async function POST(request: NextRequest) {
         const data = await request.json();
 
         // Log the performance data
-        console.log('Performance Data:', data);
+        process.env.NODE_ENV === "development" && console.log('Performance Data:', data);
 
         // In production, you would send this to your monitoring service
         // Example: DataDog, New Relic, etc.

@@ -2,7 +2,7 @@ import { Resend } from 'resend';
 
 // Security: Validate environment variables
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
-const EMAIL_FROM = process.env.EMAIL_FROM || 'noreply@cryptovault.com';
+const EMAIL_FROM = process.env.EMAIL_FROM || 'noreply@cryptovault.pro';
 
 // Only throw error if we're not in build mode
 if (!RESEND_API_KEY && process.env.NODE_ENV !== 'production' && !process.env.NEXT_PHASE) {

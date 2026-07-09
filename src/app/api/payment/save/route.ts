@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
     let transaction;
 
     if (existingTransaction) {
-      console.log('[YekPay] Transaction already exists:', {
+      process.env.NODE_ENV === "development" && console.log('[YekPay] Transaction already exists:', {
         authority: payload.authority,
         id: existingTransaction.id,
       });
@@ -73,7 +73,7 @@ export async function POST(request: NextRequest) {
         },
       });
 
-      console.log('[YekPay] Transaction saved successfully:', {
+      process.env.NODE_ENV === "development" && console.log('[YekPay] Transaction saved successfully:', {
         id: transaction.id,
         authority: transaction.authority,
         status: transaction.status,

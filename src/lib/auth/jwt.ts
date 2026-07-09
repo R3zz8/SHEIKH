@@ -6,7 +6,7 @@ import { randomBytes } from 'crypto';
 if (process.env.NODE_ENV !== 'production') {
   // Do NOT print the actual secret
   // eslint-disable-next-line no-console
-  console.log('[debug] JWT_SECRET present:', Boolean(process.env.JWT_SECRET), 'length:', (process.env.JWT_SECRET || '').length);
+  process.env.NODE_ENV === "development" && console.log('[debug] JWT_SECRET present:', Boolean(process.env.JWT_SECRET), 'length:', (process.env.JWT_SECRET || '').length);
 }
 
 // Security: Accessor to read and validate JWT secrets for rotation
@@ -200,7 +200,7 @@ export async function cleanupExpiredBlacklistedTokens(): Promise<void> {
     });
     
     if (result.count > 0) {
-      console.log(`[JWT] Cleaned up ${result.count} expired blacklisted tokens`);
+      process.env.NODE_ENV === "development" && console.log(`[JWT] Cleaned up ${result.count} expired blacklisted tokens`);
     }
   } catch (error) {
     // Silently fail during build - database may not be available

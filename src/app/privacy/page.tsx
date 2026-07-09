@@ -303,13 +303,13 @@ We encourage you to review this Privacy Policy periodically to stay informed abo
 
 **Privacy Officer:**
 Crypto Vault Privacy Team
-Email: privacy@cryptovault.com
+Email: privacy@cryptovault.pro
 Phone: +1 (555) 123-4567
 Address: 123 Luxury Lane, Premium District, CA 90210
 
 **Data Protection Officer:**
 For EU residents and GDPR-related inquiries
-Email: dpo@cryptovault.com
+Email: dpo@cryptovault.pro
 Phone: +1 (555) 123-4568
 
 **Response Times:**

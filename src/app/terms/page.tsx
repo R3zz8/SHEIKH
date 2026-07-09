@@ -51,7 +51,7 @@ We may update these Terms from time to time. We will notify you of any material 
 You must be at least 18 years old to use our services. By using our services, you represent and warrant that you are at least 18 years old and have the legal capacity to enter into this agreement.
 
 **Contact Information:**
-If you have any questions about these Terms, please contact us at legal@cryptovault.com or through our customer service channels.
+If you have any questions about these Terms, please contact us at legal@cryptovault.pro or through our customer service channels.
 
 These Terms constitute a legally binding agreement between you and Crypto Vault. Please read them carefully before using our services.`
     },
@@ -326,7 +326,7 @@ These Terms, together with our Privacy Policy, constitute the entire agreement b
 We reserve the right to modify these Terms at any time. Your continued use of our services after such modifications constitutes acceptance of the new Terms.
 
 **Contact for Legal Matters:**
-For any legal matters or disputes, please contact us at legal@cryptovault.com or through our registered business address.`
+For any legal matters or disputes, please contact us at legal@cryptovault.pro or through our registered business address.`
     },
     {
       id: 'changes',
@@ -388,13 +388,13 @@ We encourage you to review these Terms periodically to stay informed about any c
 
 **Legal Department:**
 Crypto Vault Legal Team
-Email: legal@cryptovault.com
+Email: legal@cryptovault.pro
 Phone: +1 (555) 123-4567
 Address: 123 Luxury Lane, Premium District, CA 90210
 
 **Customer Service:**
 For general inquiries and support
-Email: support@cryptovault.com
+Email: support@cryptovault.pro
 Phone: +1 (555) 123-4568
 Live Chat: Available on our website
 
@@ -431,7 +431,7 @@ United States
 For formal legal notices, please send them to our registered business address with "Legal Notice" in the subject line.
 
 **Privacy Inquiries:**
-For privacy-related questions, please contact our Privacy Officer at privacy@cryptovault.com.
+For privacy-related questions, please contact our Privacy Officer at privacy@cryptovault.pro.
 
 We are committed to addressing your concerns promptly and professionally.`
     }

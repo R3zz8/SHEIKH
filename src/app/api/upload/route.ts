@@ -23,52 +23,52 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'Cloudinary not configured' }, { status: 500 });
     }
     try {
-        console.log('[UPLOAD] Starting upload process...');
+        process.env.NODE_ENV === "development" && console.log('[UPLOAD] Starting upload process...');
         
         // Basic rate limit: 20 requests per 60s per IP
         const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
-        console.log('[UPLOAD] Checking rate limit for IP:', ip);
+        process.env.NODE_ENV === "development" && console.log('[UPLOAD] Checking rate limit for IP:', ip);
         const rl = await rateLimit(`upload:${ip}`, 20, 60);
         if (!rl.allowed) {
-            console.log('[UPLOAD] Rate limit exceeded');
+            process.env.NODE_ENV === "development" && console.log('[UPLOAD] Rate limit exceeded');
             return NextResponse.json({ error: 'Too many requests', retryAfter: rl.retryAfter }, { status: 429 });
         }
-        console.log('[UPLOAD] Rate limit check passed');
+        process.env.NODE_ENV === "development" && console.log('[UPLOAD] Rate limit check passed');
 
-        console.log('[UPLOAD] Parsing form data...');
+        process.env.NODE_ENV === "development" && console.log('[UPLOAD] Parsing form data...');
         const formData = await req.formData();
         const file = formData.get('file');
         const productId = formData.get('productId');
-        console.log('[UPLOAD] Form data parsed, file:', file ? 'present' : 'missing', 'productId:', productId);
+        process.env.NODE_ENV === "development" && console.log('[UPLOAD] Form data parsed, file:', file ? 'present' : 'missing', 'productId:', productId);
 
         if (!file || !(file instanceof File)) {
-            console.log('[UPLOAD] No file provided');
+            process.env.NODE_ENV === "development" && console.log('[UPLOAD] No file provided');
             return NextResponse.json({ error: 'No file provided' }, { status: 400 });
         }
 
         if (!ALLOWED_TYPES.includes(file.type)) {
-            console.log('[UPLOAD] Invalid file type:', file.type);
+            process.env.NODE_ENV === "development" && console.log('[UPLOAD] Invalid file type:', file.type);
             return NextResponse.json({ error: 'Invalid file type. Only JPG, PNG, WEBP allowed.' }, { status: 400 });
         }
 
         if (file.size > MAX_SIZE_BYTES) {
-            console.log('[UPLOAD] File too large:', file.size);
+            process.env.NODE_ENV === "development" && console.log('[UPLOAD] File too large:', file.size);
             return NextResponse.json({ error: 'File too large. Max size is 2MB.' }, { status: 413 });
         }
 
-        console.log('[UPLOAD] File validation passed, converting to buffer...');
+        process.env.NODE_ENV === "development" && console.log('[UPLOAD] File validation passed, converting to buffer...');
         // Convert to buffer for upload_stream
         const arrayBuffer = await file.arrayBuffer();
         const buffer = Buffer.from(arrayBuffer);
-        console.log('[UPLOAD] Buffer created, size:', buffer.length);
+        process.env.NODE_ENV === "development" && console.log('[UPLOAD] Buffer created, size:', buffer.length);
 
         // Diagnostics: verify Cloudinary credentials via ping before upload
         const ping = await pingCloudinary();
-        console.log('[UPLOAD] Cloudinary ping:', {
+        process.env.NODE_ENV === "development" && console.log('[UPLOAD] Cloudinary ping:', {
             ok: ping.ok,
             error: ping.ok ? undefined : (ping.error && (ping.error as any).message),
         });
-        console.log('[UPLOAD] Starting Cloudinary upload...');
+        process.env.NODE_ENV === "development" && console.log('[UPLOAD] Starting Cloudinary upload...');
         const cloudinary = getCloudinary();
         
         const uploadResult: any = await new Promise((resolve, reject) => {
@@ -84,7 +84,7 @@ export async function POST(req: NextRequest) {
                         console.error('[UPLOAD] Cloudinary upload error:', error);
                         reject(error);
                     } else {
-                        console.log('[UPLOAD] Cloudinary upload successful:', result?.public_id);
+                        process.env.NODE_ENV === "development" && console.log('[UPLOAD] Cloudinary upload successful:', result?.public_id);
                         resolve(result);
                     }
                 },
@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
             stream.end(buffer);
         });
 
-        console.log('[UPLOAD] Saving to database...');
+        process.env.NODE_ENV === "development" && console.log('[UPLOAD] Saving to database...');
         // Persist to DB with metadata if prisma is available
         const created = await prisma.image.create({
             data: {
@@ -106,7 +106,7 @@ export async function POST(req: NextRequest) {
                 productId: typeof productId === 'string' && productId.length > 0 ? productId : null,
             },
         });
-        console.log('[UPLOAD] Database save successful, ID:', created.id);
+        process.env.NODE_ENV === "development" && console.log('[UPLOAD] Database save successful, ID:', created.id);
 
         return NextResponse.json(
             {

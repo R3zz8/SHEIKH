@@ -458,7 +458,7 @@ export class MonitoringSystem {
 
   // Send alert
   private sendAlert(event: MonitoringEvent): void {
-    console.log(`🚨 ALERT: ${event.level.toUpperCase()} - ${event.message}`, {
+    process.env.NODE_ENV === "development" && console.log(`🚨 ALERT: ${event.level.toUpperCase()} - ${event.message}`, {
       type: event.type,
       source: event.source,
       timestamp: event.timestamp,
@@ -475,7 +475,7 @@ export class MonitoringSystem {
 
   // Send anomaly alert
   private sendAnomalyAlert(anomaly: AnomalyDetection): void {
-    console.log(`🔍 ANOMALY DETECTED: ${anomaly.severity.toUpperCase()} - ${anomaly.description}`, {
+    process.env.NODE_ENV === "development" && console.log(`🔍 ANOMALY DETECTED: ${anomaly.severity.toUpperCase()} - ${anomaly.description}`, {
       type: anomaly.type,
       confidence: anomaly.confidence,
       deviation: anomaly.deviation,

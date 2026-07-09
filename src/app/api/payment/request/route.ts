@@ -110,7 +110,7 @@ export async function POST(request: NextRequest) {
     // Call YekPay sandbox API
     const yekpayUrl = 'https://api.ypsapi.com/api/sandbox/request';
     
-    console.log('[YekPay] Sending payment request:', {
+    process.env.NODE_ENV === "development" && console.log('[YekPay] Sending payment request:', {
       orderNumber,
       amount: payload.amount,
       currencyFrom: YEKPAY_USD_CURRENCY_CODE,
@@ -180,7 +180,7 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      console.log('[YekPay] Payment request successful:', {
+      process.env.NODE_ENV === "development" && console.log('[YekPay] Payment request successful:', {
         orderNumber,
         authority: yekpayData.authority,
       });

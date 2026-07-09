@@ -49,9 +49,9 @@ export async function generateMetadata({
     const keywords = product.metaKeywords || [];
 
     if (process.env.NODE_ENV === 'development') {
-        console.log(`[SEO Debug] Generating metadata for product: "${product.name}"`);
-        if (!product.seoTitle) console.log(`  - Title: Fallback to product name.`);
-        if (!product.seoDescription) console.log(`  - Description: Fallback to excerpt or description.`);
+        process.env.NODE_ENV === "development" && console.log(`[SEO Debug] Generating metadata for product: "${product.name}"`);
+        if (!product.seoTitle) process.env.NODE_ENV === "development" && console.log(`  - Title: Fallback to product name.`);
+        if (!product.seoDescription) process.env.NODE_ENV === "development" && console.log(`  - Description: Fallback to excerpt or description.`);
     }
 
     const baseSEO = generatePageSEO({
@@ -207,7 +207,7 @@ export default async function ProductPage({
   const { slug } = await params;
 
   try {
-    console.log('Product page: Fetching product with identifier:', slug);
+    process.env.NODE_ENV === "development" && console.log('Product page: Fetching product with identifier:', slug);
 
     const [product, allProducts] = await Promise.all([
       getProduct(slug),

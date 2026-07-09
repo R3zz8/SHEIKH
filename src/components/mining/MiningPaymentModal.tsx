@@ -14,19 +14,19 @@ interface MiningPaymentModalProps {
 }
 
 export const MiningPaymentModal = ({ plan, onClose, onSuccess }: MiningPaymentModalProps) => {
-  const [amount, setAmount] = useState<string>(plan.minInvestment.toString());
+  const [amount, setAmount] = useState<string>(plan.minAmount.toString());
   const [loading, setLoading] = useState(false);
 
   const numAmount = parseFloat(amount) || 0;
-  const isOutOfRange = numAmount < plan.minInvestment || (plan.maxInvestment !== null && numAmount > plan.maxInvestment);
+  const isOutOfRange = numAmount < plan.minAmount || (plan.maxAmount !== null && numAmount > plan.maxAmount);
 
-  const rangeText = plan.maxInvestment
-    ? `between ${plan.minInvestment} and ${plan.maxInvestment} USDT`
-    : `of at least ${plan.minInvestment} USDT`;
+  const rangeText = plan.maxAmount
+    ? `between ${plan.minAmount} and ${plan.maxAmount} USDT`
+    : `of at least ${plan.minAmount} USDT`;
 
   const handlePayment = async () => {
     if (isOutOfRange) {
-      toast.error(`This plan accepts investments ${rangeText}.`);
+      toast.error(`This plan accepts mining amounts ${rangeText}.`);
       return;
     }
 
@@ -118,7 +118,7 @@ export const MiningPaymentModal = ({ plan, onClose, onSuccess }: MiningPaymentMo
                     className="mt-4 text-[10px] text-red-500 font-bold flex items-center gap-2"
                   >
                     <AlertCircle className="w-3 h-3" />
-                    This plan accepts investments {rangeText}.
+                    This plan accepts mining amounts {rangeText}.
                   </motion.p>
                 ) : (
                   <motion.p
@@ -128,7 +128,7 @@ export const MiningPaymentModal = ({ plan, onClose, onSuccess }: MiningPaymentMo
                     className="mt-4 text-[10px] text-gray-500 flex items-center gap-2"
                   >
                     <ShieldCheck className="w-3 h-3 text-green-500" />
-                    Valid investment range for {plan.name}
+                    Valid mining range for {plan.name}
                   </motion.p>
                 )}
               </AnimatePresence>
@@ -136,9 +136,9 @@ export const MiningPaymentModal = ({ plan, onClose, onSuccess }: MiningPaymentMo
 
             <div className="grid grid-cols-2 gap-4">
               <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5">
-                <div className="text-[8px] font-black text-gray-500 uppercase tracking-widest mb-2">Investment Range</div>
+                <div className="text-[8px] font-black text-gray-500 uppercase tracking-widest mb-2">Mining Range</div>
                 <div className="text-sm font-black text-white">
-                  {plan.minInvestment} - {plan.maxInvestment || '∞'} <span className="text-[8px] text-gray-500">USDT</span>
+                  {plan.minAmount} - {plan.maxAmount || '∞'} <span className="text-[8px] text-gray-500">USDT</span>
                 </div>
               </div>
               <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5">

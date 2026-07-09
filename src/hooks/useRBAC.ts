@@ -18,10 +18,10 @@ export function useRequireRole(role: Role | Role[]) {
   const { data: user, isLoading } = useUser();
   const router = useRouter();
   useEffect(() => {
-    console.log('[DEBUG] useRequireRole hook state:', { isLoading, hasUser: !!user, role });
+    process.env.NODE_ENV === "development" && console.log('[DEBUG] useRequireRole hook state:', { isLoading, hasUser: !!user, role });
     if (isLoading) return;
     if (!user || (Array.isArray(role) ? !role.includes(user.role) : user.role !== role)) {
-      console.log('[DEBUG] useRequireRole: Redirecting to /403');
+      process.env.NODE_ENV === "development" && console.log('[DEBUG] useRequireRole: Redirecting to /403');
       router.replace('/403');
     }
   }, [user, isLoading, role, router]);

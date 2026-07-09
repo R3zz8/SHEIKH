@@ -136,7 +136,7 @@ export default function ARProductViewer({
       // For WebXR (desktop/VR headsets)
       if (arImplementation === 'webxr') {
         // WebXR implementation would go here
-        console.log('WebXR AR session started');
+        process.env.NODE_ENV === "development" && console.log('WebXR AR session started');
       }
       
     } catch (err) {
@@ -152,7 +152,7 @@ export default function ARProductViewer({
     
     if (session) {
       // Send session data to backend
-      console.log('AR session ended:', session);
+      process.env.NODE_ENV === "development" && console.log('AR session ended:', session);
     }
   };
 

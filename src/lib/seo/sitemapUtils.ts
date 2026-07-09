@@ -4,7 +4,7 @@ export type ChangeFreq = MetadataRoute.Sitemap[number]['changeFrequency'];
 
 export function getBaseUrl(): string {
 	if (process.env.NODE_ENV === 'production') {
-		return 'https://cryptovault.com';
+		return 'https://cryptovault.pro';
 	}
 	return process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000';
 }

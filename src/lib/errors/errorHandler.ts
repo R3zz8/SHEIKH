@@ -135,7 +135,7 @@ export class ConsoleErrorLogger implements ErrorLogger {
     } else if (error.severity === ErrorSeverity.MEDIUM) {
       console.warn('⚠️ MEDIUM ERROR:', logData);
     } else {
-      console.log('ℹ️ LOW ERROR:', logData);
+      process.env.NODE_ENV === "development" && console.log('ℹ️ LOW ERROR:', logData);
     }
   }
 

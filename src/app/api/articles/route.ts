@@ -36,14 +36,14 @@ const createArticleSchema = z.object({
       return links.every(link => {
         try {
           const url = new URL(link);
-          return url.hostname === 'cryptovault.com' ||
+          return url.hostname === 'cryptovault.pro' ||
                  url.hostname === 'localhost' ||
                  url.pathname.startsWith('/');
         } catch {
           return false;
         }
       });
-    }, 'All internal links must be from cryptovault.com domain'),
+    }, 'All internal links must be from cryptovault.pro domain'),
   
   externalLinks: z.array(z.string().url('Invalid external URL'))
     .default([])

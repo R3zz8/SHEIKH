@@ -42,11 +42,11 @@ export default function OptimizedCryptoCore({
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-     // console.log('[OptimizedCryptoCore] Component mounted');
+     // process.env.NODE_ENV === "development" && console.log('[OptimizedCryptoCore] Component mounted');
     // Check for WebGL support
     const canvas = document.createElement('canvas');
     const supportsWebGL = !!(window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
-     // console.log('[OptimizedCryptoCore] WebGL supported:', supportsWebGL);
+     // process.env.NODE_ENV === "development" && console.log('[OptimizedCryptoCore] WebGL supported:', supportsWebGL);
     if (!supportsWebGL) {
       console.warn("WebGL is not supported on this device.");
       setIsWebGLSupported(false);
@@ -56,7 +56,7 @@ export default function OptimizedCryptoCore({
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry && entry.isIntersecting) {
-           // console.log('[OptimizedCryptoCore] Component is intersecting, setting visible.');
+           // process.env.NODE_ENV === "development" && console.log('[OptimizedCryptoCore] Component is intersecting, setting visible.');
           setVisible(true);
           observer.unobserve(entry.target);
         }
@@ -68,7 +68,7 @@ export default function OptimizedCryptoCore({
   }, []);
 
   const shouldRender3D = visible && isWebGLSupported;
-   // console.log(`[OptimizedCryptoCore] Rendering conditions: visible=${visible}, isWebGLSupported=${isWebGLSupported}, shouldRender3D=${shouldRender3D}`);
+   // process.env.NODE_ENV === "development" && console.log(`[OptimizedCryptoCore] Rendering conditions: visible=${visible}, isWebGLSupported=${isWebGLSupported}, shouldRender3D=${shouldRender3D}`);
 
   return (
     <div

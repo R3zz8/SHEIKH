@@ -39,7 +39,7 @@ npx tsx scripts/create-system-user.ts
 ```
 
 The script will prompt you for:
-- **Email**: System user email (e.g., `system@sheikhshop.com`)
+- **Email**: System user email (e.g., `system@cryptovault.pro`)
 - **Password**: Minimum 12 characters
 - **Password confirmation**
 
@@ -82,7 +82,7 @@ POST /api/system/create
 Content-Type: application/json
 
 {
-  "email": "new-system@sheikhshop.com",
+  "email": "new-system@cryptovault.pro",
   "password": "secure-password-12-chars"
 }
 ```

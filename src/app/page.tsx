@@ -21,7 +21,7 @@ import { cn } from '@/lib/utils';
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = process.env.NODE_ENV === 'production' 
-    ? 'https://cryptovault.com'
+    ? 'https://cryptovault.pro'
     : process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
   
   const canonicalPath = '/';

@@ -5,7 +5,7 @@ import type { CurrencyCode } from '../currencyConfig';
 // Base URL configuration
 const getBaseUrl = () => {
   if (process.env.NODE_ENV === 'production') {
-    return 'https://cryptovault.com';
+    return 'https://cryptovault.pro';
   }
   return process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 };
@@ -28,7 +28,7 @@ export const organizationSchema = {
     '@type': 'ContactPoint',
     telephone: '+971-XX-XXX-XXXX',
     contactType: 'customer service',
-    email: 'support@cryptovault.com',
+    email: 'support@cryptovault.pro',
   },
   sameAs: [
     'https://www.instagram.com/cryptovaults',
@@ -210,7 +210,7 @@ export const localBusinessSchema = {
   description: 'Premium luxury e-commerce platform specializing in authentic Middle Eastern products',
   url: getBaseUrl(),
   telephone: '+971-XX-XXX-XXXX',
-  email: 'support@cryptovault.com',
+  email: 'support@cryptovault.pro',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Business Bay',

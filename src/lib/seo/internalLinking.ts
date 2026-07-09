@@ -323,7 +323,7 @@ export async function generateSmartInternalLinks(
 export function validateInternalLink(url: string): boolean {
   try {
     const urlObj = new URL(url);
-    return urlObj.hostname === 'cryptovault.com' ||
+    return urlObj.hostname === 'cryptovault.pro' ||
            urlObj.hostname === 'localhost' ||
            url.startsWith('/');
   } catch {
