@@ -13,6 +13,9 @@ import * as THREE from 'three';
 // Pre-create common geometries/materials for performance
 const OCTA_GEOM = new THREE.OctahedronGeometry(1, 0);
 const SPHERE_GEOM = new THREE.SphereGeometry(0.08, 16, 16);
+const CYLINDER_GEOM = new THREE.CylinderGeometry(0.005, 0.005, 1, 8);
+const LINE_MATERIAL_HOVERED = new THREE.MeshBasicMaterial({ color: '#ff060a', transparent: true, opacity: 0.6 });
+const LINE_MATERIAL_NORMAL = new THREE.MeshBasicMaterial({ color: '#ff060a', transparent: true, opacity: 0.2 });
 
 /**
  * Crystal Component - A rotating premium crystal with CV monogram inside.
@@ -235,10 +238,13 @@ export default function BeaconScene({ isHovered, isExploding }: { isHovered: boo
           ))}
 
           {!isExploding && linePositions.map((pos, idx) => (
-             <mesh key={idx} position={pos.mid}>
-               <cylinderGeometry args={[0.005, 0.005, pos.dist, 8]} />
-               <meshBasicMaterial color="#ff060a" transparent opacity={isHovered ? 0.6 : 0.2} />
-             </mesh>
+             <mesh
+               key={idx}
+               position={pos.mid}
+               scale={[1, pos.dist, 1]}
+               geometry={CYLINDER_GEOM}
+               material={isHovered ? LINE_MATERIAL_HOVERED : LINE_MATERIAL_NORMAL}
+             />
           ))}
 
           <EnergyParticles color="#ff060a" count={100} radius={2} speed={0.5} isHovered={isHovered} isExploding={isExploding} />

@@ -12,6 +12,8 @@ import { useAuth } from '@/hooks/useAuth';
 import { usePathname } from 'next/navigation';
 import ErrorBoundary from '@/components/ErrorBoundary';
 
+const BADGES = ["NEW", "10% Monthly", "Earn Together", "Exclusive"];
+
 /**
  * ReferralBeacon - Premium floating CTA component.
  */
@@ -29,14 +31,12 @@ export default function ReferralBeacon() {
   const yRange = useTransform(scrollY, [0, 1000], [0, 50]);
   const ySpring = useSpring(yRange, { stiffness: 100, damping: 30 });
 
-  const badges = ["NEW", "10% Monthly", "Earn Together", "Exclusive"];
-
   useEffect(() => {
     const interval = setInterval(() => {
-      setBadgeIndex((prev) => (prev + 1) % badges.length);
+      setBadgeIndex((prev) => (prev + 1) % BADGES.length);
     }, 3000);
     return () => clearInterval(interval);
-  }, [badges.length]);
+  }, []);
 
   // Reset explosion state on route change to prevent black screen overlay
   useEffect(() => {
@@ -109,7 +109,7 @@ export default function ReferralBeacon() {
                             exit={{ y: -10, opacity: 0 }}
                             className="text-[10px] text-[#ff060a] font-black uppercase tracking-widest"
                           >
-                            {badges[badgeIndex]}
+                            {BADGES[badgeIndex]}
                           </motion.p>
                         </AnimatePresence>
                       </div>

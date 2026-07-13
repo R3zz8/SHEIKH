@@ -18,32 +18,37 @@ import { ArrowUpRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import * as THREE from 'three';
 
+const COIN_CYL_GEOM_1 = new THREE.CylinderGeometry(2, 2, 0.3, 64);
+const COIN_CYL_GEOM_2 = new THREE.CylinderGeometry(2.05, 2.05, 0.32, 64);
+const COIN_SPHERE_GEOM = new THREE.SphereGeometry(0.1, 16, 16);
+
+const COIN_MATERIAL_1 = new THREE.MeshStandardMaterial({
+  color: "#ffc107",
+  metalness: 0.9,
+  roughness: 0.1,
+  emissive: "#ffc107",
+  emissiveIntensity: 0.2
+});
+
+const COIN_MATERIAL_2 = new THREE.MeshStandardMaterial({
+  color: "#b8860b",
+  metalness: 1,
+  roughness: 0.2
+});
+
+const DOT_GLOW_MATERIAL = new THREE.MeshBasicMaterial({ color: "#ff060a" });
+
 const CoinModel = ({ imageUrl }: { imageUrl: string }) => {
   const meshRef = useRef<THREE.Mesh>(null);
 
   return (
     <Float speed={2} rotationIntensity={1} floatIntensity={1.5}>
-      <mesh ref={meshRef}>
-        <cylinderGeometry args={[2, 2, 0.3, 64]} />
-        <meshStandardMaterial
-          color="#ffc107"
-          metalness={0.9}
-          roughness={0.1}
-          emissive="#ffc107"
-          emissiveIntensity={0.2}
-        />
-        <mesh position={[0, 0, 0]}>
-           <cylinderGeometry args={[2.05, 2.05, 0.32, 64]} />
-           <meshStandardMaterial color="#b8860b" metalness={1} roughness={0.2} />
-        </mesh>
+      <mesh ref={meshRef} geometry={COIN_CYL_GEOM_1} material={COIN_MATERIAL_1}>
+        <mesh position={[0, 0, 0]} geometry={COIN_CYL_GEOM_2} material={COIN_MATERIAL_2} />
       </mesh>
 
-      <Sphere args={[0.1, 16, 16]} position={[2.5, 0, 0]}>
-        <meshBasicMaterial color="#ff060a" />
-      </Sphere>
-      <Sphere args={[0.1, 16, 16]} position={[-2.5, 0, 0]}>
-        <meshBasicMaterial color="#ff060a" />
-      </Sphere>
+      <mesh position={[2.5, 0, 0]} geometry={COIN_SPHERE_GEOM} material={DOT_GLOW_MATERIAL} />
+      <mesh position={[-2.5, 0, 0]} geometry={COIN_SPHERE_GEOM} material={DOT_GLOW_MATERIAL} />
     </Float>
   );
 };
