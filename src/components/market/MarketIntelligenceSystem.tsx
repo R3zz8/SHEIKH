@@ -21,6 +21,11 @@ const MarketFeaturedCoin = dynamic(() => import('./MarketFeaturedCoin').then(m =
   loading: () => <div className="h-[500px] md:h-[600px] bg-white/[0.02] rounded-3xl animate-pulse" />
 });
 
+const CryptoGuardian = dynamic(() => import('./CryptoGuardian').then(m => m.CryptoGuardian), {
+  ssr: false,
+  loading: () => <div className="h-[350px] bg-white/[0.02] rounded-2xl animate-pulse" />
+});
+
 interface ErrorBoundaryProps {
   children: ReactNode;
 }
@@ -133,6 +138,9 @@ const MarketIntelligenceContent = () => {
               Whale <span className="text-[#ff060a]">Activity</span>
             </h2>
             <WhaleAlerts />
+            <div className="hidden lg:block pt-4">
+              <CryptoGuardian />
+            </div>
         </div>
       </div>
 
