@@ -11,9 +11,13 @@ const targets = [
   { name: 'icon-32x32.png', size: 32, transparent: true },
   { name: 'icon-48x48.png', size: 48, transparent: true }, // temporary, used for compiling favicon.ico
   { name: 'icon-192x192.png', size: 192, transparent: true },
+  { name: 'icon-256x256.png', size: 256, transparent: true },
+  { name: 'icon-384x384.png', size: 384, transparent: true },
   { name: 'icon-512x512.png', size: 512, transparent: true },
+  { name: 'icon-1024x1024.png', size: 1024, transparent: true },
   { name: 'apple-touch-icon.png', size: 180, transparent: false, background: '#0a0a0b' },
   { name: 'maskable-icon.png', size: 192, transparent: true, maskable: true },
+  { name: 'maskable-icon-512x512.png', size: 512, transparent: true, maskable: true },
   { name: 'og-image-square.png', size: 512, transparent: true }
 ];
 
@@ -32,9 +36,7 @@ async function generate() {
 
   for (const target of targets) {
     const { name, size, transparent, background, maskable } = target;
-    const destPath = name === 'apple-touch-icon.png' || name === 'maskable-icon.png' || name === 'og-image-square.png'
-      ? path.join(ICONS_DIR, name)
-      : path.join(ICONS_DIR, name);
+    const destPath = path.join(ICONS_DIR, name);
 
     console.log(`Rendering ${name} (${size}x${size}px)...`);
 
