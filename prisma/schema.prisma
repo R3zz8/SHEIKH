@@ -109,56 +109,56 @@ model Image {
 }
 
 model Product {
-  id               String              @id @default(uuid())
-  name             String              @db.VarChar(255)
-  description      String?
-  price            Float               @default(0.0)
-  quantity         Int                 @default(0)
-  category         ProductCategory
-  createdAt        DateTime            @default(now())
-  updatedAt        DateTime            @updatedAt
-  status           ProductStatus       @default(ACTIVE)
-  categoryType     ProductCategoryType @default(CryptoFood)
-  slug             String?             @unique
-  seoTitle         String?             @db.VarChar(60)
-  seoDescription   String?             @db.VarChar(160)
-  metaKeywords     String[]            @default([])
-  canonicalUrl     String?             @db.VarChar(500)
-  ogImage          String?             @db.VarChar(500)
-  h1Override       String?             @db.VarChar(100)
-  excerpt          String?
-  ogTitle          String?             @db.VarChar(60)
-  ogDescription    String?             @db.VarChar(160)
-  schemaMarkup     Json?
-  brand            String?             @db.VarChar(100)
-  sku              String?             @unique
-  features         String[]            @default([])
-  technicalSpecs   Json?
-  tags             String[]            @default([])
-  weight           Float?
-  weightUnit       String?             @default("kg") @db.VarChar(10)
-  dimensions       Json?
-  materials        String[]            @default([])
-  warranty         String?             @db.VarChar(200)
-  origin           String?             @db.VarChar(100)
-  color            String?             @db.VarChar(50)
-  scent            String?             @db.VarChar(50)
-  flavor           String?             @db.VarChar(50)
-  basePrice        Float               @default(0.0)
-  baseUnitId       String?
-  categoryId       String?
-  isAmazing        Boolean             @default(false)
-  isBestSeller     Boolean             @default(false)
-  isNew            Boolean             @default(false)
-  cartItems        CartItem[]
-  images           Image[]             @relation("ProductImages")
-  units            ProductUnit[]
-  discounts        Discount[]
-  baseUnit         Unit?               @relation(fields: [baseUnitId], references: [id])
-  parentCategory   Category?           @relation(fields: [categoryId], references: [id])
-  analytics        ProductAnalytics?
-  socialShares     SocialShare[]
-  analyticsEvents  AnalyticsEvent[]
+  id              String              @id @default(uuid())
+  name            String              @db.VarChar(255)
+  description     String?
+  price           Float               @default(0.0)
+  quantity        Int                 @default(0)
+  category        ProductCategory
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  status          ProductStatus       @default(ACTIVE)
+  categoryType    ProductCategoryType @default(CryptoFood)
+  slug            String?             @unique
+  seoTitle        String?             @db.VarChar(60)
+  seoDescription  String?             @db.VarChar(160)
+  metaKeywords    String[]            @default([])
+  canonicalUrl    String?             @db.VarChar(500)
+  ogImage         String?             @db.VarChar(500)
+  h1Override      String?             @db.VarChar(100)
+  excerpt         String?
+  ogTitle         String?             @db.VarChar(60)
+  ogDescription   String?             @db.VarChar(160)
+  schemaMarkup    Json?
+  brand           String?             @db.VarChar(100)
+  sku             String?             @unique
+  features        String[]            @default([])
+  technicalSpecs  Json?
+  tags            String[]            @default([])
+  weight          Float?
+  weightUnit      String?             @default("kg") @db.VarChar(10)
+  dimensions      Json?
+  materials       String[]            @default([])
+  warranty        String?             @db.VarChar(200)
+  origin          String?             @db.VarChar(100)
+  color           String?             @db.VarChar(50)
+  scent           String?             @db.VarChar(50)
+  flavor          String?             @db.VarChar(50)
+  basePrice       Float               @default(0.0)
+  baseUnitId      String?
+  categoryId      String?
+  isAmazing       Boolean             @default(false)
+  isBestSeller    Boolean             @default(false)
+  isNew           Boolean             @default(false)
+  cartItems       CartItem[]
+  images          Image[]             @relation("ProductImages")
+  units           ProductUnit[]
+  discounts       Discount[]
+  baseUnit        Unit?               @relation(fields: [baseUnitId], references: [id])
+  parentCategory  Category?           @relation(fields: [categoryId], references: [id])
+  analytics       ProductAnalytics?
+  socialShares    SocialShare[]
+  analyticsEvents AnalyticsEvent[]
 
   @@index([category])
   @@index([status])
@@ -232,13 +232,13 @@ model User {
   lastName                      String?             @db.VarChar(100)
   profilePicture                String?             @db.VarChar(500)
   username                      String?             @unique @db.VarChar(100)
-  balance                       Decimal               @default(0.0)
-  availableBalance              Decimal               @default(0.0)
-  lockedBalance                 Decimal               @default(0.0) @db.Decimal(65, 30)
-  referralEarnings              Decimal               @default(0.0)
+  balance                       Decimal             @default(0.0)
+  availableBalance              Decimal             @default(0.0)
+  lockedBalance                 Decimal             @default(0.0) @db.Decimal(65, 30)
+  referralEarnings              Decimal             @default(0.0)
   inviteCode                    String?             @unique @db.VarChar(255)
   referredById                  String?
-  referralProgram                     ReferralProgram?
+  referralProgram               ReferralProgram?
   articles                      Article[]           @relation("UserArticles")
   auditLogs                     AuditLog[]          @relation("UserAudit")
   adminAudits                   AuditLog[]          @relation("AdminAudit")
@@ -269,18 +269,19 @@ model User {
 
   @@index([role])
   @@index([email])
+  @@index([referredById])
 }
 
 model ReferralProgram {
-  id                    String                 @id @default(cuid())
-  userId                String                 @unique
-  referralCode          String                 @unique
-  totalClicks           Int                    @default(0)
-  totalSales            Int                    @default(0)
-  commissionEarned      Decimal                @default(0) @db.Decimal(10, 2)
-  createdAt             DateTime               @default(now())
-  updatedAt             DateTime               @updatedAt
-  user                  User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                    String                @id @default(cuid())
+  userId                String                @unique
+  referralCode          String                @unique
+  totalClicks           Int                   @default(0)
+  totalSales            Int                   @default(0)
+  commissionEarned      Decimal               @default(0) @db.Decimal(10, 2)
+  createdAt             DateTime              @default(now())
+  updatedAt             DateTime              @updatedAt
+  user                  User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
   dailyStats            ReferralDailyStat[]
   referrals             Referral[]
   affiliateTransactions ReferralTransaction[]
@@ -289,40 +290,46 @@ model ReferralProgram {
 }
 
 model ReferralDailyStat {
-  id               String    @id @default(cuid())
-  referralId      String
-  date             DateTime  @db.Date
-  clicks           Int       @default(0)
-  sales            Int       @default(0)
-  commissionEarned Decimal   @default(0) @db.Decimal(10, 2)
-  createdAt        DateTime  @default(now())
-  updatedAt        DateTime  @updatedAt
-  referralProgram        ReferralProgram @relation(fields: [referralId], references: [id], onDelete: Cascade)
+  id               String          @id @default(cuid())
+  referralId       String
+  date             DateTime        @db.Date
+  clicks           Int             @default(0)
+  sales            Int             @default(0)
+  commissionEarned Decimal         @default(0) @db.Decimal(10, 2)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  referralProgram  ReferralProgram @relation(fields: [referralId], references: [id], onDelete: Cascade)
 
   @@unique([referralId, date])
 }
 
 model ReferralTransaction {
-  id             String    @id @default(cuid())
-  referralId    String
-  referredUserId String?
-  amount         Float
-  type           String?
-  status         String    @default("COMPLETED")
-  paymentGateway String?
-  transactionId  String?
-  createdAt      DateTime  @default(now())
-  updatedAt      DateTime  @updatedAt
-  referralProgram      ReferralProgram @relation(fields: [referralId], references: [id], onDelete: Cascade)
+  id              String          @id @default(cuid())
+  referralId      String
+  referredUserId  String?
+  amount          Float
+  type            String?
+  status          String          @default("COMPLETED")
+  paymentGateway  String?
+  transactionId   String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  referralProgram ReferralProgram @relation(fields: [referralId], references: [id], onDelete: Cascade)
+
+  @@index([referralId])
+  @@index([referredUserId])
 }
 
 model ReferralCommission {
-  id             String    @id @default(cuid())
-  referralId    String
+  id             String   @id @default(cuid())
+  referralId     String
   referredUserId String
   amount         Float
-  createdAt      DateTime  @default(now())
-  updatedAt      DateTime  @updatedAt
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([referralId])
+  @@index([referredUserId])
 }
 
 model Comment {
@@ -392,15 +399,15 @@ model OrderItem {
 }
 
 model Referral {
-  id          String    @id @default(cuid())
-  referralId String
-  ipAddress   String?
-  userAgent   String?
-  isConverted Boolean   @default(false)
-  orderId     String?   @unique
-  createdAt   DateTime  @default(now())
-  referralProgram   ReferralProgram @relation(fields: [referralId], references: [id], onDelete: Cascade)
-  order       Order?    @relation(fields: [orderId], references: [id])
+  id              String          @id @default(cuid())
+  referralId      String
+  ipAddress       String?
+  userAgent       String?
+  isConverted     Boolean         @default(false)
+  orderId         String?         @unique
+  createdAt       DateTime        @default(now())
+  referralProgram ReferralProgram @relation(fields: [referralId], references: [id], onDelete: Cascade)
+  order           Order?          @relation(fields: [orderId], references: [id])
 
   @@index([referralId])
 }
@@ -461,20 +468,20 @@ model Wallet {
 }
 
 model MiningContract {
-  id              String         @id @default(cuid())
-  userId          String
-  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
-  planName        String
-  amount          Decimal        @db.Decimal(24, 18)
-  rewardRate      Decimal        @db.Decimal(10, 4) // e.g. 0.05 for 5%
-  status          ContractStatus @default(ACTIVE)
-  durationDays    Int
-  startDate       DateTime       @default(now())
-  endDate         DateTime
-  lastRewardAt    DateTime       @default(now())
-  totalRewards    Decimal        @default(0) @db.Decimal(24, 18)
-  createdAt       DateTime       @default(now())
-  updatedAt       DateTime       @updatedAt
+  id           String         @id @default(cuid())
+  userId       String
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planName     String
+  amount       Decimal        @db.Decimal(24, 18)
+  rewardRate   Decimal        @db.Decimal(10, 4) // e.g. 0.05 for 5%
+  status       ContractStatus @default(ACTIVE)
+  durationDays Int
+  startDate    DateTime       @default(now())
+  endDate      DateTime
+  lastRewardAt DateTime       @default(now())
+  totalRewards Decimal        @default(0) @db.Decimal(24, 18)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
 
   @@index([userId])
   @@index([status])
@@ -536,24 +543,24 @@ model Withdrawal {
 }
 
 model CryptoPayment {
-  id              String                @id @default(cuid())
+  id              String                 @id @default(cuid())
   userId          String
-  user            User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
-  amount          Decimal               @default(0) @db.Decimal(24, 18)
-  amountExpected  Decimal?              @db.Decimal(24, 18)
-  amountReceived  Decimal?              @db.Decimal(24, 18)
-  status          CryptoPaymentStatus   @default(PENDING)
-  currency        String?               @db.VarChar(10)
-  network         String?               @db.VarChar(50)
-  address         String?               @db.VarChar(255)
-  txHash          String?               @db.VarChar(255)
-  isConfirmed     Boolean               @default(false)
+  user            User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount          Decimal                @default(0) @db.Decimal(24, 18)
+  amountExpected  Decimal?               @db.Decimal(24, 18)
+  amountReceived  Decimal?               @db.Decimal(24, 18)
+  status          CryptoPaymentStatus    @default(PENDING)
+  currency        String?                @db.VarChar(10)
+  network         String?                @db.VarChar(50)
+  address         String?                @db.VarChar(255)
+  txHash          String?                @db.VarChar(255)
+  isConfirmed     Boolean                @default(false)
   metadata        Json?
-  confirmations   Int                   @default(0)
+  confirmations   Int                    @default(0)
   walletAddressId String?
-  createdAt       DateTime              @default(now())
-  updatedAt       DateTime              @updatedAt
-  walletAddress   WalletAddress?        @relation(fields: [walletAddressId], references: [id])
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+  walletAddress   WalletAddress?         @relation(fields: [walletAddressId], references: [id])
   statusHistory   PaymentStatusHistory[]
 }
 
@@ -659,9 +666,9 @@ model Ticket {
   agentId     String?
   createdAt   DateTime         @default(now())
   updatedAt   DateTime         @updatedAt
-  user      User             @relation("UserTickets", fields: [userId], references: [id])
-  agent     User?            @relation("AgentTickets", fields: [agentId], references: [id])
-  responses TicketResponse[]
+  user        User             @relation("UserTickets", fields: [userId], references: [id])
+  agent       User?            @relation("AgentTickets", fields: [agentId], references: [id])
+  responses   TicketResponse[]
 }
 
 model TicketResponse {
@@ -689,7 +696,7 @@ model Category {
 }
 
 model CryptoPaymentSession {
-  id        String   @id @default(cuid())
+  id        String                 @id @default(cuid())
   userId    String
   amount    Float
   invoiceId String?
@@ -697,10 +704,10 @@ model CryptoPaymentSession {
   currency  String?
   network   String?
   address   String?
-  status    String   @default("PENDING")
+  status    String                 @default("PENDING")
   metadata  Json?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime               @default(now())
+  updatedAt DateTime               @updatedAt
   history   PaymentStatusHistory[]
 }
 
@@ -761,13 +768,13 @@ model AnalyticsEvent {
 }
 
 model ProductAnalytics {
-  productId      String   @id
-  viewCount      Int      @default(0)
-  clickCount     Int      @default(0)
-  addToCartCount Int      @default(0)
-  purchaseCount  Int      @default(0)
-  totalRevenue   Float    @default(0.0)
-  product        Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId      String  @id
+  viewCount      Int     @default(0)
+  clickCount     Int     @default(0)
+  addToCartCount Int     @default(0)
+  purchaseCount  Int     @default(0)
+  totalRevenue   Float   @default(0.0)
+  product        Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 }
 
 model UserAnalytics {

@@ -13,7 +13,12 @@ const createPrismaClient = () => {
   // This function delays the creation of the Pool and Adapter
   // until the PrismaClient is actually needed, ensuring
   // process.env.DATABASE_URL is available.
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+  const pool = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    max: process.env.DB_POOL_MAX ? parseInt(process.env.DB_POOL_MAX) : 10,
+    idleTimeoutMillis: 30000, // Close idle connections after 30 seconds
+    connectionTimeoutMillis: 5000, // Fail fast after 5 seconds if connection cannot be established
+  });
   const adapter = new PrismaPg(pool);
 
   return new PrismaClient({

@@ -108,11 +108,23 @@ export class Phase7Analytics {
     // Get AR sessions
     const arSessions = await prisma.aRSession.findMany({
       where: whereClause,
+      select: {
+        id: true,
+        duration: true,
+        productId: true,
+        deviceType: true,
+        sessionType: true,
+      },
     });
 
     // Get VR visits
     const vrVisits = await prisma.vRStoreVisit.findMany({
       where: whereClause,
+      select: {
+        id: true,
+        duration: true,
+        deviceType: true,
+      },
     });
 
     // Calculate AR analytics
@@ -211,11 +223,23 @@ export class Phase7Analytics {
     // Get user profiles
     const userProfiles = await prisma.userProfile.findMany({
       where: whereClause,
+      select: {
+        id: true,
+        level: true,
+        experiencePoints: true,
+        achievements: true,
+        lastLoginDate: true,
+      },
     });
 
     // Get rewards
     const rewards = await prisma.reward.findMany({
       where: whereClause,
+      select: {
+        id: true,
+        isRedeemed: true,
+        type: true,
+      },
     });
 
     // Calculate basic stats
@@ -301,16 +325,32 @@ export class Phase7Analytics {
     // Get social shares
     const socialShares = await prisma.socialShare.findMany({
       where: whereClause,
+      select: {
+        id: true,
+        clicks: true,
+        platform: true,
+        productId: true,
+      },
     });
 
     // Get live events
     const liveEvents = await prisma.liveEvent.findMany({
       where: whereClause,
+      select: {
+        id: true,
+        isActive: true,
+        currentParticipants: true,
+      },
     });
 
     // Get wishlist competitions
     const wishlistCompetitions = await prisma.wishlistCompetition.findMany({
       where: whereClause,
+      select: {
+        id: true,
+        isActive: true,
+        participants: true,
+      },
     });
 
     // Calculate share analytics
