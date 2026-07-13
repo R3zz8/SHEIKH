@@ -1,7 +1,8 @@
 import { prisma } from '@/lib/prisma';
 import type { ProductCategoryType } from '@prisma/client';
+import { cache } from 'react';
 
-export async function getProductsByCategory(category: ProductCategoryType) {
+export const getProductsByCategory = cache(async function getProductsByCategory(category: ProductCategoryType) {
   try {
     const products = await prisma.product.findMany({
       where: {
@@ -53,4 +54,4 @@ export async function getProductsByCategory(category: ProductCategoryType) {
     });
     throw new Error('Failed to fetch products');
   }
-}
+});

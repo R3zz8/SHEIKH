@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getArticleBySlug, getRelatedArticles } from '@/lib/actions/articles';
+import { getArticleBySlug, getRelatedArticles } from '@/lib/data/articles';
 import { Calendar, User, ArrowLeft, Clock, Share2, MessageCircle, Tag, ChevronRight, ExternalLink, Link as LinkIcon } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';

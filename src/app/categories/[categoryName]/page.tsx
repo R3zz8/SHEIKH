@@ -4,8 +4,6 @@ import CategoryProducts from './_components/CategoryProducts';
 import { generateCategoryMetadata } from '@/lib/seo';
 import { AlertTriangle } from 'lucide-react';
 
-// Force dynamic rendering to prevent build-time database queries
-export const dynamic = 'force-dynamic';
 export const revalidate = 3600; // Revalidate every hour
 
 interface CategoryPageProps {

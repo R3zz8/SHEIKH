@@ -1,12 +1,11 @@
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
-import { getArticles } from '@/lib/actions/articles';
+import { getArticles } from '@/lib/data/articles';
 import ArticlesList from './_components/ArticlesList';
 import type { ArticleWithAuthor } from '@/types';
 import ArticlesSkeleton from './_components/ArticlesSkeleton';
 
-// Force dynamic rendering to prevent build-time database queries
-export const dynamic = 'force-dynamic';
+export const revalidate = 600; // Revalidate every 10 minutes
 
 export const metadata = {
     title: 'Articles - Crypto Vault',
