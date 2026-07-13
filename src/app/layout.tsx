@@ -50,11 +50,13 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-title" content="CryptoVault" />
         <meta name="mobile-web-app-capable" content="yes" />
         <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16x16.png" />
+        <link rel="mask-icon" href="/icons/safari-pinned-tab.svg" color="#ff060a" />
         <link rel="manifest" href="/site.webmanifest" />
-        <meta name="theme-color" content="#0A0A0A" />
+        <meta name="theme-color" content="#0A0A0B" />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
         <meta name="p:domain_verify" content="211124b09592c994a2df8c1c9dfce648" />
         <script

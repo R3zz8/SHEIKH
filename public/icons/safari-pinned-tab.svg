@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <!-- Safari Pinned Tab Monochrome Mask (Single-color silhouette) -->
+  <g fill="#ff060a">
+    <!-- Interlocking CV monogram -->
+    <path d="M 230 140 L 150 140 L 90 200 L 90 312 L 150 372 L 230 372 L 230 312 L 180 312 L 150 282 L 150 230 L 180 200 L 230 200 Z" />
+    <path d="M 270 140 L 330 140 L 350 290 L 370 140 L 430 140 L 350 372 Z" />
+  </g>
+</svg>

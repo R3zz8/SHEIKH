@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Dark Mode Gradients -->
+    <linearGradient id="bg-plate-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141416" />
+      <stop offset="50%" stop-color="#0a0a0b" />
+      <stop offset="100%" stop-color="#020202" />
+    </linearGradient>
+
+    <linearGradient id="metal-bezel-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3a3a3e" />
+      <stop offset="35%" stop-color="#1c1c1e" />
+      <stop offset="50%" stop-color="#111112" />
+      <stop offset="65%" stop-color="#222225" />
+      <stop offset="100%" stop-color="#0f0f10" />
+    </linearGradient>
+
+    <linearGradient id="cv-metal-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2d2d31" />
+      <stop offset="50%" stop-color="#1b1b1d" />
+      <stop offset="100%" stop-color="#0d0d0e" />
+    </linearGradient>
+
+    <!-- Chrome reflection for beveled overlays -->
+    <linearGradient id="chrome-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+      <stop offset="15%" stop-color="#ffffff" stop-opacity="0.1" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.0" />
+      <stop offset="85%" stop-color="#000000" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.4" />
+    </linearGradient>
+
+    <!-- Red Energy Channel Glow -->
+    <linearGradient id="red-energy-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff3337" />
+      <stop offset="50%" stop-color="#ff060a" />
+      <stop offset="100%" stop-color="#b30003" />
+    </linearGradient>
+
+    <!-- Amber LED Gradient -->
+    <radialGradient id="led-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffea9f" />
+      <stop offset="40%" stop-color="#ff9d1c" />
+      <stop offset="85%" stop-color="#e65c00" />
+      <stop offset="100%" stop-color="#802000" />
+    </radialGradient>
+
+    <!-- Neon Glow Filters -->
+    <filter id="glow-red" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glow-orange" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="plate-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#000000" flood-opacity="0.9" />
+    </filter>
+
+    <!-- Carbon Fiber pattern for high-fidelity background texture -->
+    <pattern id="carbon-fiber" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#0c0c0e" />
+      <polygon points="0,0 3,0 0,3" fill="#141417" />
+      <polygon points="3,3 6,3 3,6" fill="#141417" />
+      <polygon points="3,3 3,6 0,6" fill="#18181c" />
+      <polygon points="6,0 6,3 3,3" fill="#18181c" />
+    </pattern>
+  </defs>
+
+  <!-- Responsive and Adaptive Styles -->
+  <style>
+    :root {
+      --plate-bg: url(#bg-plate-grad);
+      --texture-opacity: 0.45;
+      --bezel-stroke: url(#metal-bezel-grad);
+      --text-color: #8e8e93;
+      --tech-grid-color: rgba(255, 6, 10, 0.12);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --plate-bg: linear-gradient(135deg, #f5f5f7 0%, #e5e5ea 50%, #d1d1d6 100%);
+        --texture-opacity: 0.1;
+        --bezel-stroke: #8e8e93;
+        --text-color: #48484a;
+        --tech-grid-color: rgba(0, 0, 0, 0.08);
+      }
+    }
+  </style>
+
+  <!-- Base Plate with Deep Drop Shadow -->
+  <rect x="16" y="16" width="480" height="480" rx="132" fill="var(--plate-bg)" filter="url(#plate-shadow)" />
+
+  <!-- Carbon Fiber Overlay for Texture -->
+  <rect x="16" y="16" width="480" height="480" rx="132" fill="url(#carbon-fiber)" opacity="var(--texture-opacity)" />
+
+  <!-- Technical grid and safety boundary lines -->
+  <rect x="28" y="28" width="456" height="456" rx="120" fill="none" stroke="var(--tech-grid-color)" stroke-width="1" stroke-dasharray="8 6" />
+  <circle cx="256" cy="256" r="210" fill="none" stroke="var(--tech-grid-color)" stroke-width="1" stroke-dasharray="4 8" />
+
+  <!-- Inner Bezel Ring (Machined metal track) -->
+  <rect x="20" y="20" width="472" height="472" rx="128" fill="none" stroke="var(--bezel-stroke)" stroke-width="4" opacity="0.8" />
+
+  <g id="emblem-core">
+    <!-- 1. Ambient Red Energy Back-Glow (Suspends the monogram in light) -->
+    <path d="M 230 140 L 150 140 L 90 200 L 90 312 L 150 372 L 230 372 L 230 312 L 180 312 L 150 282 L 150 230 L 180 200 L 230 200 Z"
+          fill="none" stroke="#ff060a" stroke-width="24" stroke-linejoin="round" filter="url(#glow-red)" opacity="0.85" />
+    <path d="M 270 140 L 330 140 L 350 290 L 370 140 L 430 140 L 350 372 Z"
+          fill="none" stroke="#ff060a" stroke-width="24" stroke-linejoin="round" filter="url(#glow-red)" opacity="0.85" />
+
+    <!-- 2. Deep Carved Channel (Trench) -->
+    <path d="M 230 140 L 150 140 L 90 200 L 90 312 L 150 372 L 230 372 L 230 312 L 180 312 L 150 282 L 150 230 L 180 200 L 230 200 Z"
+          fill="#060608" stroke="#1c0203" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 270 140 L 330 140 L 350 290 L 370 140 L 430 140 L 350 372 Z"
+          fill="#060608" stroke="#1c0203" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- 3. Active Neon Energy Core (The glowing central circuit laser) -->
+    <path d="M 230 140 L 150 140 L 90 200 L 90 312 L 150 372 L 230 372 L 230 312 L 180 312 L 150 282 L 150 230 L 180 200 L 230 200 Z"
+          fill="none" stroke="url(#red-energy-grad)" stroke-width="6" stroke-linejoin="round" filter="url(#glow-red)" />
+    <path d="M 270 140 L 330 140 L 350 290 L 370 140 L 430 140 L 350 372 Z"
+          fill="none" stroke="url(#red-energy-grad)" stroke-width="6" stroke-linejoin="round" filter="url(#glow-red)" />
+
+    <!-- 4. Metallic Facets (The heavy CNC-milled titanium cap) -->
+    <g opacity="0.95">
+      <path d="M 230 140 L 150 140 L 90 200 L 90 312 L 150 372 L 230 372 L 230 312 L 180 312 L 150 282 L 150 230 L 180 200 L 230 200 Z"
+            fill="url(#cv-metal-grad)" />
+      <path d="M 270 140 L 330 140 L 350 290 L 370 140 L 430 140 L 350 372 Z"
+            fill="url(#cv-metal-grad)" />
+    </g>
+
+    <!-- 5. Chrome Reflection Overlays (Polished surfaces) -->
+    <path d="M 230 140 L 150 140 L 90 200 L 90 312 L 150 372 L 230 372 L 230 312 L 180 312 L 150 282 L 150 230 L 180 200 L 230 200 Z"
+          fill="url(#chrome-grad)" />
+    <path d="M 270 140 L 330 140 L 350 290 L 370 140 L 430 140 L 350 372 Z"
+          fill="url(#chrome-grad)" />
+
+    <!-- 6. Diamond-Cut Bevel Highlights (Laser chamfer reflections) -->
+    <!-- C Bevels -->
+    <path d="M 230 140 L 150 140 L 90 200 L 90 312" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
+    <path d="M 180 312 L 150 282 L 150 230 L 180 200" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity="0.5" />
+    <path d="M 90 312 L 150 372 L 230 372" fill="none" stroke="#ff060a" stroke-width="1.5" stroke-linecap="round" opacity="0.4" />
+    <!-- V Bevels -->
+    <path d="M 270 140 L 350 372" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
+    <path d="M 330 140 L 350 290" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity="0.5" />
+    <path d="M 350 372 L 430 140 L 370 140" fill="none" stroke="#ff060a" stroke-width="1.5" stroke-linecap="round" opacity="0.4" />
+  </g>
+
+  <!-- Hardware Details (Industrial micro-markings) -->
+  <line x1="256" y1="36" x2="256" y2="48" stroke="var(--text-color)" stroke-width="2" opacity="0.3" />
+  <line x1="256" y1="464" x2="256" y2="476" stroke="var(--text-color)" stroke-width="2" opacity="0.3" />
+  <line x1="36" y1="256" x2="48" y2="256" stroke="var(--text-color)" stroke-width="2" opacity="0.3" />
+  <line x1="464" y1="256" x2="476" y2="256" stroke="var(--text-color)" stroke-width="2" opacity="0.3" />
+
+  <!-- Hardware Calibration Marks -->
+  <g transform="translate(100, 100)" opacity="0.4">
+    <line x1="-8" y1="0" x2="8" y2="0" stroke="var(--text-color)" stroke-width="1" />
+    <line x1="0" y1="-8" x2="0" y2="8" stroke="var(--text-color)" stroke-width="1" />
+  </g>
+  <g transform="translate(100, 412)" opacity="0.4">
+    <line x1="-8" y1="0" x2="8" y2="0" stroke="var(--text-color)" stroke-width="1" />
+    <line x1="0" y1="-8" x2="0" y2="8" stroke="var(--text-color)" stroke-width="1" />
+  </g>
+
+  <!-- Hardware Active Amber LED Indicator -->
+  <g id="active-indicator" transform="translate(412, 100)">
+    <!-- Outer Glow -->
+    <circle cx="0" cy="0" r="16" fill="#ff7a00" opacity="0.35" filter="url(#glow-orange)" />
+    <!-- Secondary Halo -->
+    <circle cx="0" cy="0" r="10" fill="#ffae42" opacity="0.6" filter="url(#glow-orange)" />
+    <!-- Metallic LED Bezel Holder -->
+    <circle cx="0" cy="0" r="8" fill="none" stroke="#222225" stroke-width="2" />
+    <!-- Glowing LED Core -->
+    <circle cx="0" cy="0" r="5" fill="url(#led-grad)" />
+    <!-- Glass Highlight -->
+    <circle cx="-1.5" cy="-1.5" r="1.5" fill="#ffffff" opacity="0.7" />
+  </g>
+
+  <!-- Monospace Micro-Text representation for pure luxury detail -->
+  <text x="256" y="440" font-family="JetBrains Mono, monospace, sans-serif" font-size="12" font-weight="bold" fill="var(--text-color)" letter-spacing="4" text-anchor="middle" opacity="0.5">SECURE CORE v2.0</text>
+</svg>
