@@ -43,6 +43,18 @@ export const WorldTree = ({ state }: WorldTreeProps) => {
     }
   });
 
+  // Reusable geometry and material for branch meshes
+  const octaGeom = useMemo(() => new THREE.OctahedronGeometry(0.15, 0), []);
+  const branchMaterial = useMemo(() => {
+    return new THREE.MeshStandardMaterial({
+      color: theme.primary,
+      emissive: theme.glow,
+      emissiveIntensity: 2,
+      transparent: true,
+      opacity: 0.8,
+    });
+  }, [theme.primary, theme.glow]);
+
   // Procedural Branches/Leaves based on complexity
   const branches = useMemo(() => {
     if (theme.complexity === 0) return null;
@@ -60,21 +72,16 @@ export const WorldTree = ({ state }: WorldTreeProps) => {
 
       items.push(
         <Float key={i} speed={1 + Math.random()} rotationIntensity={0.5} floatIntensity={0.5}>
-          <mesh position={[x, y, z]}>
-            <octahedronGeometry args={[0.15, 0]} />
-            <meshStandardMaterial
-              color={theme.primary}
-              emissive={theme.glow}
-              emissiveIntensity={2}
-              transparent
-              opacity={0.8}
-            />
-          </mesh>
+          <mesh
+            position={[x, y, z]}
+            geometry={octaGeom}
+            material={branchMaterial}
+          />
         </Float>
       );
     }
     return items;
-  }, [theme]);
+  }, [theme, octaGeom, branchMaterial]);
 
   return (
     <group ref={groupRef}>
