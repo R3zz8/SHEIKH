@@ -9,17 +9,25 @@ export async function GET(req: NextRequest) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
 
+        const { searchParams } = new URL(req.url);
+        const limit = Math.min(Math.max(parseInt(searchParams.get('limit') || '50'), 1), 100);
+        const skip = Math.max(parseInt(searchParams.get('skip') || '0'), 0);
+
         const [ledgerEntries, cryptoPayments, user] = await Promise.all([
             prisma.balanceLedger.findMany({
                 where: { userId },
-                orderBy: { createdAt: 'desc' }
+                orderBy: { createdAt: 'desc' },
+                take: limit,
+                skip: skip
             }),
             prisma.cryptoPayment.findMany({
                 where: { userId },
                 include: {
                     walletAddress: true
                 },
-                orderBy: { createdAt: 'desc' }
+                orderBy: { createdAt: 'desc' },
+                take: limit,
+                skip: skip
             }),
             prisma.user.findUnique({
                 where: { id: userId },
