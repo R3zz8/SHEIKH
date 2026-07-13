@@ -41,51 +41,71 @@ const ALLOWED_ATTRIBUTES: Record<string, string[]> = {
 export function sanitizeHtml(html: string): string {
   if (!html) return '';
 
-  // Remove script tags and event handlers
+  // 1. Remove script tags, style tags, and style sheets completely
   let sanitized = html
     .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-    .replace(/on\w+\s*=\s*["'][^"']*["']/gi, '')
-    .replace(/javascript:/gi, '');
+    .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, '');
 
-  // Simple tag allowlist implementation
-  // This is a basic implementation - for production, consider using DOMPurify
+  // 2. Pre-filter common obfuscation patterns
+  sanitized = sanitized
+    .replace(/javascript:/gi, '')
+    .replace(/vbscript:/gi, '');
+
+  // 3. Simple tag allowlist implementation with safe reconstruction
   const tagPattern = /<\/?([a-z][a-z0-9]*)\b[^>]*>/gi;
+  const attrRegex = /([a-zA-Z0-9:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|`([^`]*)`|([^\s/>]+))/g;
   
   sanitized = sanitized.replace(tagPattern, (match, tagName) => {
     const lowerTag = tagName.toLowerCase();
     
     // Allow closing tags for allowed tags
     if (match.startsWith('</')) {
-      return ALLOWED_TAGS.includes(lowerTag) ? match : '';
+      return ALLOWED_TAGS.includes(lowerTag) ? `</${lowerTag}>` : '';
     }
     
-    // Allow opening tags for allowed tags
+    // Allow opening tags for allowed tags (rebuilt from scratch for absolute safety)
     if (ALLOWED_TAGS.includes(lowerTag)) {
-      // Remove unsafe attributes
-      let cleanTag = match;
-      
-      // Keep only allowed attributes
-      const attrPattern = /(\w+)\s*=\s*["']([^"']*)["']/gi;
       const allowedAttrs = ALLOWED_ATTRIBUTES[lowerTag] || [];
+      const cleanAttrs: string[] = [];
+      let attrMatch;
       
-      cleanTag = cleanTag.replace(attrPattern, (attrMatch, attrName, attrValue) => {
-        if (allowedAttrs.includes(attrName.toLowerCase())) {
-          // Additional safety for href
-          if (attrName.toLowerCase() === 'href') {
-            if (attrValue.startsWith('javascript:') || attrValue.startsWith('data:')) {
-              return '';
-            }
-            // Add rel="noopener noreferrer" for external links
-            if (attrValue.startsWith('http')) {
-              return `${attrMatch} rel="noopener noreferrer"`;
+      // Reset index before matching attributes in this specific tag
+      attrRegex.lastIndex = 0;
+
+      while ((attrMatch = attrRegex.exec(match)) !== null) {
+        if (!attrMatch || !attrMatch[1]) continue;
+        const name = attrMatch[1].toLowerCase();
+        const value = attrMatch[2] || attrMatch[3] || attrMatch[4] || attrMatch[5] || '';
+
+        if (allowedAttrs.includes(name)) {
+          // Additional safety checks for URLs (href or src)
+          if (name === 'href' || name === 'src') {
+            // Strip all whitespace and control characters from value for checking scheme
+            const cleanVal = value.replace(/[\s\x00-\x1F\x7F-\x9F]/g, '').toLowerCase();
+            // Block javascript:, data:, vbscript:, and hex/html entity bypasses
+            if (
+              cleanVal.includes('javascript:') ||
+              cleanVal.includes('data:') ||
+              cleanVal.includes('vbscript:') ||
+              cleanVal.includes('&#')
+            ) {
+              continue;
             }
           }
-          return attrMatch;
+
+          let formattedAttr = `${name}="${value.replace(/"/g, '&quot;')}"`;
+
+          // Additional security configuration: rel="noopener noreferrer" for external links
+          if (name === 'href' && value.trim().startsWith('http')) {
+            formattedAttr += ' rel="noopener noreferrer"';
+          }
+
+          cleanAttrs.push(formattedAttr);
         }
-        return '';
-      });
+      }
       
-      return cleanTag;
+      const attrsStr = cleanAttrs.length > 0 ? ' ' + cleanAttrs.join(' ') : '';
+      return `<${lowerTag}${attrsStr}>`;
     }
     
     return '';

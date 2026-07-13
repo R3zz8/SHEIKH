@@ -1,8 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import cloudinary from '@/lib/cloudinary';
+import { checkAccess } from '@/lib/checkAccess';
 
 export async function POST(request: NextRequest) {
   try {
+    // RBAC: Only authorized roles can upload images
+    const allowed = await checkAccess(request, ['SUPERADMIN', 'ADMIN', 'EDITOR', 'AUTHOR', 'MODERATOR']);
+    if (!allowed) {
+      console.warn('[UPLOAD IMAGE RBAC] Unauthorized upload attempt');
+      return NextResponse.json({ error: 'You are not authorized to perform this action.' }, { status: 403 });
+    }
+
     process.env.NODE_ENV === "development" && console.log('📤 Starting image upload to Cloudinary...');
     
     const formData = await request.formData();

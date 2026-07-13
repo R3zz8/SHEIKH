@@ -4,7 +4,6 @@ import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { nanoid } from 'nanoid';
 import { getServerSession } from '@/lib/auth';
-import { redirect } from 'next/navigation';
 import { NextRequest } from 'next/server';
 
 const registerSchema = z.object({});
@@ -13,7 +12,7 @@ export async function POST(req: NextRequest) {
   try {
     const user = await getServerSession(req);
     if (!user) {
-      return redirect('/');
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     const existingReferralProgram = await prisma.referralProgram.findUnique({

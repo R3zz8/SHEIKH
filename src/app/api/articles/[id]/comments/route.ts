@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getCurrentUserId } from '@/lib/actions/auth/session';
 import { z } from 'zod';
+import { rateLimit } from '@/lib/rateLimit';
 
 // Validation schemas
 const createCommentSchema = z.object({
@@ -106,6 +107,15 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
 // POST /api/articles/[id]/comments - Create new comment
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
+    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+    const limitResult = await rateLimit(`comments:${ip}`, 5, 60);
+    if (!limitResult.allowed) {
+      return NextResponse.json(
+        { error: 'Too many requests. Please try again later.', retryAfter: limitResult.retryAfter },
+        { status: 429 }
+      );
+    }
+
     const { id: articleId } = await params;
     
     // Check if article exists and is published
