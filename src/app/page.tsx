@@ -56,8 +56,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#050505] text-foreground">
-      
+    <main className="min-h-screen bg-[#050505] text-foreground">
+      <h1 className="sr-only">Crypto Vault | Premium Crypto Mining and Digital Asset Ecosystem</h1>
       <div className="relative z-10">
         {/* 1. Header (Already in Layout) */}
 
@@ -112,7 +112,7 @@ export default function Home() {
             <div className="flex items-center justify-between mb-8 relative z-10">
               <div className="flex items-center gap-3">
                 <div className="w-1.5 h-1.5 rounded-full bg-[#ff060a] shadow-[0_0_8px_#ff060a] animate-pulse" />
-                <h3 className="text-xs font-black text-white uppercase tracking-[0.3em]">Reactor Terminal Logs</h3>
+                <h2 className="text-xs font-black text-white uppercase tracking-[0.3em]">Reactor Terminal Logs</h2>
               </div>
               <div className="text-[10px] text-[#ff060a] font-black uppercase tracking-widest flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full border border-[#ff060a] animate-ping" />
@@ -234,6 +234,6 @@ export default function Home() {
           { question: 'How do I start investing?', answer: 'Getting started is simple. Click the "Get Started" button, create an account, and you can begin investing in minutes.' },
         ]}
       />
-    </div>
+    </main>
   );
 }
