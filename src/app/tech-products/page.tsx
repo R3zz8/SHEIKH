@@ -5,8 +5,7 @@ import { toNumber } from '@/lib/currency';
 import { getProductsByCategory } from '@/lib/data/products';
 import { ProductCategoryType } from '@prisma/client';
 
-// Force dynamic rendering to prevent build-time database queries
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600; // Revalidate every hour
 
 function serializeProducts(products: any[]) {
   if (!products) return [];
