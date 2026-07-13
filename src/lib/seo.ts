@@ -15,7 +15,7 @@ export const getBaseUrl = () => {
     return `https://${process.env.VERCEL_URL}`;
   }
   
-  return 'http://localhost:3000';
+  return 'https://cryptovault.pro';
 };
 
 // Dynamic canonical URL generator
@@ -29,7 +29,9 @@ export const getCanonicalUrl = (path: string = '') => {
 export const generateOrganizationSchema = () => ({
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': `${getBaseUrl()}/#organization`,
   name: 'Crypto Vault',
+  alternateName: 'CV',
   url: getBaseUrl(),
   logo: {
     '@type': 'ImageObject',
@@ -37,7 +39,7 @@ export const generateOrganizationSchema = () => ({
     width: 200,
     height: 60,
   },
-  description: 'Premium luxury e-commerce platform specializing in dates, saffron, honey, and Arabian heritage products.',
+  description: 'Crypto Vault (CV) is a premium, institutional-grade cryptocurrency mining platform and digital asset ecosystem providing secure mining opportunities in TRON, USDT, Dogecoin, and Shiba Inu.',
   foundingDate: '2024',
   contactPoint: {
     '@type': 'ContactPoint',
@@ -59,9 +61,11 @@ export const generateOrganizationSchema = () => ({
 export const generateWebSiteSchema = () => ({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': `${getBaseUrl()}/#website`,
   name: 'Crypto Vault',
+  alternateName: 'CV',
   url: getBaseUrl(),
-  description: 'Premium luxury e-commerce platform specializing in dates, saffron, honey, and Arabian heritage products.',
+  description: 'Premium cinematic cryptocurrency mining platform and digital asset ecosystem.',
   potentialAction: {
     '@type': 'SearchAction',
     target: {
@@ -87,12 +91,12 @@ export const generateBreadcrumbSchema = (items: Array<{ name: string; url: strin
     '@type': 'ListItem',
     position: index + 1,
     name: item.name,
-    item: item.url,
+    item: item.url.startsWith('http') ? item.url : `${getBaseUrl()}${item.url}`,
   })),
 });
 
 const getDefaultCurrency = () => {
-  return process.env.SHOP_DEFAULT_CURRENCY || 'USD';
+  return process.env.SHOP_DEFAULT_CURRENCY || 'EUR';
 };
 
 export const generateProductSchema = (
@@ -101,13 +105,36 @@ export const generateProductSchema = (
 ) => {
   // Use slug for SEO-friendly URL, fallback to ID for backward compatibility
   const productUrl = `${getBaseUrl()}/products/${product.slug || product.id}`;
+  const priceValidUntil = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+
+  const merchantReturnPolicy = {
+    "@type": "MerchantReturnPolicy",
+    "applicableCountry": "US",
+    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnPeriod",
+    "merchantReturnDays": 30,
+    "returnMethod": "https://schema.org/ReturnByMail",
+    "returnFees": "https://schema.org/FreeReturn"
+  };
+
+  const shippingDetails = {
+    "@type": "OfferShippingDetails",
+    "shippingRate": {
+      "@type": "MonetaryAmount",
+      "value": 0,
+      "currency": "EUR"
+    },
+    "shippingDestination": {
+      "@type": "DefinedRegion",
+      "addressCountry": "US"
+    }
+  };
   
   const schema: any = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
     description: product.description || `Premium ${product.category.toLowerCase()} from Crypto Vault`,
-    image: product.images?.map(img => img.image) || [`${getBaseUrl()}/noImage.jpg`],
+    image: product.images?.map(img => img.image ? (img.image.startsWith('http') ? img.image : `${getBaseUrl()}${img.image}`) : `${getBaseUrl()}/noImage.jpg`) || [`${getBaseUrl()}/noImage.jpg`],
     brand: {
       '@type': 'Brand',
       name: 'Crypto Vault',
@@ -118,6 +145,8 @@ export const generateProductSchema = (
       '@type': 'Offer',
       price: product.basePrice,
       priceCurrency: opts?.currency || getDefaultCurrency(),
+      priceValidUntil: priceValidUntil,
+      itemCondition: "https://schema.org/NewCondition",
       availability: (opts?.availabilityOverride || (product.status === 'ACTIVE' ? 'InStock' : 'OutOfStock'))
         === 'InStock'
         ? 'https://schema.org/InStock'
@@ -125,23 +154,14 @@ export const generateProductSchema = (
       seller: {
         '@type': 'Organization',
         name: 'Crypto Vault',
+        url: 'https://cryptovault.pro'
       },
       url: productUrl,
+      hasMerchantReturnPolicy: merchantReturnPolicy,
+      shippingDetails: shippingDetails
     },
     url: productUrl,
   };
-  
-  // Note: aggregateRating removed - only include if you have real review data
-  // Example of how to add it when you have real reviews:
-  // if (product.reviews && product.reviews.length > 0) {
-  //   schema.aggregateRating = {
-  //     '@type': 'AggregateRating',
-  //     ratingValue: calculateAverageRating(product.reviews).toString(),
-  //     reviewCount: product.reviews.length.toString(),
-  //     bestRating: '5',
-  //     worstRating: '1',
-  //   };
-  // }
   
   return schema;
 };
@@ -215,7 +235,6 @@ export const generateMetadata = ({
       canonical: canonicalUrl,
     },
     openGraph: {
-      // Map 'product' type to 'website' since Next.js OpenGraph doesn't support 'product'
       type: type === 'product' ? 'website' : type,
       title,
       description,
@@ -256,7 +275,6 @@ export const generateProductMetadata = (
     ogImage?: string | null;
   }
 ) => {
-  // Use custom SEO fields if available, fallback to generated
   const title = product.seoTitle || 
     `${product.name} - Premium ${product.category} | Crypto Vault`;
   
@@ -277,11 +295,9 @@ export const generateProductMetadata = (
         'quality',
       ];
 
-  // Use slug for canonical URL, fallback to ID for backward compatibility
   const canonical = product.canonicalUrl || 
     `/products/${product.slug || product.id}`;
   
-  // Use custom OG image if available, otherwise use product images
   const images = product.ogImage 
     ? [product.ogImage]
     : product.images?.map(img => img.image) || [];
@@ -347,8 +363,3 @@ export const generateArticleMetadata = (article: Article & { author?: User }) =>
     type: 'article',
   });
 };
-
-
-
-
-

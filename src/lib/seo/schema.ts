@@ -14,10 +14,12 @@ const getBaseUrl = () => {
 export const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': `${getBaseUrl()}/#organization`,
   name: 'Crypto Vault',
+  alternateName: 'CV',
   url: getBaseUrl(),
   logo: `${getBaseUrl()}/logo.png`,
-  description: 'Premium luxury e-commerce platform specializing in authentic dates, saffron, honey, and Middle Eastern delicacies.',
+  description: 'Crypto Vault (CV) is a premium, institutional-grade cryptocurrency mining platform and digital asset ecosystem providing secure mining opportunities in TRON, USDT, Dogecoin, and Shiba Inu.',
   foundingDate: '2024',
   address: {
     '@type': 'PostalAddress',
@@ -49,9 +51,11 @@ export const organizationSchema = {
 export const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': `${getBaseUrl()}/#website`,
   name: 'Crypto Vault',
+  alternateName: 'CV',
   url: getBaseUrl(),
-  description: 'Premium luxury e-commerce platform for authentic Middle Eastern products',
+  description: 'Premium cinematic cryptocurrency mining platform and digital asset ecosystem.',
   publisher: {
     '@type': 'Organization',
     name: 'Crypto Vault',
@@ -75,6 +79,29 @@ export function generateProductSchema(product: Product & { images?: any[]; slug?
   
   // Get multi-currency prices (assuming basePrice is in EUR)
   const multiCurrencyPrices = getMultiCurrencyPrices(product.basePrice);
+  const priceValidUntil = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+
+  const merchantReturnPolicy = {
+    "@type": "MerchantReturnPolicy",
+    "applicableCountry": "US",
+    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnPeriod",
+    "merchantReturnDays": 30,
+    "returnMethod": "https://schema.org/ReturnByMail",
+    "returnFees": "https://schema.org/FreeReturn"
+  };
+
+  const shippingDetails = {
+    "@type": "OfferShippingDetails",
+    "shippingRate": {
+      "@type": "MonetaryAmount",
+      "value": 0,
+      "currency": "EUR"
+    },
+    "shippingDestination": {
+      "@type": "DefinedRegion",
+      "addressCountry": "US"
+    }
+  };
   
   // Create multiple offers for different currencies
   const offers = (Object.entries(multiCurrencyPrices) as [CurrencyCode, number][]).map(([currencyCode, price]) => ({
@@ -82,22 +109,24 @@ export function generateProductSchema(product: Product & { images?: any[]; slug?
     url: productUrl,
     price: price.toFixed(2),
     priceCurrency: currencyCode,
+    priceValidUntil: priceValidUntil,
+    itemCondition: "https://schema.org/NewCondition",
     availability: product.status === 'ACTIVE' ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
     seller: {
       '@type': 'Organization',
       name: 'Crypto Vault',
+      url: 'https://cryptovault.pro'
     },
-    priceValidUntil: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+    hasMerchantReturnPolicy: merchantReturnPolicy,
+    shippingDetails: shippingDetails
   }));
   
-  // Build schema without hardcoded ratings
-  // Only include aggregateRating if you have real review data
   const schema: any = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
     description: product.description || `Premium ${product.category.toLowerCase()} from Crypto Vault`,
-    image: product.images?.map(img => `${baseUrl}${img.image}`) || [`${baseUrl}/noImage.jpg`],
+    image: product.images?.map(img => img.image ? (img.image.startsWith('http') ? img.image : `${baseUrl}${img.image}`) : `${baseUrl}/noImage.jpg`) || [`${baseUrl}/noImage.jpg`],
     url: productUrl,
     sku: product.id,
     brand: {
@@ -119,18 +148,6 @@ export function generateProductSchema(product: Product & { images?: any[]; slug?
       },
     ],
   };
-  
-  // Note: aggregateRating removed - only include if you have real review data
-  // Example of how to add it when you have real reviews:
-  // if (product.reviews && product.reviews.length > 0) {
-  //   schema.aggregateRating = {
-  //     '@type': 'AggregateRating',
-  //     ratingValue: calculateAverageRating(product.reviews).toString(),
-  //     reviewCount: product.reviews.length.toString(),
-  //     bestRating: '5',
-  //     worstRating: '1',
-  //   };
-  // }
   
   return schema;
 }
@@ -207,7 +224,7 @@ export const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: 'Crypto Vault',
-  description: 'Premium luxury e-commerce platform specializing in authentic Middle Eastern products',
+  description: 'Premium institutional-grade cryptocurrency mining platform and digital asset ecosystem.',
   url: getBaseUrl(),
   telephone: '+971-XX-XXX-XXXX',
   email: 'support@cryptovault.pro',

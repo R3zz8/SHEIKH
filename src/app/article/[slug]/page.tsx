@@ -156,7 +156,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 <JsonLd key={index} data={schema} />
             ))}
             
-            <div className="min-h-screen bg-background text-foreground">
+            <article itemScope itemType="https://schema.org/Article" className="min-h-screen bg-background text-foreground">
                 <div className="relative z-10">
                     {/* Breadcrumbs */}
                     <div className="container mx-auto px-6 pt-8">
@@ -176,6 +176,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                                 className="object-cover"
                                 sizes="100vw"
                                 priority
+                                itemProp="image"
                             />
                             {/* Dark-to-transparent gradient overlay */}
                             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
@@ -183,7 +184,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                             {/* Article title overlay */}
                             <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12">
                                 <div className="container mx-auto">
-                                    <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif text-foreground font-bold leading-tight mb-4">
+                                    <h1 itemProp="headline" className="text-3xl md:text-5xl lg:text-6xl font-serif text-foreground font-bold leading-tight mb-4">
                                         {article.title}
                                     </h1>
                                 </div>
@@ -199,13 +200,15 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                                     {/* Article Meta Information */}
                                     <div className="bg-card rounded-2xl p-6 border border-border mb-8">
                                         <div className="flex flex-wrap items-center gap-6 text-muted-foreground text-sm mb-4">
-                                            <div className="flex items-center gap-2">
+                                            <div className="flex items-center gap-2" itemProp="author" itemScope itemType="https://schema.org/Person">
                                                 <User className="w-4 h-4 text-primary" />
-                                                <span>By {authorName}</span>
+                                                <span itemProp="name">By {authorName}</span>
                                             </div>
                                             <div className="flex items-center gap-2">
                                                 <Calendar className="w-4 h-4 text-primary" />
-                                                <span>{formatDate(article.publishedAt || article.createdAt)}</span>
+                                                <time itemProp="datePublished" dateTime={(article.publishedAt || article.createdAt).toISOString()}>
+                                                    {formatDate(article.publishedAt || article.createdAt)}
+                                                </time>
                                             </div>
                                             <div className="flex items-center gap-2">
                                                 <Clock className="w-4 h-4 text-primary" />
@@ -259,7 +262,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                                     </div>
 
                                     {/* Article Content */}
-                                    <div className="bg-card rounded-2xl p-8 border border-border mb-8">
+                                    <div className="bg-card rounded-2xl p-8 border border-border mb-8" itemProp="articleBody">
                                         <div className="prose prose-invert prose-lg max-w-none">
                                             <div
                                                 className="text-muted-foreground leading-relaxed space-y-6"
@@ -394,7 +397,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                         </div>
                     </div>
                 </div>
-            </div>
+            </article>
         </>
     );
 } 

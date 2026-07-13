@@ -33,22 +33,22 @@ export default function Footer() {
     invest: [
       { name: 'Mining Reactor', href: '/mining' },
       { name: 'TRON Ecosystem', href: '/mining' },
-      { name: 'Digital Assets', href: '/mining' },
+      { name: 'Digital Assets', href: '/products' },
       { name: 'Hashrate Stats', href: '/mining' },
     ],
     support: [
-      { name: 'Customer Service', href: '#' },
-      { name: 'Transaction Information', href: '#' },
-      { name: 'Returns & Exchanges', href: '#' },
-      { name: 'Wallet Guide', href: '#' },
+      { name: 'Customer Service', href: '/contact' },
+      { name: 'Transaction Information', href: '/contact' },
+      { name: 'Returns & Exchanges', href: '/terms' },
+      { name: 'Wallet Guide', href: '/mining' },
       { name: 'FAQ', href: '/faq' },
     ],
     company: [
       { name: 'About Us', href: '/about-us' },
-      { name: 'Our Mission', href: '#' },
-      { name: 'Security', href: '#' },
-      { name: 'Careers', href: '#' },
-      { name: 'Press', href: '#' },
+      { name: 'Our Mission', href: '/about-us' },
+      { name: 'Security', href: '/about-us' },
+      { name: 'Careers', href: '/about-us' },
+      { name: 'Press', href: '/about-us' },
     ],
   };
 
@@ -235,8 +235,8 @@ export default function Footer() {
                 &copy; {currentYear} Crypto Vault. All rights reserved.
               </div>
               <div className="flex items-center gap-4 text-muted-foreground text-sm">
-                <a href="#" className="hover:text-primary transition-colors duration-300">Privacy Policy</a>
-                <a href="#" className="hover:text-primary transition-colors duration-300">Terms of Service</a>
+                <a href="/privacy" className="hover:text-primary transition-colors duration-300">Privacy Policy</a>
+                <a href="/terms" className="hover:text-primary transition-colors duration-300">Terms of Service</a>
               </div>
               <div className="flex items-center gap-2 text-muted-foreground text-sm">
                 <Shield className="w-4 h-4 text-primary" />
@@ -410,9 +410,9 @@ export default function Footer() {
         <div className="p-6 border-t border-border mb-16"> {/* mb-16 to avoid clashing with MobileFooter sticky bar */}
           <div className="flex flex-col items-center gap-4 text-center">
             <div className="flex gap-4 text-xs font-medium text-muted-foreground">
-              <a href="#">Privacy</a>
-              <a href="#">Terms</a>
-              <a href="#">Security</a>
+              <a href="/privacy">Privacy</a>
+              <a href="/terms">Terms</a>
+              <a href="/about-us">Security</a>
             </div>
             <div className="text-[11px] text-muted-foreground opacity-70">
               &copy; {currentYear} Crypto Vault. Premium Digital Assets.

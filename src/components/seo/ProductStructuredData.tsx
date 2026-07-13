@@ -23,6 +23,31 @@ export default function ProductStructuredData({ product, selectedUnit }: Product
     const lowestPrice = getLowestPrice();
     const currentPrice = selectedUnit ? Number(selectedUnit.price) : product.basePrice;
 
+    const basePageUrl = `https://cryptovault.pro/products/${product.slug || product.id}`;
+    const priceValidUntil = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+
+    const merchantReturnPolicy = {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "US",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnPeriod",
+        "merchantReturnDays": 30,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/FreeReturn"
+    };
+
+    const shippingDetails = {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": 0,
+            "currency": "EUR"
+        },
+        "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "US"
+        }
+    };
+
     // Generate offers for each unit
     const generateOffers = () => {
         if (!product.units || product.units.length === 0) {
@@ -30,12 +55,17 @@ export default function ProductStructuredData({ product, selectedUnit }: Product
                 "@type": "Offer",
                 "price": product.basePrice,
                 "priceCurrency": "EUR",
+                "priceValidUntil": priceValidUntil,
+                "url": basePageUrl,
                 "availability": product.quantity > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
                 "itemCondition": "https://schema.org/NewCondition",
                 "seller": {
                     "@type": "Organization",
-                    "name": "Crypto Vault"
-                }
+                    "name": "Crypto Vault",
+                    "url": "https://cryptovault.pro"
+                },
+                "hasMerchantReturnPolicy": merchantReturnPolicy,
+                "shippingDetails": shippingDetails
             }];
         }
 
@@ -46,22 +76,32 @@ export default function ProductStructuredData({ product, selectedUnit }: Product
                 "name": `${product.name} - ${unit.name}`,
                 "price": Number(unit.price),
                 "priceCurrency": "EUR",
+                "priceValidUntil": priceValidUntil,
+                "url": `${basePageUrl}?unit=${unit.id}`,
                 "availability": unit.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
                 "itemCondition": "https://schema.org/NewCondition",
                 "seller": {
                     "@type": "Organization",
-                    "name": "Crypto Vault"
+                    "name": "Crypto Vault",
+                    "url": "https://cryptovault.pro"
                 },
-                "description": `${product.name} in ${unit.name} size`
+                "description": `${product.name} in ${unit.name} size`,
+                "hasMerchantReturnPolicy": merchantReturnPolicy,
+                "shippingDetails": shippingDetails
             }));
     };
+
+    const imagesArray = product.images?.map(img => {
+        if (!img.image) return 'https://cryptovault.pro/noImage.jpg';
+        return img.image.startsWith('http') ? img.image : `https://cryptovault.pro${img.image}`;
+    }) || [];
 
     const structuredData = {
         "@context": "https://schema.org",
         "@type": "Product",
         "name": product.name,
         "description": product.description || `${product.name} - Premium quality product`,
-        "image": product.images?.map(img => img.image) || [],
+        "image": imagesArray.length > 0 ? imagesArray : ['https://cryptovault.pro/noImage.jpg'],
         "brand": {
             "@type": "Brand",
             "name": "Crypto Vault"
@@ -97,4 +137,3 @@ export default function ProductStructuredData({ product, selectedUnit }: Product
         />
     );
 }
-
